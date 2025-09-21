@@ -1,12 +1,12 @@
 @extends('layouts/contentNavbarLayout')
 
-@section('title', 'Dashboard - ' . $route)
+@section('title', 'Dashboard - ' . trns($route))
 
 @section('content')
 <h4 class="py-3 mb-4">
   <span class="text-muted fw-light">
-    <a href="{{ route('dashboard-analytics') }}">Dashboard</a> /
-  </span> {{ $route }}
+    <a href="{{ route('dashboard-analytics') }}">{{ trns("Dashboard") }}</a> /
+  </span> {{ trns($route) }}
 </h4>
 
 
@@ -72,7 +72,7 @@
 <div class="card">
   <h5 class="card-header d-flex justify-content-between align-items-center flex-wrap">
     <div class="d-flex align-items-center mb-2 mb-md-0">
-      <span class="me-3 fw-bold">{{ ucfirst($route) }}</span>
+      <span class="me-3 fw-bold">{{ trns($route) }}</span>
       <ul class="list-unstyled users-list m-0 avatar-group d-flex align-items-center">
         <li class="avatar avatar-xs pull-up me-1">
           <img src="{{ asset('assets/img/avatars/5.png') }}" class="rounded-circle">
