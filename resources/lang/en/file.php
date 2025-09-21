@@ -2057,4 +2057,6 @@ Stack Trace:
   'The profile image must be a file of type: jpeg, png, jpg, gif, webp.' => 'The Profile Image Must Be A File Of Type: Jpeg, Png, Jpg, Gif, Webp.',
   'The profile image may not be greater than 2048 kilobytes.' => 'The Profile Image May Not Be Greater Than 2048 Kilobytes.',
   'countrys' => 'Countrys',
+  'elmulm' => 'Elmulm',
+  'familys' => 'Familys',
 );
