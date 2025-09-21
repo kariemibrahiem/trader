@@ -11,6 +11,15 @@
 
 <div class="card">
   <div class="card-body">
+        @if($errors->any())
+      <div class="alert alert-danger">
+        <ul class="mb-0">
+          @foreach ($errors->all() as $error)
+            <li>{{ $error }}</li>
+          @endforeach
+        </ul>
+      </div>
+    @endif
     <form action="{{ route('users.update', $user->id) }}" method="POST" enctype="multipart/form-data">
       @csrf
       @method('PUT')
@@ -36,14 +45,19 @@
           <input type="password" class="form-control" id="password" name="password"
                  placeholder="{{ trns('leave_blank_to_keep') }}">
         </div>
+        <div class="col-5">
+          <label class="form-label" for="password_confirmation">{{ trns('password_confirmation') }}</label>
+          <input type="password" class="form-control" id="password_confirmation" name="password_confirmation"
+                 placeholder="{{ trns('leave_blank_to_keep') }}">
+        </div>
 
         <!-- Image -->
-        <div class="col-5">
+        <div class="col-12">
           <label class="form-label" for="image">{{ trns('image') }}</label>
           <input class="form-control" type="file" id="image" name="image">
           @if($user->image)
             <div class="mt-2">
-              <img src="{{ asset('storage/' . $user->image) }}" alt="Current Image"
+              <img src="{{ asset($user->image) }}" alt="Current Image"
                    class="rounded" width="100">
             </div>
           @endif

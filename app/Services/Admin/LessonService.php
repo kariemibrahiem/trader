@@ -85,8 +85,8 @@ class LessonService extends BaseService
 
     public function store($data)
     {
-        if (isset($data['image'])) {
-            $data['image'] = $this->handleFile($data['image'], 'Lesson');
+        if (isset($data['logo'])) {
+            $data['logo'] = $this->handleFile($data['logo'], 'Lesson');
         }
 
         try {
@@ -112,11 +112,11 @@ class LessonService extends BaseService
     {
         $oldObj = $this->getById($id);
 
-        if (isset($data['image'])) {
-            $data['image'] = $this->handleFile($data['image'], 'Lesson');
+        if (isset($data['logo'])) {
+            $data['logo'] = $this->handleFile($data['logo'], 'Lesson');
 
-            if ($oldObj->image) {
-                $this->deleteFile($oldObj->image);
+            if ($oldObj->logo) {
+                $this->deleteFile($oldObj->logo);
             }
         }
 

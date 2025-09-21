@@ -29,7 +29,7 @@
           <input class="form-control" type="file" id="image" name="image">
           @if($obj->image)
             <div class="mt-2">
-              <img src="{{ asset('storage/' . $obj->image) }}" alt="Current Image"
+              <img src="{{ asset($obj->image) }}" alt="Current Image"
                    class="rounded" width="100">
             </div>
           @endif

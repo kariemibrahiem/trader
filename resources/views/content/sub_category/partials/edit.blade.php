@@ -38,13 +38,13 @@
           <input type="file" class="form-control @error('image') is-invalid @enderror"
                  id="image" name="image" accept="image/*">
           @if($obj->image)
-            <img src="{{ asset('storage/'.$obj->image) }}" alt="{{ $obj->name }}" class="img-thumbnail mt-2" style="max-height: 150px;">
+            <img src="{{ asset($obj->image) }}" alt="{{ $obj->name }}" class="img-thumbnail mt-2" style="max-height: 150px;">
           @endif
           @error('image')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
 
         {{-- Category --}}
-        <div class="mb-3 col-md-6">
+        <div class="mb-3 col-md-12">
           <label for="category_id" class="form-label">{{ trns('Category') }}</label>
           <select class="form-select @error('category_id') is-invalid @enderror" id="category_id" name="category_id" required>
             <option value="">{{ trns('Select Category') }}</option>

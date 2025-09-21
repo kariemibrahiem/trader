@@ -43,6 +43,9 @@ class FamilyService extends BaseService
             ->editColumn('created_at', function ($obj) {
                     return $obj->created_at ? $obj->created_at->format('Y-m-d') : '';
                 })
+                ->editColumn("status" , function ($obj) {
+                    return $this->statusDatatable($obj);
+                })
             ->addColumn('action', function ($obj) {
                             $user = Auth::guard('admin')->user();
                             $buttons = '';

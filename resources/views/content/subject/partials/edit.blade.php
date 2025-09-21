@@ -49,7 +49,7 @@
 
           @if($obj->image)
             <div class="mt-2">
-              <img src="{{ asset('storage/' . $obj->image) }}" alt="Current Image"
+              <img src="{{ asset($obj->image) }}" alt="Current Image"
                    class="rounded border" width="120">
             </div>
           @endif

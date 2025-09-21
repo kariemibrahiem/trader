@@ -26,7 +26,14 @@
           <input type="text" class="form-control" id="description" name="description" value="{{ old('description') }}">
           @error('description')  <div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
-        <div class="mb-3 col-md-6">
+
+        <div class="mb-3 col-md-12">
+          <label for="image" class="form-label">{{ trns('Image') }}</label>
+          <input type="file" class="form-control" id="image" name="image" accept="image/*">
+          @error('image')  <div class="invalid-feedback">{{ $message }}</div>@enderror
+        </div>
+        
+        <div class="mb-3 col-md-12">
           <label for="category_id" class="form-label">{{ trns('Category') }}</label>
           <select class="form-select" id="category_id" name="category_id" required>
             <option value="">{{ trns('Select Category') }}</option>
@@ -38,11 +45,7 @@
           </select>
           @error('category_id')  <div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
-        <div class="mb-3 col-md-12">
-          <label for="image" class="form-label">{{ trns('Image') }}</label>
-          <input type="file" class="form-control" id="image" name="image" accept="image/*">
-          @error('image')  <div class="invalid-feedback">{{ $message }}</div>@enderror
-        </div>
+        
 
       </div>
 

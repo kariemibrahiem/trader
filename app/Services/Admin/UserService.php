@@ -29,6 +29,9 @@
                         ->editColumn('email', fn($obj) => $obj->email)
                         ->editColumn('created_at', fn($obj) => $obj->created_at->format("Y-m-d"))
                         ->editColumn('status', fn($obj) => $this->statusDatatable($obj))
+                        ->editColumn('image', function($obj){
+                            return $this->imageDataTable($obj->image);
+                        })
                         ->addColumn('action', function ($obj) {
                             $user = Auth::guard('admin')->user();
                             $buttons = '';
@@ -86,22 +89,45 @@
             return view($this->folder . "/patials/create");
         }
 
-        public function store($request){
-            try{
+        // public function store($request){
+        //     try{
 
-                if($request->has("image")){
-                    $this->handleFiles($request->file("image") , $this->route);
-                }
 
-                $this->createData($request->only($this->objModel->getFillable()));
+        //         if($request["image"]){
+        //             $request["image"] = $this->handleFile($request["image"] , $this->route , "image");
+        //         }
 
-                toastr()->success(trns("createing success"));
-                return redirect()->route("users.index");
-            }catch(Exception $e){
-                toastr()->error(trns("store field" . $e));
-                return redirect()->back();
+        //         $this->createData($request->only($this->objModel->getFillable()));
+
+        //         toastr()->success(trns("createing success"));
+        //         return redirect()->route("users.index");
+        //     }catch(Exception $e){
+        //         toastr()->error(trns("store field" . $e));
+        //         return redirect()->back();
+        //     }
+        // }
+        public function store($request)
+        {
+            $data = $request->validated(); 
+
+            if ($request->hasFile('image')) {
+                $data['image'] = $this->handleFile($request->file('image'), $this->route, 'image');
             }
-        }
+
+            $data['status'] = 1;
+
+            if (isset($data['password'])) {
+                $data['password'] = bcrypt($data['password']);
+            }
+
+            try {
+                $this->createData($data);
+                return redirect()->route("{$this->route}.index");
+            } catch (\Exception $e) {
+                return redirect()->back()->withErrors(['error' => $e->getMessage()]);
+            }
+}
+
 
         public function edit($id){
             try {
@@ -117,23 +143,40 @@
             }
         }
 
-        public function update($request, $id){
-            try {
-                $user = $this->model->findOrFail($id);
+        public function update($request, $id)
+        {
+            $oldObj = $this->getById($id);
+            $data = $request->validated(); 
 
-                if ($request->has("image")) {
-                    $this->handleFiles($request->file("image"), $this->route);
+            if (isset($data['image'])) {
+                $data['image'] = $this->handleFile($request->file('image'), $this->route, 'image');
+
+                if ($oldObj->image) {
+                    $this->deleteFile($oldObj->image);
                 }
+            } else {
+                unset($data['image']);
+            }
 
-                $user->update($request->only($this->objModel->getFillable()));
+            if (empty($data['password'])) {
+                unset($data['password']);
+            } else {
+                $data['password'] = bcrypt($data['password']);
+            }
 
-                toastr()->success(trns("update success"));
-                return redirect()->route("users.index");
-            } catch (Exception $e) {
-                toastr()->error(trns("update field" . $e));
-                return redirect()->back();
+            $data['status'] = 1;
+
+            try {
+                $oldObj->update($data);
+                return redirect()->route("{$this->route}.index");
+            } catch (\Exception $e) {
+                return redirect()->back()->withErrors(['error' => $e->getMessage()]);
             }
         }
+
+
+
+
 
         public function destroy($id){
             try {

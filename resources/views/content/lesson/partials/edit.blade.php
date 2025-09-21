@@ -69,7 +69,7 @@
                  accept="image/*">
           @if($obj->logo)
             <div class="mt-2">
-              <img src="{{ asset('storage/' . $obj->logo) }}"
+              <img src="{{ asset($obj->logo) }}"
                    alt="{{ $obj->title }}"
                    class="img-thumbnail"
                    style="max-height: 150px;">

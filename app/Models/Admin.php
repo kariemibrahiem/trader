@@ -10,5 +10,6 @@ use Spatie\Permission\Traits\HasRoles;
 class Admin extends Authenticatable
 {
     use HasFactory , HasRoles;
-    protected $fillable = ["user_name" , "email" , "password" , "code" , "image"];
+    protected $table = "admins";
+    protected $fillable = ["user_name"  , "email" , "password" , "code" , "image"];
 }
