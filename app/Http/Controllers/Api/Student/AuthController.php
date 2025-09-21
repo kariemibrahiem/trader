@@ -20,7 +20,7 @@ class AuthController extends Controller
     {
         $request->validated();
 
-        $student = Student::where("email", '=', $request->input("email"))->first();
+        $student = Student::where("status", 1)->where("email", '=', $request->input("email"))->first();
 
         if (!$student) {
             return failResponse(__("auth.failed"));

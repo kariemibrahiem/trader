@@ -10,6 +10,7 @@ Trait WeatherTrait
         return new Client([
             "base_uri" => "https://api.openweathermap.org/data/2.5/",
             "timeout"  => 5.0,
+            "verify"   => false
         ]);
     }
 

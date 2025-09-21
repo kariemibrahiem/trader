@@ -38,7 +38,7 @@
           <input type="file" class="form-control @error('image') is-invalid @enderror"
                  id="image" name="image" accept="image/*">
           @if($obj->image)
-            <img src="{{ asset('storage/'.$obj->image) }}" alt="{{ $obj->name }}" class="img-thumbnail mt-2" style="max-height: 150px;">
+            <img src="{{ asset($obj->image) }}" alt="{{ $obj->name }}" class="img-thumbnail mt-2" style="max-height: 150px;">
           @endif
           @error('image')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>

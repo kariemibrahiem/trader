@@ -49,10 +49,21 @@
           <small class="text-muted">{{ trns('leave_blank_to_keep_current') }}</small>
         </div>
 
-      </div>
+        <label class="form-label" for="image">{{ trns('image') }}</label>
+          <input class="form-control" type="file" id="image" name="image">
+          @if($obj->image)
+            <div class="mt-2">
+              <img src="{{ asset($obj->image) }}" alt="Current Image"
+                   class="rounded" width="100">
+            </div>
+          @endif
+        </div>
+
 
       <button type="submit" class="btn btn-primary">{{ trns('update') }}</button>
       <a href="{{ route('users.index') }}" class="btn btn-secondary">{{ trns('cancel') }}</a>
+      </div>
+
     </form>
   </div>
 </div>

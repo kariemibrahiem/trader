@@ -26,6 +26,10 @@ class AuthController extends Controller
             'password' => 'required|string|min:6',
         ]);
 
+        $user = $this->objmodel->where('email', $request->email)->first();
+        if (!$user || $user->status == 0) {
+            return $this->errorResponse('Your account is inactive. Please contact support.', 403);
+        }
         if (auth()->attempt($request->only('email', 'password'))) {
             $token = auth()->user()->createToken('API Token')->plainTextToken;
             return $this->successResponse(['token' => $token], 'Login successful');

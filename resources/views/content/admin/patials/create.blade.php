@@ -43,6 +43,10 @@
           <label class="form-label" for="password_confirm">{{ trns('password_confirm') }}</label>
           <input type="password" class="form-control" id="password_confirm" name="password_confirm" value="{{ old('password_confirm') }}" required>
         </div>
+        <div class="col-12">
+          <label class="form-label" for="image">{{ trns('image') }}</label>
+          <input class="form-control" type="file" id="image" name="image">
+        </div>
 
       </div>
 

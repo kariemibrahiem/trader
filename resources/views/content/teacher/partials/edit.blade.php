@@ -96,7 +96,7 @@
             <div class="invalid-feedback">{{ $message }}</div>
           @enderror
           @if($teacher->profile_image)
-            <img src="{{ asset('storage/' . $teacher->profile_image) }}" alt="Profile" class="mt-2" width="100">
+            <img src="{{ asset($teacher->profile_image) }}" alt="Profile" class="mt-2" width="100">
           @endif
         </div>
 
@@ -172,7 +172,7 @@
             <div class="invalid-feedback">{{ $message }}</div>
           @enderror
           @if($teacher->cv)
-            <a href="{{ asset('storage/' . $teacher->cv) }}" target="_blank" class="d-block mt-2">{{ trns('View Current CV') }}</a>
+            <a href="{{ asset($teacher->cv) }}" target="_blank" class="d-block mt-2">{{ trns('View Current CV') }}</a>
           @endif
         </div>
 

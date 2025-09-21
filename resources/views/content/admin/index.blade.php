@@ -117,6 +117,7 @@
           <tr>
             <th>{{ trns('user_name') }}</th>
             <th>{{ trns('email') }}</th>
+            <th>{{ trns('image') }}</th>
             <th>{{ trns('code') }}</th>
             <th>{{ trns('created_at') }}</th>
             <th>{{ trns('Actions') }}</th>
@@ -150,6 +151,7 @@ $(document).ready(function () {
         columns: [
             { data: 'user_name', name: 'user_name' },
             { data: 'email', name: 'email' },
+            { data: 'image', name: 'image'},
             { data: 'code', name: 'code' },
             { data: 'created_at', name: 'created_at' },
             { data: 'action', name: 'action', orderable: false, searchable: false }

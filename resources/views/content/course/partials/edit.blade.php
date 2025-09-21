@@ -117,7 +117,7 @@
       {{-- Show current image if exists --}}
       @if($obj->image)
         <div class="mt-2">
-          <img src="{{ asset('storage/' . $obj->image) }}"
+          <img src="{{ asset($obj->image) }}"
               alt="{{ $obj->title }}"
               class="img-thumbnail"
               style="max-height: 150px;">

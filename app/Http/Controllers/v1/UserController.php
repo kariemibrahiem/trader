@@ -16,7 +16,7 @@ class UserController extends Controller
     use ApiTrait;
     public function getDate()
     {
-        $users = $this->objmodel->paginate(10);
+        $users = $this->objmodel->where("status" , 1)->paginate(10);
         return $this->successResponse(['date' => now(), 'users' => $users]);
     }
 
@@ -39,7 +39,7 @@ class UserController extends Controller
      */
     public function show(string $id)
     {
-        $user = $this->objmodel->find($id);
+        $user = $this->objmodel->where("status" , 1)->find($id);
         if (!$user) {
             return $this->errorResponse('User not found', 404);
         }

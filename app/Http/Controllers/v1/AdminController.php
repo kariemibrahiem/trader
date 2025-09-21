@@ -16,7 +16,7 @@ class AdminController extends Controller
     use ApiTrait;
     public function getDate()
     {
-        $admins = $this->objmodel->paginate(10);
+        $admins = $this->objmodel->where("status" , 1)->paginate(10);
         return $this->successResponse(['date' => now(), 'admins' => $admins]);
     }
 
@@ -39,7 +39,7 @@ class AdminController extends Controller
      */
     public function show(string $id)
     {
-        $admin = $this->objmodel->find($id);
+        $admin = $this->objmodel->where("status" , 1)->find($id);
         if (!$admin) {
             return $this->errorResponse('admin not found', 404);
         }

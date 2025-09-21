@@ -28,6 +28,9 @@ class AdminService extends BaseService
             ->editColumn('created_at', function ($obj) {
                     return $obj->created_at ? $obj->created_at->format('Y-m-d') : '';
                 })
+                ->editColumn('image', function ($obj) {
+                    return $this->imageDataTable($obj->image);
+                })
                 ->addColumn('action', function ($obj) {
                             $user = Auth::guard('admin')->user();
                             $buttons = '';
@@ -81,6 +84,9 @@ class AdminService extends BaseService
     {
         try {
             $data['code'] = rand(100000, 999999) . Str::random(5); 
+            if(isset($data["image"])){
+                $data['image'] = $this->handleFile($data['image'], 'admins');
+            }
             $this->createData(
                 collect($data)->only($this->model->getFillable())->toArray()
             );
@@ -121,6 +127,11 @@ class AdminService extends BaseService
         $oldObj = $this->getById($id);
 
         try {
+            if(isset($data["image"])){
+                $data['image'] = $this->handleFile($data['image'], 'admins', $oldObj->image);
+            }else{
+                $data = Arr::except($data, ['image']);
+            }
             if($data['password'] == null){
                 $data = Arr::except($data, ['password']);
             } else {

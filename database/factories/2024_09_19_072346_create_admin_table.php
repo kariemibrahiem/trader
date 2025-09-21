@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->string('password');
             $table->string("code");
+            $table->boolean("status")->default(1)->nullable();
             $table->string("image");
             $table->timestamps();
         });
