@@ -1626,4 +1626,6 @@ Stack Trace:
   'Pressure:' => 'Pressure:',
   'Humidity:' => 'Humidity:',
   'Wind Speed:' => 'Wind Speed:',
+  'education_systems' => 'Education Systems',
+  'countrys' => 'Countrys',
 );
