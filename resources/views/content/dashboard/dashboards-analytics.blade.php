@@ -260,7 +260,7 @@
     </div>
   </div>
 </div>
-<div class="row" @if(app()->getLocale() == 'ar') style="margin-top: 20rem;" @endif>
+<div class="row" @if(app()->getLocale() == 'ar') style="margin-top: 25rem;" @endif>
   <!-- Order Statistics -->
 <div class="col-md-6 col-lg-4 col-xl-4 order-0 mb-4">
   <div class="card h-100">

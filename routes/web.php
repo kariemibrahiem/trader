@@ -51,11 +51,11 @@ use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 // Main Page Route
 Route::group(['prefix' => LaravelLocalization::setLocale()], function(){
 
-Route::group(["middleware" => "auth:admin"], function(){
+Route::group(["middleware" => "auth:admin"], function() {
     Route::get('/', [Analytics::class, 'index'])->name('dashboard-analytics');
     Route::get('change_language/{id}', [SettingController::class, 'changeLanguage'])->name('change_language');
     Route::post('/user/updateColumnSelected', [UserController::class, 'updateColumnSelected'])->name('users.updateColumnSelected');
-    Route::resource("users" , UserController::class);
+    Route::resource("users", UserController::class);
 
 
     Route::get('/admins/profile', [\App\Http\Controllers\Admin\AdminController::class, 'profile'])->name('admins.profile');
@@ -148,9 +148,16 @@ Route::group(["middleware" => "auth:admin"], function(){
     Route::post('/transactions/destroySelected', [\App\Http\Controllers\Admin\TransactionController::class, 'destroySelected'])
         ->name('transactions.destroySelected');
 
-    Route::fallback(function(){
-        return view("content.404");
+    Route::post('/questions/updateColumnSelected', [\App\Http\Controllers\Admin\QuestionController::class, 'updateColumnSelected'])
+        ->name('questions.updateColumnSelected');
+    Route::post('/questions/destroySelected', [\App\Http\Controllers\Admin\QuestionController::class, 'destroySelected'])
+        ->name('questions.destroySelected');
+    Route::resource('questions', \App\Http\Controllers\Admin\QuestionController::class);
+
+    Route::fallback(function () {
+        return view('errors.404');
     });
+
 });
 Route::post("reset-password", [ForgotPasswordController::class, 'resetPassword'])->name("reset-password");
 

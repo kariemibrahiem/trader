@@ -88,7 +88,7 @@
     <div>
       {{-- <button class="btn btn-success" id="bulkStatusUpdate">{{trns("Update_Selected")}}</button> --}}
       <button class="btn btn-danger" id="deleteSelected">{{ trns("Delete_Selected") }}</button>
-      <a href="{{ route($route . '.create') }}" class="btn btn-primary">{{ trns('Add_New') }} {{ $route }}</a>
+      <a href="{{ route($route . '.create') }}" class="btn btn-primary">{{ trns('Add_New') }} </a>
     </div>
   </h5>
    <!-- Delete Selected Modal -->
