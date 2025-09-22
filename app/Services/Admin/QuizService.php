@@ -75,8 +75,21 @@ class QuizService extends BaseService
                                         <i class="fas fa-trash"></i>
                                     </button>';
                             }
+                        if ($user && $user->can("questions_read")) {
+                            $buttons .= '
+                            <button type="button" 
+                                    class="btn btn-primary btn-sm rounded-pill" 
+                                    style="opacity:0.7;" 
+                                    title="View Questions"
+                                    onclick="window.location.href=\'' . route("questions.index") . '?quiz_id=' . $obj->id . '\'">
+                                ' . trns("questions") . '
+                            </button>';
+                        }
 
-                            return $buttons;
+
+
+
+                return $buttons;
                         })
                 ->addIndexColumn()
                 ->escapeColumns([])

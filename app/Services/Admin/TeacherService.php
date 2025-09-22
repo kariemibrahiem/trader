@@ -165,9 +165,14 @@ class TeacherService extends BaseService
         $data = $request;
         $oldObj = $this->getById($id);
 
+        if(isset($data["password"]) && $data["password"]){
+            $data["password"]  = $data['password'];
+        }else{
+            unset($data["password"]);
+        }
         // Profile Image
         if (isset($data['profile_image'])) {
-            $data["profile_image"] = $this->handleFiles($data["profile_image"] , $this->route);
+            $data["profile_image"] = $this->handleFile($data["profile_image"] , $this->route);
 
             if ($oldObj->profile_image) {
                 $this->deleteFile($oldObj->profile_image);
@@ -176,15 +181,17 @@ class TeacherService extends BaseService
 
         // CV
         if (isset($data['cv'])) {
-            $data["cv"] = $this->handleFiles($data["cv"] , $this->route);
+            $data["cv"] = $this->handleFile($data["cv"] , $this->route);
 
             if ($oldObj->cv) {
                 $this->deleteFile($oldObj->cv);
             }
         }
         if (isset($data['course_type']) && is_array($data['course_type'])) {
-            $data['course_type'] = implode(',', $data['course_type']);
+            $validCourseTypes = array_column(\App\Enums\CourseTypesEnums::cases(), 'value');
+            $data['course_type'] = array_filter($data['course_type'], fn($value) => in_array($value, $validCourseTypes));
         }
+
 
         $data['status'] =  1;
 

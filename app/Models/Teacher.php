@@ -35,6 +35,9 @@ class Teacher extends Authenticatable implements MustVerifyEmail
     protected $hidden = [
         'password'
     ];
+
+
+
     protected function casts()
     {
         return [

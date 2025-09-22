@@ -75,12 +75,25 @@ $navbarDetached = ($navbarDetached ?? '');
 
   <div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
     <!-- Search -->
-    <div class="navbar-nav align-items-center">
-      <div class="nav-item d-flex align-items-center">
-        <i class="bx bx-search fs-4 lh-0"></i>
-        <input type="text" class="form-control border-0 shadow-none ps-1 ps-sm-2" placeholder="Search..." aria-label="Search...">
+{{--    <div class="navbar-nav align-items-center">--}}
+{{--      <div class="nav-item d-flex align-items-center">--}}
+{{--        <i class="bx bx-search fs-4 lh-0"></i>--}}
+{{--        <input type="text" class="form-control border-0 shadow-none ps-1 ps-sm-2" placeholder="Search..." aria-label="Search...">--}}
+{{--      </div>--}}
+{{--    </div>--}}
+
+      <div class="app-brand demo">
+          <a href="{{url('/')}}" class="app-brand-link">
+      <span class="app-brand-logo demo">
+        @include('_partials.macros',["width"=>25,"withbg"=>'var(--bs-primary)'])
+      </span>
+              <span class="app-brand-text demo menu-text fw-bold ms-2">{{config('variables.templateName')}}</span>
+          </a>
+
+          <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
+              <i class="bx bx-chevron-left bx-sm align-middle"></i>
+          </a>
       </div>
-    </div>
 
     <!-- Navbar items -->
     <ul class="navbar-nav flex-row align-items-center ms-auto">
@@ -89,7 +102,11 @@ $navbarDetached = ($navbarDetached ?? '');
 
 
       <!-- Language dropdown -->
-    <li class="nav-item dropdown ms-2" style=" z-index: 2000 !important; position: absolute; left: 130px;">
+    <li class="nav-item dropdown ms-2"
+        @if(app()->getLocale() == "ar")
+            style="z-index: 2000 !important; position: absolute; left: 130px;"
+        @endif
+    >
       <a class="nav-link dropdown-toggle btn btn-sm btn-light py-1" href="#" id="langDropdown"
         role="button" data-bs-toggle="dropdown" aria-expanded="false">
         🌐 {{ strtoupper(app()->getLocale()) }}
@@ -103,10 +120,21 @@ $navbarDetached = ($navbarDetached ?? '');
 
 
       <!-- User dropdown -->
-      <li class="nav-item navbar-dropdown dropdown-user dropdown ms-2">
+      <li class="nav-item navbar-dropdown dropdown-user dropdown ms-2"
+      @if(app()->getLocale() == "ar")
+          style=" z-index: 2000 !important; position: absolute; left: 40px;"
+      @endif
+      >
         <a class="nav-link dropdown-toggle hide-arrow" href="#" data-bs-toggle="dropdown" aria-expanded="false">
           <div class="avatar avatar-online">
-            <img src="{{ asset('assets/img/avatars/1.png') }}" alt class="w-px-40 h-auto rounded-circle">
+              @php
+                  $adminImage = auth('admin')->user()->image;
+                  $imagePath = $adminImage && file_exists(public_path($adminImage))
+                      ? asset($adminImage)
+                      : asset('assets/img/avatars/1.png');
+              @endphp
+
+              <img alt="{{ trns('admin_image') }}" src="{{ $imagePath }}" class="w-px-40 h-auto rounded-circle">
           </div>
         </a>
 
@@ -116,7 +144,14 @@ $navbarDetached = ($navbarDetached ?? '');
               <div class="d-flex">
                 <div class="flex-shrink-0 me-3">
                   <div class="avatar avatar-online">
-                    <img src="{{ asset('assets/img/avatars/1.png') }}" alt class="w-px-40 h-auto rounded-circle">
+                      @php
+                          $adminImage = auth('admin')->user()->image;
+                          $imagePath = $adminImage && file_exists(public_path($adminImage))
+                              ? asset($adminImage)
+                              : asset('assets/img/avatars/1.png');
+                      @endphp
+
+                      <img alt="{{ trns('admin_image') }}" src="{{ $imagePath }}" class="w-px-40 h-auto rounded-circle">
                   </div>
                 </div>
                 <div class="flex-grow-1">
