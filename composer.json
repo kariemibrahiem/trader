@@ -22,6 +22,7 @@
     "realrashid/sweet-alert": "^7.3",
     "rosell-dk/webp-convert": "^2.9",
     "spatie/laravel-permission": "^6.21",
+    "spatie/laravel-translatable": "^6.11",
     "stevebauman/location": "^7.6",
     "stichoza/google-translate-php": "^5.3",
     "twbs/bootstrap": "^5.3",

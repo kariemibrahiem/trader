@@ -23,18 +23,26 @@ class EducationLevelService extends BaseService
         if ($request->ajax()) {
             $obj = $this->getDataTable();
             return DataTables::of($obj)
-            ->editColumn("education_system", function($obj){
-                return $obj->educationSystem ? $obj->educationSystem->name : '';
+            ->editColumn('education_system', function ($obj) {
+                return $obj->educationSystem 
+                    ? $obj->educationSystem->getTranslation('name', app()->getLocale()) 
+                    : '';
             })
+            ->addColumn('country', function ($obj) {
+                return $obj->educationSystem && $obj->educationSystem->country
+                    ? $obj->educationSystem->country->getTranslation('name', app()->getLocale())
+                    : '';
+            })
+
             ->editColumn('created_at', function ($obj) {
                     return $obj->created_at ? $obj->created_at->format('Y-m-d') : '';
                 })
-            ->addColumn("country", function($obj){
-                return $obj->educationSystem && $obj->educationSystem->country ? $obj->educationSystem->country->name : '';
-            })
             ->editColumn('description', function($obj){
-                return $obj->description ? \Illuminate\Support\Str::limit($obj->description, 50) : '';
+                return $obj->description ? $obj->getTranslation('description', app()->getLocale()) : '';
             })
+            ->editColumn('name', function ($obj) {
+                    return $obj->getTranslation("name", app()->getLocale());
+                })
                 ->addColumn('action', function ($obj) {
                             $user = Auth::guard('admin')->user();
                             $buttons = '';

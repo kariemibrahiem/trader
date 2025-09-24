@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Translatable\HasTranslations;
 
 class Content extends Model
 {
+    use HasTranslations;
+    protected $translatable = ['title', 'description'];
     protected $table="contents";
 
     protected $fillable=["title","description"];

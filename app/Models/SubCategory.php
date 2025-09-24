@@ -3,9 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Testing\Fluent\Concerns\Has;
+use Spatie\Translatable\HasTranslations;
 
 class SubCategory extends Model
 {
+    use HasTranslations;
+    protected $translatable = ['name', 'description'];
     protected $table = 'sub_categories';
 
     protected $fillable = [

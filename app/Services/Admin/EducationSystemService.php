@@ -23,12 +23,18 @@ class EducationSystemService extends BaseService
             $obj = $this->getDataTable();
             return DataTables::of($obj)
             ->editColumn('country', function ($obj) {
-                return $obj->country 
-                    ? "<span class='badge rounded-pill bg-success text-white' style='opacity:0.7; padding:0.35em 0.75em;'>{$obj->country->name}</span>" 
-                    : '';
+                if ($obj->country) {
+                    $name = $obj->country->getTranslation('name', app()->getLocale());
+                    return "<span class='badge rounded-pill bg-success text-white' style='opacity:0.7; padding:0.35em 0.75em;'>{$name}</span>";
+                }
+                return '';
             })
+
             ->editColumn('created_at', function ($obj) {
                     return $obj->created_at ? $obj->created_at->format('Y-m-d') : '';
+                })
+                ->editColumn('name', function ($obj) {
+                    return $obj->getTranslation("name", app()->getLocale());
                 })
                 ->addColumn('action', function ($obj) {
                             $user = Auth::guard('admin')->user();

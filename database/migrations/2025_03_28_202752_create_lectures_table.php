@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('lectures', function (Blueprint $table) {
             $table->id();
-            $table->string("title");
-            $table->text("description")->nullable();
+            $table->json("title");
+            $table->json("description")->nullable();
             $table->double("deuration")->nullable();
             $table->string("video")->nullable();
             $table->bigInteger("content_id")->unsigned();

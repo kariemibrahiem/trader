@@ -13,38 +13,39 @@ class EducationLevelRequest extends FormRequest
 
     public function rules()
     {
-        if ($this->isMethod('put')) {
-            return $this->update();
-        } else {
-            return $this->store();
-        }
+        return $this->isMethod('put') ? $this->update() : $this->store();
     }
 
     protected function store(): array
     {
         return [
-            'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
+            'name.ar' => 'required|string|max:255',
+            'name.en' => 'required|string|max:255',
+            'description.ar' => 'nullable|string',
+            'description.en' => 'nullable|string',
             'education_system_id' => 'required|exists:education_systems,id',
         ];
     }
 
     protected function update(): array
     {
-        return [
-            'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'education_system_id' => 'required|exists:education_systems,id',
-        ];
+        return $this->store();
     }
 
-    public function messages()
+    public function messages(): array
     {
         return [
-            'name.required' => trns('The name field is required.'),
-            'name.string' => trns('The name must be a string.'),
-            'name.max' => trns('The name may not be greater than 255 characters.'),
-            'description.string' => trns('The description must be a string.'),
+            'name.ar.required' => trns('The Arabic name field is required.'),
+            'name.ar.string' => trns('The Arabic name must be a string.'),
+            'name.ar.max' => trns('The Arabic name may not be greater than 255 characters.'),
+
+            'name.en.required' => trns('The English name field is required.'),
+            'name.en.string' => trns('The English name must be a string.'),
+            'name.en.max' => trns('The English name may not be greater than 255 characters.'),
+
+            'description.ar.string' => trns('The Arabic description must be a string.'),
+            'description.en.string' => trns('The English description must be a string.'),
+
             'education_system_id.required' => trns('The education system field is required.'),
             'education_system_id.exists' => trns('The selected education system is invalid.'),
         ];

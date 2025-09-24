@@ -6,6 +6,7 @@ use App\Models\Country as ObjModel;
 use App\Services\BaseService;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Auth;
+use Nette\Utils\Random;
 
 class CountryService extends BaseService
 {
@@ -25,6 +26,10 @@ class CountryService extends BaseService
                 ->editColumn('created_at', function ($obj) {
                     return $obj->created_at ? $obj->created_at->format('Y-m-d') : '';
                 })
+                ->editColumn('name', function ($obj) {
+                    return $obj->getTranslation("name", app()->getLocale());
+                })
+                
                 ->addColumn('action', function ($obj) {
                             $user = Auth::guard('admin')->user();
                             $buttons = '';
@@ -80,6 +85,7 @@ class CountryService extends BaseService
             $data['image'] = $this->handleFile($data['image'], 'Country');
         }
 
+        $data["code"] = Random::generate(6, '0-9');
         try {
             $this->createData($data);
             return redirect()->route("{$this->route}.index")->with(['success' => trns('The operation was successful.')]);

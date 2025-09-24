@@ -17,7 +17,7 @@ class SubjectResource extends JsonResource
     {
         return [
             'id' => $this->whenHas("id"),
-            'name' => $this->whenHas('name'),
+            'name' => $this->getTranslation('name', app()->getLocale()),
             "image" => $this->image ? (new ImageService())->imageUrlToBase64($this->image) : null,
             'education_level' => new EducationLevelResource($this->educationLevel),
         ];

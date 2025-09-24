@@ -154,9 +154,18 @@ Route::group(["middleware" => "auth:admin"], function() {
         ->name('questions.destroySelected');
     Route::resource('questions', \App\Http\Controllers\Admin\QuestionController::class);
 
+    Route::resource('contents', \App\Http\Controllers\Admin\ContentController::class);
+    Route::post('/contents/updateColumnSelected', [\App\Http\Controllers\Admin\ContentController::class, 'updateColumnSelected'])
+        ->name('contents.updateColumnSelected');
+    Route::post('/contents/destroySelected', [\App\Http\Controllers\Admin\ContentController::class, 'destroySelected'])
+        ->name('contents.destroySelected');
+
+        
     Route::fallback(function () {
         return view('errors.404');
-    });
+    
+    
+});
 
 });
 Route::post("reset-password", [ForgotPasswordController::class, 'resetPassword'])->name("reset-password");

@@ -28,6 +28,12 @@ class CategoryService extends BaseService
                         ->editColumn("created_at", function ($obj) {
                             return $obj->created_at ? $obj->created_at->format('Y-m-d') : '';
                         })
+                        ->editColumn("name", function ($obj) {
+                            return $obj->getTranslation("name", app()->getLocale());
+                        })
+                        ->editColumn("description", function ($obj) {
+                            return $obj->getTranslation("description", app()->getLocale());
+                        })
                 ->addColumn('action', function ($obj) {
                             $user = Auth::guard('admin')->user();
                             $buttons = '';

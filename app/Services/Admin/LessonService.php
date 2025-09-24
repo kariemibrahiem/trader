@@ -33,7 +33,10 @@ class LessonService extends BaseService
                 return $obj->teacher ? $obj->teacher->name : '';
             })
             ->editColumn("description", function($obj){
-                return $this->subStrText($obj->description, 50);
+                return $obj->getTranslation("description", app()->getLocale());
+            })
+            ->editColumn("title", function($obj){
+                return $obj->getTranslation("title", app()->getLocale());
             })
             ->addColumn('action', function ($obj) {
                 $user = Auth::guard('admin')->user();

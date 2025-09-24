@@ -13,309 +13,87 @@ class CoursesTableSeeder extends Seeder
      */
     public function run(): void
     {
-        $frontEndCourse1=Course::create([
-            'title' => 'Frontend Development',
-            'description' => 'HTML, CSS, JavaScript and frontend frameworks',
-            'sub_category_id' => 1,
-            "teacher_id"=>1,
-            "level"=>CourseLevelsEnums::BEGINNER,
-        ]);
+        $courses = [
+            [
+                'title' => ['en' => 'Frontend Development', 'ar' => 'تطوير الواجهة الأمامية'],
+                'description' => ['en' => 'HTML, CSS, JavaScript and frontend frameworks', 'ar' => 'تعلم HTML و CSS و JavaScript وأطر العمل الخاصة بالواجهة الأمامية'],
+                'sub_category_id' => 1,
+                'teacher_id' => 1,
+                'level' => CourseLevelsEnums::BEGINNER,
+                'contents' => [
+                    [
+                        'title' => ['en' => 'HTML Basics', 'ar' => 'أساسيات HTML'],
+                        'description' => ['en' => 'Learn the structure of web pages using HTML.', 'ar' => 'تعلم هيكل صفحات الويب باستخدام HTML.'],
+                        'lectures' => [
+                            ['title' => ['en' => 'HTML Introduction', 'ar' => 'مقدمة HTML'], 'description' => ['en' => 'Understanding the basics of HTML.', 'ar' => 'فهم أساسيات HTML.'], 'video' => '1077340382'],
+                            ['title' => ['en' => 'HTML Elements', 'ar' => 'عناصر HTML'], 'description' => ['en' => 'Learn about HTML elements and tags.', 'ar' => 'تعلم عن عناصر HTML والعلامات.'], 'video' => '1077340382'],
+                        ],
+                    ],
+                    [
+                        'title' => ['en' => 'CSS Fundamentals', 'ar' => 'أساسيات CSS'],
+                        'description' => ['en' => 'Style your web pages with CSS.', 'ar' => 'قم بتنسيق صفحات الويب الخاصة بك باستخدام CSS.'],
+                        'lectures' => [
+                            ['title' => ['en' => 'CSS Selectors', 'ar' => 'محددات CSS'], 'description' => ['en' => 'Learn about different CSS selectors.', 'ar' => 'تعلم عن محددات CSS المختلفة.'], 'video' => '1077340382'],
+                        ],
+                    ],
+                    [
+                        'title' => ['en' => 'JavaScript Essentials', 'ar' => 'أساسيات JavaScript'],
+                        'description' => ['en' => 'Make your web pages interactive with JavaScript.', 'ar' => 'اجعل صفحات الويب الخاصة بك تفاعلية باستخدام JavaScript.'],
+                        'lectures' => [
+                            ['title' => ['en' => 'JavaScript Variables', 'ar' => 'متغيرات JavaScript'], 'description' => ['en' => 'Understanding variables in JavaScript.', 'ar' => 'فهم المتغيرات في JavaScript.'], 'video' => '1077340382'],
+                        ],
+                    ],
+                    [
+                        'title' => ['en' => 'Frontend Frameworks', 'ar' => 'أطر العمل للواجهة الأمامية'],
+                        'description' => ['en' => 'Explore popular frontend frameworks like React and Vue.', 'ar' => 'استكشف أطر العمل الشهيرة للواجهة الأمامية مثل React و Vue.'],
+                        'lectures' => [
+                            ['title' => ['en' => 'React Components', 'ar' => 'مكونات React'], 'description' => ['en' => 'Learn about components in React.', 'ar' => 'تعلم عن المكونات في React.'], 'video' => '1077340382'],
+                        ],
+                    ],
+                ],
+            ],
 
-        $contents=$frontEndCourse1->contents()->createMany([
             [
-                'title' => 'HTML Basics',
-                'description' => 'Learn the structure of web pages using HTML.',
+                'title' => ['en' => 'React.js', 'ar' => 'ريأكت.js'],
+                'description' => ['en' => 'Frontend framework', 'ar' => 'إطار عمل للواجهة الأمامية'],
+                'sub_category_id' => 1,
+                'teacher_id' => 1,
+                'level' => CourseLevelsEnums::BEGINNER,
+                'contents' => [
+                    [
+                        'title' => ['en' => 'JavaScript Essentials', 'ar' => 'أساسيات JavaScript'],
+                        'description' => ['en' => 'Make your web pages interactive with JavaScript.', 'ar' => 'اجعل صفحات الويب الخاصة بك تفاعلية باستخدام JavaScript.'],
+                        'lectures' => [
+                            ['title' => ['en' => 'JS Variables', 'ar' => 'متغيرات JS'], 'description' => ['en' => 'Variables in JS.', 'ar' => 'المتغيرات في JS.'], 'video' => '1077340382'],
+                        ],
+                    ],
+                    [
+                        'title' => ['en' => 'React Framework', 'ar' => 'إطار عمل React'],
+                        'description' => ['en' => 'Explore React.', 'ar' => 'استكشف React.'],
+                        'lectures' => [
+                            ['title' => ['en' => 'React Components', 'ar' => 'مكونات React'], 'description' => ['en' => 'Learn React components.', 'ar' => 'تعلم مكونات React.'], 'video' => '1077340382'],
+                        ],
+                    ],
+                ],
             ],
-            [
-                'title' => 'CSS Fundamentals',
-                'description' => 'Style your web pages with CSS.',
-            ],
-            [
-                'title' => 'JavaScript Essentials',
-                'description' => 'Make your web pages interactive with JavaScript.',
-            ],
-            [
-                'title' => 'Frontend Frameworks',
-                'description' => 'Explore popular frontend frameworks like React and Vue.',
-            ],
-        ]);
+        ];
 
-        $contents->map(function($conten){
-            $conten->lectures()->createMany([
-                [
-                    'title' => 'HTML Introduction',
-                    'description' => 'Understanding the basics of HTML.',
-                    "video"=>"1077340382",
-                ],
-                [
-                    'title' => 'CSS Selectors',
-                    'description' => 'Learn about different CSS selectors.',
-                    "video"=>"1077340382",
-                ],
-                [
-                    'title' => 'JavaScript Variables',
-                    'description' => 'Understanding variables in JavaScript.',
-                    "video"=>"1077340382",
-                ],
-                [
-                    'title' => 'React Components',
-                    'description' => 'Learn about components in React.',
-                    "video"=>"1077340382",
-                ],
-            ]);
-        });
+        foreach ($courses as $courseData) {
+            $contentsData = $courseData['contents'] ?? [];
+            unset($courseData['contents']);
 
-        $frontEndCourse2=Course::create([
-            'title' => 'React.js',
-            'description' => 'frontend framework',
-            'sub_category_id' => 1,
-            "teacher_id"=>1,
-            "level"=>CourseLevelsEnums::BEGINNER,
-        ]);
+            $course = Course::create($courseData);
 
-        $contents=$frontEndCourse2->contents()->createMany([
-            [
-                'title' => 'JavaScript Essentials',
-                'description' => 'Make your web pages interactive with JavaScript.',
-            ],
-            [
-                'title' => 'React Framework',
-                'description' => 'Explore popular frontend frameworks like React and Vue.',
-            ],
-        ]);
+            foreach ($contentsData as $contentData) {
+                $lecturesData = $contentData['lectures'] ?? [];
+                unset($contentData['lectures']);
 
-        $contents->map(function($conten){
-            $conten->lectures()->createMany([
-                [
-                    'title' => 'HTML Introduction',
-                    'description' => 'Understanding the basics of HTML.',
-                    "video"=>"1077340382",
-                ],
-                [
-                    'title' => 'CSS Selectors',
-                    'description' => 'Learn about different CSS selectors.',
-                    "video"=>"1077340382",
-                ],
-                [
-                    'title' => 'JavaScript Variables',
-                    'description' => 'Understanding variables in JavaScript.',
-                    "video"=>"1077340382",
-                ],
-                [
-                    'title' => 'React Components',
-                    'description' => 'Learn about components in React.',
-                    "video"=>"1077340382",
-                ],
-            ]);
-        });
+                $content = $course->contents()->create($contentData);
 
-        $frontEndCourse3=Course::create([
-            'title' => 'Veu.js Framework',
-            'description' => 'HTML, CSS, JavaScript and Vue.js Framework',
-            'sub_category_id' => 1,
-            "teacher_id"=>1,
-            "level"=>CourseLevelsEnums::BEGINNER,
-        ]);
-
-        $contents=$frontEndCourse3->contents()->createMany([
-            [
-                'title' => 'HTML Basics',
-                'description' => 'Learn the structure of web pages using HTML.',
-            ],
-            [
-                'title' => 'CSS Fundamentals',
-                'description' => 'Style your web pages with CSS.',
-            ],
-            [
-                'title' => 'JavaScript Essentials',
-                'description' => 'Make your web pages interactive with JavaScript.',
-            ],
-            [
-                'title' => 'Vue.js',
-                'description' => 'Explore popular frontend frameworks like React and Vue.',
-            ],
-        ]);
-
-        $contents->map(function($conten){
-            $conten->lectures()->createMany([
-                [
-                    'title' => 'HTML Introduction',
-                    'description' => 'Understanding the basics of HTML.',
-                    "video"=>"1077340382",
-                ],
-                [
-                    'title' => 'CSS Selectors',
-                    'description' => 'Learn about different CSS selectors.',
-                    "video"=>"1077340382",
-                ],
-                [
-                    'title' => 'JavaScript Variables',
-                    'description' => 'Understanding variables in JavaScript.',
-                    "video"=>"1077340382",
-                ],
-                [
-                    'title' => 'React Components',
-                    'description' => 'Learn about components in React.',
-                    "video"=>"1077340382",
-                ],
-            ]);
-        });
-
-        $backEndCourse=Course::create([
-            'title' => 'Backend Development',
-            'description' => 'Server-side programming and database integration',
-            'sub_category_id' => 2,
-            "teacher_id"=>1,
-            "level"=>CourseLevelsEnums::ADVANCED,
-        ]);
-
-        $contents=$backEndCourse->contents()->createMany([
-            [
-                'title' => 'Server-side Programming',
-                'description' => 'Learn about server-side programming languages.',
-            ],
-            [
-                'title' => 'Database Integration',
-                'description' => 'Integrate databases with your backend applications.',
-            ],
-            [
-                'title' => 'API Development',
-                'description' => 'Create RESTful APIs for your applications.',
-            ],
-            [
-                'title' => 'Authentication and Security',
-                'description' => 'Implement authentication and security measures.',
-            ],
-        ]);
-
-        $contents->map(function($conten){
-            $conten->lectures()->createMany([
-                [
-                    'title' => 'Node.js Basics',
-                    'description' => 'Understanding the basics of Node.js.',
-                    "video"=>"1077340382",
-                ],
-                [
-                    'title' => 'Express.js Framework',
-                    'description' => 'Learn about the Express.js framework.',
-                    "video"=>"1077340382",
-                ],
-                [
-                    'title' => 'Database Management',
-                    'description' => 'Understanding database management systems.',
-                    "video"=>"1077340382",
-                ],
-                [
-                    'title' => 'API Security',
-                    'description' => 'Learn about securing APIs.',
-                    "video"=>"1077340382",
-                ],
-            ]);
-        });
-
-        $mobileDevelopmentCourse=Course::create([
-            'title' => 'Mobile Development',
-            'description' => 'Building apps for Android and iOS devices',
-            'sub_category_id' => 3,
-            "teacher_id"=>1,
-            "level"=>CourseLevelsEnums::INTERMEDIATE,
-        ]);
-
-        $contents=$mobileDevelopmentCourse->contents()->createMany([
-            [
-                'title' => 'Android Development',
-                'description' => 'Learn how to build apps for Android devices.',
-            ],
-            [
-                'title' => 'iOS Development',
-                'description' => 'Learn how to build apps for iOS devices.',
-            ],
-            [
-                'title' => 'Cross-Platform Development',
-                'description' => 'Build apps that work on both Android and iOS.',
-            ],
-            [
-                'title' => 'Mobile App Design',
-                'description' => 'Learn about designing user-friendly mobile apps.',
-            ],
-        ]);
-
-        $contents->map(function($conten){
-            $conten->lectures()->createMany([
-                [
-                    'title' => 'Android Studio Setup',
-                    'description' => 'Setting up Android Studio for development.',
-                    "video"=>"1077340382",
-                ],
-                [
-                    'title' => 'Swift Basics',
-                    'description' => 'Understanding the basics of Swift programming.',
-                    "video"=>"1077340382",
-                ],
-                [
-                    'title' => 'React Native Overview',
-                    'description' => 'Learn about React Native for cross-platform development.',
-                    "video"=>"1077340382",
-                ],
-                [
-                    'title' => 'Mobile App Testing',
-                    'description' => 'Learn about testing mobile applications.',
-                    "video"=>"1077340382",
-                ],
-            ]);
-        });
-
-        $dataScienceCourse=Course::create([
-            'title' => 'Data Science',
-            'description' => 'Explore data analysis, machine learning, and artificial intelligence techniques.',
-            'sub_category_id' => 4,
-            "teacher_id"=>1,
-            "level"=>CourseLevelsEnums::EXPERT,
-        ]);
-
-        $contents=$dataScienceCourse->contents()->createMany([
-            [
-                'title' => 'Data Analysis',
-                'description' => 'Learn how to analyze data using various tools.',
-            ],
-            [
-                'title' => 'Machine Learning',
-                'description' => 'Explore machine learning algorithms and techniques.',
-            ],
-            [
-                'title' => 'Data Visualization',
-                'description' => 'Learn how to visualize data effectively.',
-            ],
-            [
-                'title' => 'Artificial Intelligence',
-                'description' => 'Understand the basics of artificial intelligence.',
-            ],
-        ]);
-
-        $contents->map(function($conten){
-            $conten->lectures()->createMany([
-                [
-                    'title' => 'Python for Data Science',
-                    'description' => 'Learn Python programming for data science.',
-                    "video"=>"1077340382",
-                ],
-                [
-                    'title' => 'Machine Learning Algorithms',
-                    'description' => 'Understanding various machine learning algorithms.',
-                    "video"=>"1077340382",
-                ],
-                [
-                    'title' => 'Data Visualization Tools',
-                    'description' => 'Learn about tools for data visualization.',
-                    "video"=>"1077340382",
-                ],
-                [
-                    'title' => 'AI Applications',
-                    'description' => 'Explore applications of artificial intelligence.',
-                    "video"=>"1077340382",
-                ],
-            ]);
-        });
-
+                foreach ($lecturesData as $lectureData) {
+                    $content->lectures()->create($lectureData);
+                }
+            }
+        }
     }
 }

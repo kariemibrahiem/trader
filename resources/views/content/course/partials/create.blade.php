@@ -15,16 +15,28 @@
       @csrf
       <div class="row m-3">
 
-        {{-- Title --}}
+        {{-- Title Arabic --}}
         <div class="col-md-6 mb-3">
-          <label class="form-label" for="title">{{ trns('Title') }}</label>
+          <label class="form-label" for="title_ar">{{ trns('Title') }} ({{ trns('Arabic') }})</label>
           <input type="text"
-                 class="form-control @error('title') is-invalid @enderror"
-                 id="title"
-                 name="title"
-                 value="{{ old('title') }}"
+                 class="form-control @error('title.ar') is-invalid @enderror"
+                 id="title_ar"
+                 name="title[ar]"
+                 value="{{ old('title.ar') }}"
                  required>
-          @error('title')<div class="invalid-feedback">{{ $message }}</div>@enderror
+          @error('title.ar')<div class="invalid-feedback">{{ $message }}</div>@enderror
+        </div>
+
+        {{-- Title English --}}
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="title_en">{{ trns('Title') }} ({{ trns('English') }})</label>
+          <input type="text"
+                 class="form-control @error('title.en') is-invalid @enderror"
+                 id="title_en"
+                 name="title[en]"
+                 value="{{ old('title.en') }}"
+                 required>
+          @error('title.en')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
 
         {{-- Teacher --}}
@@ -62,7 +74,7 @@
         </div>
 
         {{-- Level --}}
-        <div class="col-md-6 mb-3">
+        <div class="col-12 mb-3">
           <label class="form-label" for="level">{{ trns('Level') }}</label>
           <select class="form-select @error('level') is-invalid @enderror"
                   id="level"
@@ -71,7 +83,7 @@
             <option value="">{{ trns('Select Level') }}</option>
             @foreach($levels as $lvl)
               <option value="{{ $lvl->value }}" {{ old('level') == $lvl->value ? 'selected' : '' }}>
-                {{ $lvl->name }}
+                {{ ucfirst($lvl->value) }}
               </option>
             @endforeach
           </select>
@@ -91,14 +103,24 @@
           @error('price')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
 
-        {{-- Description --}}
-        <div class="col-md-12 mb-3">
-          <label for="description" class="form-label">{{ trns('Description') }}</label>
-          <textarea class="form-control @error('description') is-invalid @enderror"
-                    id="description"
-                    name="description"
-                    rows="3">{{ old('description') }}</textarea>
-          @error('description')<div class="invalid-feedback">{{ $message }}</div>@enderror
+        {{-- Description Arabic --}}
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="description_ar">{{ trns('Description') }} ({{ trns('Arabic') }})</label>
+          <textarea class="form-control @error('description.ar') is-invalid @enderror"
+                    id="description_ar"
+                    name="description[ar]"
+                    rows="3">{{ old('description.ar') }}</textarea>
+          @error('description.ar')<div class="invalid-feedback">{{ $message }}</div>@enderror
+        </div>
+
+        {{-- Description English --}}
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="description_en">{{ trns('Description') }} ({{ trns('English') }})</label>
+          <textarea class="form-control @error('description.en') is-invalid @enderror"
+                    id="description_en"
+                    name="description[en]"
+                    rows="3">{{ old('description.en') }}</textarea>
+          @error('description.en')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
 
         {{-- Image --}}

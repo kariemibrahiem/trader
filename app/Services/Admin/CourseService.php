@@ -26,7 +26,7 @@ class CourseService extends BaseService
             $obj = $this->getDataTable();
             return DataTables::of($obj)
             ->editColumn("sub_category_id", function ($obj) {
-                return $obj->subCategory?->name ?? '-';
+                return $obj->subCategory?->getTranslation('name', app()->getLocale()) ?? '-';
             })
             ->editColumn("teacher_id", function ($obj) {
                 return $obj->teacher?->name ?? '-';
@@ -36,6 +36,12 @@ class CourseService extends BaseService
             })
             ->editColumn("image", function ($obj) {
                 return $this->imageDataTable($obj->image);
+            })
+            ->editColumn("title", function ($obj) {
+                return $obj->getTranslation("title", app()->getLocale());
+            })
+            ->editColumn("description", function ($obj) {
+                return $obj->getTranslation("description", app()->getLocale());
             })
             ->addColumn('action', function ($obj) {
                 $user = Auth::guard('admin')->user();

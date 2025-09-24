@@ -26,7 +26,9 @@ enum PermissionEnums: string
     case QUIZs = "quizs";
     case ORDERs = "orders";
     case TRANSACTIONs = "transactions";
-    case QUESTIONs = "questions";
+    case QUESTIONs = "questions";
+    case CONTENTs = "contents";
+
 
 
 

@@ -16,8 +16,8 @@ class EducationLevelResource extends JsonResource
     {
         return[
                 'id' => $this->id,
-                'name' => $this->name,
-                "description"=>$this->description,
+                'name' => $this->getTranslation('name', app()->getLocale()),
+                "description"=>$this->getTranslation('description', app()->getLocale()),
                 'education_system' => new EducationSystemResource($this->educationSystem),
             ];
     }
