@@ -31,7 +31,13 @@ class SubCategoryService extends BaseService
                     return $this->imageDataTable($obj->image);
                 })
                 ->editColumn("category", function ($obj) {
-                    return $obj->category ? $obj->category->name : '';
+                    return $obj->category ? $obj->category->getTranslation("name", app()->getLocale()) : '';
+                })
+                ->editColumn("name", function ($obj) {
+                    return $obj->getTranslation("name", app()->getLocale());
+                })
+                ->editColumn("description", function ($obj) {
+                    return $obj->getTranslation("description", app()->getLocale());
                 })
                 ->addColumn('action', function ($obj) {
                     $user = Auth::guard('admin')->user();

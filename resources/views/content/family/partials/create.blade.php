@@ -118,7 +118,7 @@
                   id="education_level_id" name="education_level_id" required>
             @foreach($educationLevels as $level)
               <option value="{{ $level->id }}" {{ old('education_level_id') == $level->id ? 'selected' : '' }}>
-                {{ $level->name }}
+                {{ $level->getTranslation('name', app()->getLocale()) }}
               </option>
             @endforeach
           </select>

@@ -16,16 +16,28 @@
       @method('PUT')
       <div class="row m-3">
 
-        {{-- Title --}}
+        {{-- Title Arabic --}}
         <div class="col-md-6 mb-3">
-          <label class="form-label" for="title">{{ trns('Title') }}</label>
+          <label class="form-label" for="title_ar">{{ trns('Title') }} ({{ trns('Arabic') }})</label>
           <input type="text"
-                 class="form-control @error('title') is-invalid @enderror"
-                 id="title"
-                 name="title"
-                 value="{{ old('title', $obj->title) }}"
+                 class="form-control @error('title.ar') is-invalid @enderror"
+                 id="title_ar"
+                 name="title[ar]"
+                 value="{{ old('title.ar', $obj->getTranslation('title', 'ar')) }}"
                  required>
-          @error('title')<div class="invalid-feedback">{{ $message }}</div>@enderror
+          @error('title.ar')<div class="invalid-feedback">{{ $message }}</div>@enderror
+        </div>
+
+        {{-- Title English --}}
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="title_en">{{ trns('Title') }} ({{ trns('English') }})</label>
+          <input type="text"
+                 class="form-control @error('title.en') is-invalid @enderror"
+                 id="title_en"
+                 name="title[en]"
+                 value="{{ old('title.en', $obj->getTranslation('title', 'en')) }}"
+                 required>
+          @error('title.en')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
 
         {{-- Teacher --}}
@@ -63,24 +75,21 @@
         </div>
 
         {{-- Level --}}
-      <div class="col-md-6 mb-3">
-        <label class="form-label" for="level">{{ trns('Level') }}</label>
-        <select class="form-select @error('level') is-invalid @enderror"
-                id="level"
-                name="level"
-                required>
-          <option value="{{ $obj->level }}" selected >
-              {{ $obj->level }}
-            </option>
-          @foreach($levels as $lvl)
-            <option value="{{ $lvl->value }}" {{ old('level', $obj->level) == $lvl->value ? 'selected' : '' }}>
-              {{ ucfirst($lvl->value) }}
-            </option>
-          @endforeach
-        </select>
-        @error('level')<div class="invalid-feedback">{{ $message }}</div>@enderror
-      </div>
-
+        <div class="col-12 mb-3">
+          <label class="form-label" for="level">{{ trns('Level') }}</label>
+          <select class="form-select @error('level') is-invalid @enderror"
+                  id="level"
+                  name="level"
+                  required>
+            <option value="">{{ trns('Select Level') }}</option>
+            @foreach($levels as $lvl)
+              <option value="{{ $lvl->value }}" {{ old('level', $obj->level) == $lvl->value ? 'selected' : '' }}>
+                {{ ucfirst($lvl->value) }}
+              </option>
+            @endforeach
+          </select>
+          @error('level')<div class="invalid-feedback">{{ $message }}</div>@enderror
+        </div>
 
         {{-- Price --}}
         <div class="col-md-12 mb-3">
@@ -95,38 +104,45 @@
           @error('price')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
 
-        {{-- Description --}}
+        {{-- Description Arabic --}}
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="description_ar">{{ trns('Description') }} ({{ trns('Arabic') }})</label>
+          <textarea class="form-control @error('description.ar') is-invalid @enderror"
+                    id="description_ar"
+                    name="description[ar]"
+                    rows="3">{{ old('description.ar', $obj->getTranslation('description', 'ar')) }}</textarea>
+          @error('description.ar')<div class="invalid-feedback">{{ $message }}</div>@enderror
+        </div>
+
+        {{-- Description English --}}
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="description_en">{{ trns('Description') }} ({{ trns('English') }})</label>
+          <textarea class="form-control @error('description.en') is-invalid @enderror"
+                    id="description_en"
+                    name="description[en]"
+                    rows="3">{{ old('description.en', $obj->getTranslation('description', 'en')) }}</textarea>
+          @error('description.en')<div class="invalid-feedback">{{ $message }}</div>@enderror
+        </div>
+
+        {{-- Image --}}
         <div class="col-md-12 mb-3">
-          <label for="description" class="form-label">{{ trns('Description') }}</label>
-          <textarea class="form-control @error('description') is-invalid @enderror"
-                    id="description"
-                    name="description"
-                    rows="3">{{ old('description', $obj->description) }}</textarea>
-          @error('description')<div class="invalid-feedback">{{ $message }}</div>@enderror
+          <label for="image" class="form-label">{{ trns('Image') }}</label>
+          <input type="file"
+                 class="form-control @error('image') is-invalid @enderror"
+                 id="image"
+                 name="image"
+                 accept="image/*">
+
+          @if($obj->image)
+            <div class="mt-2">
+              <img src="{{ asset($obj->image) }}"
+                   alt="{{ $obj->getTranslation('title', app()->getLocale()) }}"
+                   class="img-thumbnail"
+                   style="max-height: 150px;">
+            </div>
+          @endif
+          @error('image')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
-
-     {{-- Image --}}
-    <div class="mb-3 col-md-12">
-      <label for="image" class="form-label">{{ trns('Image') }}</label>
-      <input type="file"
-            class="form-control @error('image') is-invalid @enderror"
-            id="image"
-            name="image"
-            accept="image/*">
-      
-      {{-- Show current image if exists --}}
-      @if($obj->image)
-        <div class="mt-2">
-          <img src="{{ asset($obj->image) }}"
-              alt="{{ $obj->title }}"
-              class="img-thumbnail"
-              style="max-height: 150px;">
-        </div>
-      @endif
-
-      @error('image')<div class="invalid-feedback">{{ $message }}</div>@enderror
-    </div>
-
 
       </div>
 

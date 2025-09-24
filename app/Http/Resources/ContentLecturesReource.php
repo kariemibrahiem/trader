@@ -30,9 +30,9 @@ class ContentLecturesReource extends JsonResource
 
         return [
             "id"=>$this->id,
-            "title"=>$this->title,
-            "description"=>$this->description,
-            "duration"=>$this->deuration,
+            "title"=>$this->getTranslation('title', app()->getLocale()),
+            "description"=>$this->getTranslation('description', app()->getLocale()),
+            "duration"=>$this->duration,
             "videoUrl"=>$user?($hasEnrolled?(new ViemoService())->getVideoUrl($this->video):null):null,
         ];
     }

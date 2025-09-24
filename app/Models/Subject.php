@@ -2,9 +2,12 @@
 
 namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Translatable\HasTranslations;
 
 class Subject extends Model
 {
+    use HasTranslations;
+    protected $translatable = ['name'];
     protected $table = 'subjects';
     public $timestamps = true;
     protected $fillable = [

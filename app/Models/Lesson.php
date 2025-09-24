@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Lesson extends Model 
 {
+    use \Spatie\Translatable\HasTranslations;
+    protected $translatable = ['title','description'];
     protected $table = 'lessons';
     public $timestamps = true;
     protected $fillable = array('teacher_id','price','title','logo','description');

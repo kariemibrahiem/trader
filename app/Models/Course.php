@@ -3,9 +3,12 @@
 namespace App\Models;
 use App\Enums\CourseLevelsEnums;
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Translatable\HasTranslations;
 
 class Course extends Model
 {
+    use HasTranslations;
+    protected $translatable = ['title', 'description'];
     protected $table = 'courses';
 
     protected $fillable = [
@@ -18,12 +21,17 @@ class Course extends Model
         'level',
     ];
 
-    protected function casts()
-    {
-        return [
-            "level" => CourseLevelsEnums::class,
-        ];
-    }
+    // protected function casts()
+    // {
+    //     return [
+    //         "level" => CourseLevelsEnums::class,
+    //     ];
+    // }
+
+    protected $casts = [
+        'level' => CourseLevelsEnums::class,
+    ];
+
 
     public function subCategory()
     {

@@ -13,7 +13,9 @@ class SubjectTableSeeder extends Seeder
      */
     public function run(): void
     {
-        Subject::insert([
+
+
+        $subjects = [
             ['education_level_id' => 1, 'name' => 'Arabic'], // Kindergarten
             ['education_level_id' => 1, 'name' => 'Basic Math'],
             ['education_level_id' => 1, 'name' => 'Social Skills'],
@@ -601,6 +603,21 @@ class SubjectTableSeeder extends Seeder
             ['education_level_id' => 77, 'name' => 'Islamic Studies'],
             ['education_level_id' => 77, 'name' => 'Moral Education'],
             ['education_level_id' => 77, 'name' => 'Reflective Project'],
-        ]);
+        ];
+
+
+       function insertSubjectsWithTranslations(array $subjects)
+        {
+            foreach ($subjects as $subject) {
+                Subject::create([
+                    'education_level_id' => $subject['education_level_id'],
+                    'name' => [
+                        'en' => $subject['name'],
+                        'ar' => trns($subject['name']), // assuming trns() returns Arabic translation
+                    ],
+                ]);
+            }
+        }
+
     }
 }

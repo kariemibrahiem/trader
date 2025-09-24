@@ -29,10 +29,10 @@ class QuizService extends BaseService
                 return $obj->teacher ? $obj->teacher->name : '';
             })
             ->editColumn("subject_id", function($obj){
-                return $obj->subject ? $obj->subject->name : '';
+                return $obj->subject ? $obj->subject->getTranslation('name', app()->getLocale()) : '';
             })
             ->editColumn("education_level_id", function($obj){
-                return $obj->educationLevel ? $obj->educationLevel->name : '';
+                return $obj->educationLevel ? $obj->educationLevel->getTranslation('name', app()->getLocale()) : '';
             })
             ->editColumn("date", function($obj){
                 return $obj->date ? \Carbon\Carbon::parse($obj->date)->format('Y-m-d') : '';
@@ -44,6 +44,9 @@ class QuizService extends BaseService
                 return $obj->start_time 
                     ? \Carbon\Carbon::parse($obj->start_time)->format('h:i A') 
                     : '';
+            })
+            ->editColumn("title", function($obj) {
+                return $obj->getTranslation('title', app()->getLocale());
             })
             ->editColumn("end_time", function($obj) {
                 return $obj->end_time 

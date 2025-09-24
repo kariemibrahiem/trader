@@ -10,7 +10,7 @@ class CreateCountriesTable extends Migration {
 	{
 		Schema::create('countries', function(Blueprint $table) {
 			$table->id('id');
-			$table->string('name');
+			$table->json('name');
 			$table->string("code");
 			$table->timestamps();
 		});

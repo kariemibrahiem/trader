@@ -17,16 +17,28 @@
 
       <div class="row m-3">
 
-        {{-- Title --}}
+        {{-- Title Arabic --}}
         <div class="col-md-6 mb-3">
-          <label class="form-label" for="title">{{ trns('Title') }}</label>
+          <label class="form-label" for="title_ar">{{ trns('Title') }} ({{ trns('Arabic') }})</label>
           <input type="text"
-                 class="form-control @error('title') is-invalid @enderror"
-                 id="title"
-                 name="title"
-                 value="{{ old('title', $obj->title) }}"
+                 class="form-control @error('title.ar') is-invalid @enderror"
+                 id="title_ar"
+                 name="title[ar]"
+                 value="{{ old('title.ar', $obj->getTranslation('title','ar')) }}"
                  required>
-          @error('title')<div class="invalid-feedback">{{ $message }}</div>@enderror
+          @error('title.ar')<div class="invalid-feedback">{{ $message }}</div>@enderror
+        </div>
+
+        {{-- Title English --}}
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="title_en">{{ trns('Title') }} ({{ trns('English') }})</label>
+          <input type="text"
+                 class="form-control @error('title.en') is-invalid @enderror"
+                 id="title_en"
+                 name="title[en]"
+                 value="{{ old('title.en', $obj->getTranslation('title','en')) }}"
+                 required>
+          @error('title.en')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
 
         {{-- Teacher --}}
@@ -60,7 +72,7 @@
         </div>
 
         {{-- Logo --}}
-        <div class="col-md-6 mb-3">
+        <div class="col-12 mb-3">
           <label class="form-label" for="logo">{{ trns('Logo') }}</label>
           <input type="file"
                  class="form-control @error('logo') is-invalid @enderror"
@@ -70,7 +82,7 @@
           @if($obj->logo)
             <div class="mt-2">
               <img src="{{ asset($obj->logo) }}"
-                   alt="{{ $obj->title }}"
+                   alt="{{ $obj->getTranslation('title', app()->getLocale()) }}"
                    class="img-thumbnail"
                    style="max-height: 150px;">
             </div>
@@ -78,15 +90,26 @@
           @error('logo')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
 
-        {{-- Description --}}
-        <div class="col-md-12 mb-3">
-          <label class="form-label" for="description">{{ trns('Description') }}</label>
-          <textarea class="form-control @error('description') is-invalid @enderror"
-                    id="description"
-                    name="description"
+        {{-- Description Arabic --}}
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="description_ar">{{ trns('Description') }} ({{ trns('Arabic') }})</label>
+          <textarea class="form-control @error('description.ar') is-invalid @enderror"
+                    id="description_ar"
+                    name="description[ar]"
                     rows="3"
-                    required>{{ old('description', $obj->description) }}</textarea>
-          @error('description')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                    required>{{ old('description.ar', $obj->getTranslation('description','ar')) }}</textarea>
+          @error('description.ar')<div class="invalid-feedback">{{ $message }}</div>@enderror
+        </div>
+
+        {{-- Description English --}}
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="description_en">{{ trns('Description') }} ({{ trns('English') }})</label>
+          <textarea class="form-control @error('description.en') is-invalid @enderror"
+                    id="description_en"
+                    name="description[en]"
+                    rows="3"
+                    required>{{ old('description.en', $obj->getTranslation('description','en')) }}</textarea>
+          @error('description.en')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
 
       </div>

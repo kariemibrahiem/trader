@@ -4,9 +4,11 @@ namespace App\Models;
 
 use App\Enums\PaymentStatusEnums;
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Translatable\HasTranslations;
 
 class Order extends Model
 {
+
     protected $table = 'orders';
 
     protected $fillable = [

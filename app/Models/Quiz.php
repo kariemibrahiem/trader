@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Translatable\HasTranslations;
 
 class Quiz extends Model
 {
+    use HasTranslations;
+    protected $translatable = ['title'];
     protected $table = 'quizzes';
 
     protected $fillable = [

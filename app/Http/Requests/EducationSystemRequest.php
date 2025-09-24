@@ -13,35 +13,34 @@ class EducationSystemRequest extends FormRequest
 
     public function rules()
     {
-        if ($this->isMethod('put')) {
-            return $this->update();
-        } else {
-            return $this->store();
-        }
+        return $this->isMethod('put') ? $this->updateRules() : $this->storeRules();
     }
 
-    protected function store(): array
+    protected function storeRules(): array
     {
         return [
-            'name' => 'required|string|max:255',
+            'name.ar' => 'required|string|max:255',
+            'name.en' => 'required|string|max:255',
             'country_id' => 'required|exists:countries,id',
         ];
     }
 
-    protected function update(): array
+    protected function updateRules(): array
     {
-        return [
-            'name' => 'required|string|max:255',
-            'country_id' => 'required|exists:countries,id',
-        ];
+        return $this->storeRules();
     }
 
-    public function messages()
+    public function messages(): array
     {
         return [
-            'name.required' => trns('The name field is required.'),
-            'name.string' => trns('The name must be a string.'),
-            'name.max' => trns('The name may not be greater than 255 characters.'),
+            'name.ar.required' => trns('The Arabic name field is required.'),
+            'name.ar.string' => trns('The Arabic name must be a string.'),
+            'name.ar.max' => trns('The Arabic name may not be greater than 255 characters.'),
+
+            'name.en.required' => trns('The English name field is required.'),
+            'name.en.string' => trns('The English name must be a string.'),
+            'name.en.max' => trns('The English name may not be greater than 255 characters.'),
+
             'country_id.required' => trns('The country field is required.'),
             'country_id.exists' => trns('The selected country is invalid.'),
         ];

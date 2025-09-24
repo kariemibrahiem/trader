@@ -27,7 +27,10 @@ class SubjectService extends BaseService
                     return $this->imageDataTable($obj->image);
                 })
                 ->editColumn('education_level', function ($obj) {
-                    return $obj->educationLevel ? $obj->educationLevel->name : '';
+                    return $obj->educationLevel ? $obj->educationLevel->getTranslation('name', app()->getLocale()) : '';
+                })
+                ->editColumn("name", function ($obj) {
+                    return $obj->getTranslation("name", app()->getLocale());
                 })
                 ->addColumn('created_at', function ($obj) {
                     return $obj->created_at ? $obj->created_at->format('Y-m-d') : '';
