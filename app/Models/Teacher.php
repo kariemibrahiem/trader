@@ -97,4 +97,11 @@ class Teacher extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Quiz::class, 'teacher_id');
     }
 
+    public function notifications()
+    {
+        return $this->morphToMany(Notification::class, 'modelable', 'model_has_notifications', 'model_id', 'notification_id')
+                    ->wherePivot('model_type', self::class)
+                    ->withTimestamps();
+    }
+
 }

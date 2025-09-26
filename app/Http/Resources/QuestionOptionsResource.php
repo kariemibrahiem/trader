@@ -16,7 +16,7 @@ class QuestionOptionsResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'title' => $this->title,
+            'title' => $this->getTranslation('title', app()->getLocale()),
             'is_correct' => $this->is_correct,
         ];
     }

@@ -16,7 +16,7 @@ class QuizzResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'title' => $this->title,
+            'title' => $this->getTranslation('title', app()->getLocale()),
             'academic_year' => $this->academic_year,
             'start_time' => $this->start_time,
             'end_time' => $this->end_time,

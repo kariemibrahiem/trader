@@ -35,6 +35,9 @@ class LessonService extends BaseService
             ->editColumn("description", function($obj){
                 return $obj->getTranslation("description", app()->getLocale());
             })
+            ->addColumn("student_count", function($obj){
+                return $obj->enrollments()->count();
+            })
             ->editColumn("title", function($obj){
                 return $obj->getTranslation("title", app()->getLocale());
             })

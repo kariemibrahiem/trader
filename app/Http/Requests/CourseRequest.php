@@ -30,6 +30,7 @@ class CourseRequest extends FormRequest
             'level' => ['required', Rule::in(array_column(CourseLevelsEnums::cases(), 'value'))],
             'price' => 'required|numeric|min:0',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'discount_id' => 'nullable|exists:course_discounts,id',
         ];
     }
 
@@ -45,6 +46,7 @@ class CourseRequest extends FormRequest
             'level' => ['required', Rule::in(array_column(CourseLevelsEnums::cases(), 'value'))],
             'price' => 'required|numeric|min:0',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'discount_id' => 'nullable|exists:course_discounts,id',
         ];
     }
 
@@ -80,6 +82,7 @@ class CourseRequest extends FormRequest
             'image.image' => trns('The file must be an image.'),
             'image.mimes' => trns('The image must be a file of type: jpeg, png, jpg, gif, svg.'),
             'image.max' => trns('The image may not be greater than 2048 kilobytes.'),
+            'discount_id.exists' => trns('The selected discount is invalid.'),
         ];
     }
 }

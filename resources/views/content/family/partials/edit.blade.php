@@ -106,7 +106,7 @@
         <!-- Profile Image -->
         <div class="col-md-6 mb-3">
           <label class="form-label" for="profile_image">{{ trns('Profile Image') }}</label>
-          <input class="form-control @error('profile_image') is-invalid @enderror"
+          <input accept="image/*" class="form-control @error('profile_image') is-invalid @enderror"
                  type="file" id="profile_image" name="profile_image">
           @if($obj->profile_image)
             <img src="{{ $obj->profile_image }}" alt="Profile Image" class="img-thumbnail mt-2" style="width:50px;height:50px;">

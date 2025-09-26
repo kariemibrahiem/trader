@@ -27,6 +27,8 @@ class DatabaseSeeder extends Seeder
             CoursesTableSeeder::class,
             LessonsTableSeeder::class,
             UsersTableSeeder::class,
+            StudentSeeder::class,
+            ChatSeeder::class
              
 
         ]);

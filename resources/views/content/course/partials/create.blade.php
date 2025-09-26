@@ -134,6 +134,22 @@
           @error('image')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
 
+        {{-- course discount id  --}}
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="discount_id">{{ trns('Course Discount') }}</label>
+          <select class="form-select @error('discount_id') is-invalid @enderror"
+                  id="discount_id"
+                  name="discount_id">
+            <option value="">{{ trns('Select Course Discount') }}</option>
+            @foreach($courseDiscounts as $courseDiscount)
+              <option value="{{ $courseDiscount->id }}" {{ old('discount_id') == $courseDiscount->id ? 'selected' : '' }}>
+                {{ $courseDiscount->getTranslation('title', app()->getLocale()) }} - ({{ $courseDiscount->discount_value }}%)
+              </option>
+            @endforeach
+          </select>
+          @error('discount_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
+        </div>
+
       </div>
 
       <div class="m-3">

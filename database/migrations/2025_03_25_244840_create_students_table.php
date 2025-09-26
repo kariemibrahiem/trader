@@ -16,6 +16,7 @@ class CreateStudentsTable extends Migration {
 			$table->string('email');
 			$table->string('password', 255);
 			$table->string('phone', 255)->nullable();
+			$table->boolean('status')->default(1);
 			$table->string('address', 255)->nullable();
 			$table->timestamp("email_verified_at")->nullable();
 			$table->string("gender")->default(GenderTypesEnums::Male->value);

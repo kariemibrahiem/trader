@@ -127,12 +127,17 @@
 
                 {{-- Teacher --}}
                 <th>{{ trns('Teacher') }}</th>
+                
+                {{-- discount --}}
+                <th>{{ trns('discount') }}</th>
 
                 {{-- Sub Category --}}
                 <th>{{ trns('Sub Category') }}</th>
 
                 {{-- Level --}}
                 <th>{{ trns('Level') }}</th>
+
+                <th>{{ trns('student_count') }}</th>
 
                 {{-- Price --}}
                 <th>{{ trns('Price') }}</th>
@@ -199,6 +204,11 @@ $(document).ready(function () {
                     data: 'teacher_id', 
                     name: 'teacher_id' 
                 },
+                // discount
+                { 
+                    data: 'discount_id', 
+                    name: 'discount_id' 
+                },
 
                 // Sub Category
                 { 
@@ -210,6 +220,13 @@ $(document).ready(function () {
                 { 
                     data: 'level', 
                     name: 'level',
+                  
+                },
+                
+                // student_count
+                { 
+                    data: 'student_count', 
+                    name: 'student_count',
                   
                 },
 

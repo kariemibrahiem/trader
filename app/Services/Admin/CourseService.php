@@ -4,6 +4,7 @@ namespace App\Services\Admin;
 
 use App\Enums\CourseLevelsEnums;
 use App\Models\Course as ObjModel;
+use App\Models\CourseDiscount;
 use App\Models\SubCategory;
 use App\Models\Teacher;
 use App\Services\BaseService;
@@ -15,7 +16,7 @@ class CourseService extends BaseService
     protected string $folder = 'content/course';
     protected string $route = 'courses';
 
-    public function __construct(ObjModel $objModel , protected Teacher $teacherModel , protected SubCategory $subCategoryModel)
+    public function __construct(ObjModel $objModel , protected CourseDiscount $courseDiscountModel , protected Teacher $teacherModel , protected SubCategory $subCategoryModel)
     {
         parent::__construct($objModel);
     }
@@ -40,8 +41,14 @@ class CourseService extends BaseService
             ->editColumn("title", function ($obj) {
                 return $obj->getTranslation("title", app()->getLocale());
             })
+            ->addColumn("student_count", function ($obj) {
+                return $obj->enrollments()->count();
+            })
             ->editColumn("description", function ($obj) {
                 return $obj->getTranslation("description", app()->getLocale());
+            })
+            ->editColumn("discount_id", function ($obj) {
+                return $obj->discount?->getTranslation('title', app()->getLocale()) ?? '-';
             })
             ->addColumn('action', function ($obj) {
                 $user = Auth::guard('admin')->user();
@@ -90,6 +97,8 @@ class CourseService extends BaseService
             "teachers" => $this->teacherModel->all(),
             "subCategories" => $this->subCategoryModel->all(),
             "levels" => CourseLevelsEnums::cases(),
+            "courseDiscounts" => $this->courseDiscountModel->get(),
+            
         ]);
     }
 
@@ -117,6 +126,7 @@ class CourseService extends BaseService
             "subCategories" => $this->subCategoryModel->all(),
             'updateRoute' => route("{$this->route}.update", (int)$obj->id),
             "levels" => CourseLevelsEnums::cases(),
+            "courseDiscounts" => $this->courseDiscountModel->get(),
         ]);
     }
 

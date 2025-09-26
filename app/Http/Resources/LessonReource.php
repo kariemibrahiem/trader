@@ -19,10 +19,10 @@ class LessonReource extends JsonResource
         return [
             "id"=>$this->id,
             "price"=>$this->price,
-            "title"=>$this->title,
+            "title"=>$this->getTranslation("title",app()->getLocale()),
             "hasEnrolled"=>$user?hasEnrolledLesson($user,$this->id):null,
             "logo"=>$this->logo?(new ImageService())->imageUrlToBase64("teachers/lessons/$this->logo"):"",
-            "description"=>$this->description,
+            "description"=>$this->getTranslation("description",app()->getLocale()),
             "teacher"=> new TeacherResource($this->teacher),
             "created_at"=>$this->created_at,
             "updated_at"=>$this->updated_at,

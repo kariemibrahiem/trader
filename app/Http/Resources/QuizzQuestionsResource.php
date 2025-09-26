@@ -16,7 +16,7 @@ class QuizzQuestionsResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'title' => $this->title,
+            'title' => $this->getTranslation('title', app()->getLocale()),
             'score' => $this->score,
             'options' => QuestionOptionsResource::collection($this->options),
             'quiz' => new QuizzResource($this->quiz),
