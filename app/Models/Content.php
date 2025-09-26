@@ -19,4 +19,7 @@ class Content extends Model
     public function lectures(){
         return $this->hasMany(Lecture::class,"content_id");
     }
+    public function courses(){
+        return $this->hasMany(Course::class,"content_id");
+    }
 }

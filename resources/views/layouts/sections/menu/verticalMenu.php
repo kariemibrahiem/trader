@@ -215,21 +215,21 @@ return [
         ,
        
         (object)[
-            'name' => 'Chats',
-            'icon' => 'bx bx-user',
-            'url' => 'chatss.index',
-            "permissions" => "chatss_read",
-            'slug' => 'chatss',
-            'submenu' => [
-                (object)[
-                    'name' => 'Chats',
-                    'url' => 'chatss.index',
-                    "permissions" => "chatss_read",
-                    'slug' => 'chatss',
-                ],
-            
-            ] 
-    ]
+        'name' => 'Chats',
+        'icon' => 'bx bx-user',
+        'url' => 'chatss.index',
+        "permissions" => "chatss_read",
+        'slug' => 'chatss',
+        'submenu' => [
+            (object)[
+                'name' => 'Chats',
+                'url' => 'chatss.index',
+                "permissions" => "chatss_read",
+                'slug' => 'chatss',
+            ],
+           
+        ] 
+]
 
     
     ,
@@ -310,7 +310,7 @@ return [
         'slug' => 'contents',
         'submenu' => [
             (object)[
-                'name' => 'All Content',
+                'name' => 'Content',
                 'url' => 'contents.index',
                 "permissions" => "contents_read",
                 'slug' => 'contents',

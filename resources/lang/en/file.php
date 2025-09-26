@@ -1816,4 +1816,9 @@ Stack Trace:
   'Created at:' => 'Created At:',
   'Participants:' => 'Participants:',
   'Messages:' => 'Messages:',
+  'Content_Type' => 'Content Type',
+  'contetn_name' => 'Contetn Name',
+  'teacher' => 'Teacher',
+  'content_name' => 'Content Name',
+  ', made  by' => ', Made  By',
 );
