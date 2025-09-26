@@ -18,7 +18,7 @@
     @endphp
 
     <div class="menu-inner-shadow"></div>
-    <ul class="menu-inner py-1">
+    <ul class="menu-inner py-1 mb-4" style="margin-bottom: 50px">
 
         @foreach ($menuData as $menu)
 
@@ -48,7 +48,7 @@
             @endphp
 
             @if($menu->permissions === 'dashboard' || (auth()->check() && auth()->user()->can($menu->permissions)))
-            <li class="menu-item {{ $activeClass }}">
+            <li class="menu-item {{ $activeClass }}" >
                 <a href="{{ isset($menu->url) ? route($menu->url) : 'javascript:void(0);' }}"
                 class="{{ isset($menu->submenu) ? 'menu-link menu-toggle' : 'menu-link' }}"
                 @if (!empty($menu->target)) target="_blank" @endif>
@@ -83,5 +83,8 @@
             @endisset
 
         @endforeach
+        <li style="margin-bottom: 50px">
+
+        </li>
     </ul>
 </aside>

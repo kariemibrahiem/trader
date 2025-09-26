@@ -3,6 +3,8 @@
 namespace App\Services\Admin;
 
 use App\Models\Content as ObjModel;
+use App\Models\Course;
+use App\Models\Lesson;
 use App\Services\BaseService;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Auth;
@@ -12,7 +14,7 @@ class ContentService extends BaseService
     protected string $folder = 'content/content';
     protected string $route = 'contents';
 
-    public function __construct(ObjModel $objModel)
+    public function __construct(ObjModel $objModel , protected Course $Course , protected Lesson $Lesson)
     {
         parent::__construct($objModel);
     }
@@ -34,6 +36,15 @@ class ContentService extends BaseService
                         ->addColumn('contentable_type', function ($obj) {
                             return class_basename($obj->contentable_type);
                         })
+                        ->addColumn('content_name', function ($obj) {
+                            return $obj->contentable ? $obj->contentable->title ?? $obj->contentable->name ?? '—' : '—';
+                        })
+                        ->addColumn('teacher', function($obj) {
+                            return $obj->contentable && $obj->contentable->teacher
+                                ? $obj->contentable->teacher->name
+                                : '—';
+                        })
+
                 ->addColumn('action', function ($obj) {
                             $user = Auth::guard('admin')->user();
                             $buttons = '';

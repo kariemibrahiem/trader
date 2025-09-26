@@ -118,7 +118,9 @@
             <th><input type="checkbox" id="select-all"></th>
             <th>{{ trns('Title') }}</th>
             <th>{{ trns('Description') }}</th>
-            <th>{{ trns('Contentable Type') }}</th>
+            <th>{{ trns('Content_Type') }}</th>
+            <th>{{ trns('content_name') }}</th>
+            <th>{{ trns('teacher') }}</th>
             <th>{{ trns('Actions') }}</th>
           </tr>
         </thead>
@@ -159,6 +161,8 @@ $(document).ready(function () {
             { data: 'title', name: 'title' },
             { data: 'description', name: 'description' },
             { data: 'contentable_type', name: 'contentable_type' },
+            { data: 'content_name', name: 'content_name' },
+            { data: 'teacher', name: 'teacher' },
             { data: 'action', name: 'action', orderable: false, searchable: false }
         ],
 
