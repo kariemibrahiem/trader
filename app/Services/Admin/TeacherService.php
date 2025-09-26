@@ -42,7 +42,7 @@ class TeacherService extends BaseService
                 return $this->subStrText($obj->description);
             })
             ->editColumn("education_level_id", function ($obj) {
-                return $obj->educationLevel ? $obj->educationLevel->name : '';
+                return $obj->educationLevel ? $obj->educationLevel->getTranslation('name' , app()->getLocale()) : '';
             })
             ->editColumn("status" , function ($obj) {
                 return $this->statusDatatable($obj);

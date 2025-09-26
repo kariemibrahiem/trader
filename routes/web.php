@@ -43,8 +43,10 @@ use App\Http\Controllers\Admin\form_elements\BasicInput;
 use App\Http\Controllers\Admin\form_elements\InputGroups;
 use App\Http\Controllers\Admin\form_layouts\VerticalForm;
 use App\Http\Controllers\Admin\form_layouts\HorizontalForm;
+use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\Admin\tables\Basic as TablesBasic;
+use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Admin\UserController;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
@@ -142,6 +144,9 @@ Route::group(["middleware" => "auth:admin"], function() {
     Route::post('/orders/destroySelected', [\App\Http\Controllers\Admin\OrderController::class, 'destroySelected'])
         ->name('orders.destroySelected');
 
+
+        // web.php
+    Route::get('/admin/transactions/report', [TransactionController::class, 'report'])->name('transactions.report');
     Route::resource('transactions', \App\Http\Controllers\Admin\TransactionController::class);
     Route::post('/transactions/updateColumnSelected', [\App\Http\Controllers\Admin\TransactionController::class, 'updateColumnSelected'])
         ->name('transactions.updateColumnSelected');
@@ -161,12 +166,42 @@ Route::group(["middleware" => "auth:admin"], function() {
         ->name('contents.destroySelected');
 
         
-    Route::fallback(function () {
-        return view('errors.404');
-    
-    
-});
+    Route::get('/admin/students/{student}/courses', [StudentController::class, 'getCourses']);
+    Route::get('/admin/students/{student}/lessons', [StudentController::class, 'getLesson']);
+    Route::resource('students', \App\Http\Controllers\Admin\StudentController::class);
+    Route::post('/students/updateColumnSelected', [\App\Http\Controllers\Admin\StudentController::class, 'updateColumnSelected'])
+        ->name('students.updateColumnSelected');
+    Route::post('/students/destroySelected', [\App\Http\Controllers\Admin\StudentController::class, 'destroySelected'])
+        ->name('students.destroySelected');
 
+
+
+    Route::resource('course_discounts', \App\Http\Controllers\Admin\CourseDiscountController::class);
+    Route::post('/course_discounts/updateColumnSelected', [\App\Http\Controllers\Admin\CourseDiscountController::class, 'updateColumnSelected'])
+        ->name('course_discounts.updateColumnSelected');
+    Route::post('/course_discounts/destroySelected', [\App\Http\Controllers\Admin\CourseDiscountController::class, 'destroySelected'])
+        ->name('course_discounts.destroySelected');
+
+
+
+
+    // routes/web.php
+    Route::post('notifications/get-model-instances', [\App\Http\Controllers\Admin\NotificationController::class, 'getModelInstances'])
+        ->name('notifications.getModelInstances');
+    Route::resource('notifications', \App\Http\Controllers\Admin\NotificationController::class);
+    Route::post('/notifications/updateColumnSelected', [\App\Http\Controllers\Admin\NotificationController::class, 'updateColumnSelected'])
+        ->name('notifications.updateColumnSelected');
+    Route::post('/notifications/destroySelected', [\App\Http\Controllers\Admin\NotificationController::class, 'destroySelected'])
+        ->name('notifications.destroySelected');
+
+
+
+
+        
+
+    Route::get('chatss/index', [\App\Http\Controllers\Admin\ChatsController::class , "index"])->name("chatss.index");
+    Route::get('chat/show/{id}', [\App\Http\Controllers\Admin\ChatsController::class , "Show"])->name("chat.show");
+    
 });
 Route::post("reset-password", [ForgotPasswordController::class, 'resetPassword'])->name("reset-password");
 
@@ -241,4 +276,6 @@ Route::get('/tables/basic', [TablesBasic::class, 'index'])->name('tables-basic')
 
 
 });
-
+Route::fallback(function () {
+    return view('content.404');
+});

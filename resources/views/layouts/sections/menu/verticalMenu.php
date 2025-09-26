@@ -44,8 +44,37 @@ return [
                 "permissions" => "familys_read",
                 'slug' => 'familys',
             ],
+            (object)[
+                'name' => 'Student',
+                'url' => 'students.index',
+                "permissions" => "students_read",
+                'slug' => 'students',
+            ],
         ]
-    ],
+    ]
+    
+    
+    ,
+        (object)[
+        'name' => 'Notification',
+        'icon' => 'bx bx-user',
+        'url' => 'notifications.index',
+        "permissions" => "notifications_read",
+        'slug' => 'notifications',
+        'submenu' => [
+            (object)[
+                'name' => 'Notification',
+                'url' => 'notifications.index',
+                "permissions" => "notifications_read",
+                'slug' => 'notifications',
+            ],
+           
+        ]
+
+    
+]
+
+,
 
     (object)[
         'name' => 'Country',
@@ -148,6 +177,23 @@ return [
             ],
         ]
     ],
+        (object)[
+        'name' => 'Course Discount',
+        'icon' => 'bx bx-user',
+        'url' => 'course_discounts.index',
+        "permissions" => "coursediscounts_read",
+        'slug' => 'course_discounts',
+        'submenu' => [
+            (object)[
+                'name' => 'Course Discount',
+                'url' => 'course_discounts.index',
+                "permissions" => "coursediscounts_read",
+                'slug' => 'course_discounts',
+            ],
+        ]
+
+    
+            ],
 
     (object)[
         'name' => 'Course',
@@ -164,7 +210,29 @@ return [
                 'slug' => 'courses',
             ],
         ]
-    ],
+    ]
+    
+        ,
+       
+        (object)[
+            'name' => 'Chats',
+            'icon' => 'bx bx-user',
+            'url' => 'chatss.index',
+            "permissions" => "chatss_read",
+            'slug' => 'chatss',
+            'submenu' => [
+                (object)[
+                    'name' => 'Chats',
+                    'url' => 'chatss.index',
+                    "permissions" => "chatss_read",
+                    'slug' => 'chatss',
+                ],
+            
+            ] 
+    ]
+
+    
+    ,
 
     (object)[
         'name' => 'Lesson',
@@ -247,8 +315,8 @@ return [
                 "permissions" => "contents_read",
                 'slug' => 'contents',
             ],
-           
-        ]
+        
         ]
     
-    ];
+    ]
+];

@@ -170,91 +170,91 @@ Route::group(["prefix" => "teacher"], function () {
 require_once __DIR__ . '/chat.php';
 
 
-Route::prefix('parentss')->group(function () {
-    Route::get('get-data', [\App\Http\Controllers\Api\V1\ParentsApiController::class, 'getData'])->name('parentss.index');
-    Route::get('/{id}', [\App\Http\Controllers\Api\V1\ParentsApiController::class, 'getById'])->name('parentss.show');
-    Route::post('/', [\App\Http\Controllers\Api\V1\ParentsApiController::class, 'store'])->name('parentss.store');
-    Route::put('/{id}', [\App\Http\Controllers\Api\V1\ParentsApiController::class, 'update'])->name('parentss.update');
-    Route::delete('/{id}', [\App\Http\Controllers\Api\V1\ParentsApiController::class, 'destroy'])->name('parentss.destroy');
-});
+// Route::prefix('parentss')->group(function () {
+//     Route::get('get-data', [\App\Http\Controllers\Api\V1\ParentsApiController::class, 'getData'])->name('parentss.index');
+//     Route::get('/{id}', [\App\Http\Controllers\Api\V1\ParentsApiController::class, 'getById'])->name('parentss.show');
+//     Route::post('/', [\App\Http\Controllers\Api\V1\ParentsApiController::class, 'store'])->name('parentss.store');
+//     Route::put('/{id}', [\App\Http\Controllers\Api\V1\ParentsApiController::class, 'update'])->name('parentss.update');
+//     Route::delete('/{id}', [\App\Http\Controllers\Api\V1\ParentsApiController::class, 'destroy'])->name('parentss.destroy');
+// });
 
 
-Route::prefix('familys')->group(function () {
-    Route::get('get-data', [\App\Http\Controllers\Api\V1\FamilyApiController::class, 'getData'])->name('familys.index');
-    Route::get('/{id}', [\App\Http\Controllers\Api\V1\FamilyApiController::class, 'getById'])->name('familys.show');
-    Route::post('/', [\App\Http\Controllers\Api\V1\FamilyApiController::class, 'store'])->name('familys.store');
-    Route::put('/{id}', [\App\Http\Controllers\Api\V1\FamilyApiController::class, 'update'])->name('familys.update');
-    Route::delete('/{id}', [\App\Http\Controllers\Api\V1\FamilyApiController::class, 'destroy'])->name('familys.destroy');
-});
+// Route::prefix('familys')->group(function () {
+//     Route::get('get-data', [\App\Http\Controllers\Api\V1\FamilyApiController::class, 'getData'])->name('familys.index');
+//     Route::get('/{id}', [\App\Http\Controllers\Api\V1\FamilyApiController::class, 'getById'])->name('familys.show');
+//     Route::post('/', [\App\Http\Controllers\Api\V1\FamilyApiController::class, 'store'])->name('familys.store');
+//     Route::put('/{id}', [\App\Http\Controllers\Api\V1\FamilyApiController::class, 'update'])->name('familys.update');
+//     Route::delete('/{id}', [\App\Http\Controllers\Api\V1\FamilyApiController::class, 'destroy'])->name('familys.destroy');
+// });
 
 
-Route::prefix('countrys')->group(function () {
-    Route::get('get-data', [\App\Http\Controllers\Api\V1\CountryApiController::class, 'getData'])->name('countrys.index');
-    Route::get('/{id}', [\App\Http\Controllers\Api\V1\CountryApiController::class, 'getById'])->name('countrys.show');
-    Route::post('/', [\App\Http\Controllers\Api\V1\CountryApiController::class, 'store'])->name('countrys.store');
-    Route::put('/{id}', [\App\Http\Controllers\Api\V1\CountryApiController::class, 'update'])->name('countrys.update');
-    Route::delete('/{id}', [\App\Http\Controllers\Api\V1\CountryApiController::class, 'destroy'])->name('countrys.destroy');
-});
+// Route::prefix('countrys')->group(function () {
+//     Route::get('get-data', [\App\Http\Controllers\Api\V1\CountryApiController::class, 'getData'])->name('countrys.index');
+//     Route::get('/{id}', [\App\Http\Controllers\Api\V1\CountryApiController::class, 'getById'])->name('countrys.show');
+//     Route::post('/', [\App\Http\Controllers\Api\V1\CountryApiController::class, 'store'])->name('countrys.store');
+//     Route::put('/{id}', [\App\Http\Controllers\Api\V1\CountryApiController::class, 'update'])->name('countrys.update');
+//     Route::delete('/{id}', [\App\Http\Controllers\Api\V1\CountryApiController::class, 'destroy'])->name('countrys.destroy');
+// });
 
 
-Route::prefix('education_systems')->group(function () {
-    Route::get('get-data', [\App\Http\Controllers\Api\V1\EducationSystemApiController::class, 'getData'])->name('education_systems.index');
-    Route::get('/{id}', [\App\Http\Controllers\Api\V1\EducationSystemApiController::class, 'getById'])->name('education_systems.show');
-    Route::post('/', [\App\Http\Controllers\Api\V1\EducationSystemApiController::class, 'store'])->name('education_systems.store');
-    Route::put('/{id}', [\App\Http\Controllers\Api\V1\EducationSystemApiController::class, 'update'])->name('education_systems.update');
-    Route::delete('/{id}', [\App\Http\Controllers\Api\V1\EducationSystemApiController::class, 'destroy'])->name('education_systems.destroy');
-});
+// Route::prefix('education_systems')->group(function () {
+//     Route::get('get-data', [\App\Http\Controllers\Api\V1\EducationSystemApiController::class, 'getData'])->name('education_systems.index');
+//     Route::get('/{id}', [\App\Http\Controllers\Api\V1\EducationSystemApiController::class, 'getById'])->name('education_systems.show');
+//     Route::post('/', [\App\Http\Controllers\Api\V1\EducationSystemApiController::class, 'store'])->name('education_systems.store');
+//     Route::put('/{id}', [\App\Http\Controllers\Api\V1\EducationSystemApiController::class, 'update'])->name('education_systems.update');
+//     Route::delete('/{id}', [\App\Http\Controllers\Api\V1\EducationSystemApiController::class, 'destroy'])->name('education_systems.destroy');
+// });
 
 
-Route::prefix('education_levels')->group(function () {
-    Route::get('get-data', [\App\Http\Controllers\Api\V1\EducationLevelApiController::class, 'getData'])->name('education_levels.index');
-    Route::get('/{id}', [\App\Http\Controllers\Api\V1\EducationLevelApiController::class, 'getById'])->name('education_levels.show');
-    Route::post('/', [\App\Http\Controllers\Api\V1\EducationLevelApiController::class, 'store'])->name('education_levels.store');
-    Route::put('/{id}', [\App\Http\Controllers\Api\V1\EducationLevelApiController::class, 'update'])->name('education_levels.update');
-    Route::delete('/{id}', [\App\Http\Controllers\Api\V1\EducationLevelApiController::class, 'destroy'])->name('education_levels.destroy');
-});
+// Route::prefix('education_levels')->group(function () {
+//     Route::get('get-data', [\App\Http\Controllers\Api\V1\EducationLevelApiController::class, 'getData'])->name('education_levels.index');
+//     Route::get('/{id}', [\App\Http\Controllers\Api\V1\EducationLevelApiController::class, 'getById'])->name('education_levels.show');
+//     Route::post('/', [\App\Http\Controllers\Api\V1\EducationLevelApiController::class, 'store'])->name('education_levels.store');
+//     Route::put('/{id}', [\App\Http\Controllers\Api\V1\EducationLevelApiController::class, 'update'])->name('education_levels.update');
+//     Route::delete('/{id}', [\App\Http\Controllers\Api\V1\EducationLevelApiController::class, 'destroy'])->name('education_levels.destroy');
+// });
 
 
-Route::prefix('categorys')->group(function () {
-    Route::get('get-data', [\App\Http\Controllers\Api\V1\CategoryApiController::class, 'getData'])->name('categorys.index');
-    Route::get('/{id}', [\App\Http\Controllers\Api\V1\CategoryApiController::class, 'getById'])->name('categorys.show');
-    Route::post('/', [\App\Http\Controllers\Api\V1\CategoryApiController::class, 'store'])->name('categorys.store');
-    Route::put('/{id}', [\App\Http\Controllers\Api\V1\CategoryApiController::class, 'update'])->name('categorys.update');
-    Route::delete('/{id}', [\App\Http\Controllers\Api\V1\CategoryApiController::class, 'destroy'])->name('categorys.destroy');
-});
+// Route::prefix('categorys')->group(function () {
+//     Route::get('get-data', [\App\Http\Controllers\Api\V1\CategoryApiController::class, 'getData'])->name('categorys.index');
+//     Route::get('/{id}', [\App\Http\Controllers\Api\V1\CategoryApiController::class, 'getById'])->name('categorys.show');
+//     Route::post('/', [\App\Http\Controllers\Api\V1\CategoryApiController::class, 'store'])->name('categorys.store');
+//     Route::put('/{id}', [\App\Http\Controllers\Api\V1\CategoryApiController::class, 'update'])->name('categorys.update');
+//     Route::delete('/{id}', [\App\Http\Controllers\Api\V1\CategoryApiController::class, 'destroy'])->name('categorys.destroy');
+// });
 
 
-Route::prefix('sub_categorys')->group(function () {
-    Route::get('get-data', [\App\Http\Controllers\Api\V1\SubCategoryApiController::class, 'getData'])->name('sub_categorys.index');
-    Route::get('/{id}', [\App\Http\Controllers\Api\V1\SubCategoryApiController::class, 'getById'])->name('sub_categorys.show');
-    Route::post('/', [\App\Http\Controllers\Api\V1\SubCategoryApiController::class, 'store'])->name('sub_categorys.store');
-    Route::put('/{id}', [\App\Http\Controllers\Api\V1\SubCategoryApiController::class, 'update'])->name('sub_categorys.update');
-    Route::delete('/{id}', [\App\Http\Controllers\Api\V1\SubCategoryApiController::class, 'destroy'])->name('sub_categorys.destroy');
-});
+// Route::prefix('sub_categorys')->group(function () {
+//     Route::get('get-data', [\App\Http\Controllers\Api\V1\SubCategoryApiController::class, 'getData'])->name('sub_categorys.index');
+//     Route::get('/{id}', [\App\Http\Controllers\Api\V1\SubCategoryApiController::class, 'getById'])->name('sub_categorys.show');
+//     Route::post('/', [\App\Http\Controllers\Api\V1\SubCategoryApiController::class, 'store'])->name('sub_categorys.store');
+//     Route::put('/{id}', [\App\Http\Controllers\Api\V1\SubCategoryApiController::class, 'update'])->name('sub_categorys.update');
+//     Route::delete('/{id}', [\App\Http\Controllers\Api\V1\SubCategoryApiController::class, 'destroy'])->name('sub_categorys.destroy');
+// });
 
 
-Route::prefix('quizs')->group(function () {
-    Route::get('get-data', [\App\Http\Controllers\Api\V1\QuizApiController::class, 'getData'])->name('quizs.index');
-    Route::get('/{id}', [\App\Http\Controllers\Api\V1\QuizApiController::class, 'getById'])->name('quizs.show');
-    Route::post('/', [\App\Http\Controllers\Api\V1\QuizApiController::class, 'store'])->name('quizs.store');
-    Route::put('/{id}', [\App\Http\Controllers\Api\V1\QuizApiController::class, 'update'])->name('quizs.update');
-    Route::delete('/{id}', [\App\Http\Controllers\Api\V1\QuizApiController::class, 'destroy'])->name('quizs.destroy');
-});
+// Route::prefix('quizs')->group(function () {
+//     Route::get('get-data', [\App\Http\Controllers\Api\V1\QuizApiController::class, 'getData'])->name('quizs.index');
+//     Route::get('/{id}', [\App\Http\Controllers\Api\V1\QuizApiController::class, 'getById'])->name('quizs.show');
+//     Route::post('/', [\App\Http\Controllers\Api\V1\QuizApiController::class, 'store'])->name('quizs.store');
+//     Route::put('/{id}', [\App\Http\Controllers\Api\V1\QuizApiController::class, 'update'])->name('quizs.update');
+//     Route::delete('/{id}', [\App\Http\Controllers\Api\V1\QuizApiController::class, 'destroy'])->name('quizs.destroy');
+// });
 
 
-Route::prefix('orders')->group(function () {
-    Route::get('get-data', [\App\Http\Controllers\Api\V1\OrderApiController::class, 'getData'])->name('orders.index');
-    Route::get('/{id}', [\App\Http\Controllers\Api\V1\OrderApiController::class, 'getById'])->name('orders.show');
-    Route::post('/', [\App\Http\Controllers\Api\V1\OrderApiController::class, 'store'])->name('orders.store');
-    Route::put('/{id}', [\App\Http\Controllers\Api\V1\OrderApiController::class, 'update'])->name('orders.update');
-    Route::delete('/{id}', [\App\Http\Controllers\Api\V1\OrderApiController::class, 'destroy'])->name('orders.destroy');
-});
+// Route::prefix('orders')->group(function () {
+//     Route::get('get-data', [\App\Http\Controllers\Api\V1\OrderApiController::class, 'getData'])->name('orders.index');
+//     Route::get('/{id}', [\App\Http\Controllers\Api\V1\OrderApiController::class, 'getById'])->name('orders.show');
+//     Route::post('/', [\App\Http\Controllers\Api\V1\OrderApiController::class, 'store'])->name('orders.store');
+//     Route::put('/{id}', [\App\Http\Controllers\Api\V1\OrderApiController::class, 'update'])->name('orders.update');
+//     Route::delete('/{id}', [\App\Http\Controllers\Api\V1\OrderApiController::class, 'destroy'])->name('orders.destroy');
+// });
 
 
-Route::prefix('transactions')->group(function () {
-    Route::get('get-data', [\App\Http\Controllers\Api\V1\TransactionApiController::class, 'getData'])->name('transactions.index');
-    Route::get('/{id}', [\App\Http\Controllers\Api\V1\TransactionApiController::class, 'getById'])->name('transactions.show');
-    Route::post('/', [\App\Http\Controllers\Api\V1\TransactionApiController::class, 'store'])->name('transactions.store');
-    Route::put('/{id}', [\App\Http\Controllers\Api\V1\TransactionApiController::class, 'update'])->name('transactions.update');
-    Route::delete('/{id}', [\App\Http\Controllers\Api\V1\TransactionApiController::class, 'destroy'])->name('transactions.destroy');
-});
+// Route::prefix('transactions')->group(function () {
+//     Route::get('get-data', [\App\Http\Controllers\Api\V1\TransactionApiController::class, 'getData'])->name('transactions.index');
+//     Route::get('/{id}', [\App\Http\Controllers\Api\V1\TransactionApiController::class, 'getById'])->name('transactions.show');
+//     Route::post('/', [\App\Http\Controllers\Api\V1\TransactionApiController::class, 'store'])->name('transactions.store');
+//     Route::put('/{id}', [\App\Http\Controllers\Api\V1\TransactionApiController::class, 'update'])->name('transactions.update');
+//     Route::delete('/{id}', [\App\Http\Controllers\Api\V1\TransactionApiController::class, 'destroy'])->name('transactions.destroy');
+// });

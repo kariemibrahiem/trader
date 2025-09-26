@@ -118,6 +118,7 @@
             <th><input type="checkbox" id="select-all"></th>
             <th>{{ trns('Title') }}</th>
             <th>{{ trns('Teacher') }}</th>
+            <th>{{ trns('student_count') }}</th>
             <th>{{ trns('Price') }}</th>
             <th>{{ trns('Logo') }}</th>
             <th>{{ trns('Description') }}</th>
@@ -162,6 +163,7 @@ $(document).ready(function () {
             },
             { data: 'title', name: 'title' },
             { data: 'teacher_id', name: 'teacher_id' },
+            { data: 'student_count', name: 'student_count' },
             { data: 'price', name: 'price' },
             { 
                 data: 'logo', 

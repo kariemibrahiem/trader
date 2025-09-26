@@ -24,11 +24,11 @@ class AuthController extends Controller
         $parent = Family::where("email", '=', $request->input("email"))->first();
 
         if (!$parent) {
-            return failResponse(__("auth.failed"));
+            return failResponse(trns("auth.failed"));
         }
 
         if (!Hash::check($request->password,(string) $parent->password)) {
-            return failResponse(__("auth.failed"));
+            return failResponse(trns("auth.failed"));
         }
 
         if ($parent->tokens->count() > 0) {

@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('question_options', function (Blueprint $table) {
             $table->id();
-            $table->string("title")->nullable();
+            $table->json("title")->nullable();
             $table->foreignId("question_id")->constrained('questions')->onDelete('cascade');
             $table->integer("is_correct")->default(0);
             $table->timestamps();

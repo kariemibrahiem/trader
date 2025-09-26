@@ -20,9 +20,9 @@ class CourseResource extends JsonResource
 
         return [
             "id" => $this->id,
-            "title" => $this->title,
+            "title" => $this->getTranslation("title",app()->getLocale()),
             "hasEnrolled"=>$user?hasEnrolledCourse($user,$this->id):null,
-            "description" => $this->description,
+            "description" => $this->getTranslation("description",app()->getLocale()),
             "image" => $this->image?(new ImageService())->imageUrlToBase64("teachers/courses/$this->image"):"",
             "level"=>$this->level->value,
             "price" => $this->price,

@@ -19,6 +19,7 @@ class Course extends Model
         'price',
         "teacher_id",
         'level',
+        "discount_id"
     ];
 
     // protected function casts()
@@ -28,6 +29,11 @@ class Course extends Model
     //     ];
     // }
 
+    public function discount()
+    {
+        return $this->belongsTo(CourseDiscount::class, 'discount_id');
+    }
+    
     protected $casts = [
         'level' => CourseLevelsEnums::class,
     ];

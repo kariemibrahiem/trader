@@ -47,7 +47,7 @@
                 }
             @endphp
 
-            @if($menu->permissions === 'dashboard' || auth()->user()->can($menu->permissions))
+            @if($menu->permissions === 'dashboard' || (auth()->check() && auth()->user()->can($menu->permissions)))
             <li class="menu-item {{ $activeClass }}">
                 <a href="{{ isset($menu->url) ? route($menu->url) : 'javascript:void(0);' }}"
                 class="{{ isset($menu->submenu) ? 'menu-link menu-toggle' : 'menu-link' }}"

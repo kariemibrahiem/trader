@@ -53,4 +53,9 @@ class TransactionController extends Controller
     public function destroySelected(Request $request){
         return $this->objService->deleteSelected($request);
     }
+
+    public function report(Request $request)
+    {
+        return $this->objService->report($request);
+    }
 }

@@ -7,9 +7,12 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Laravel\Sanctum\HasApiTokens;
 use Musonza\Chat\Models\Conversation;
 use Musonza\Chat\Traits\Messageable;
+use Spatie\Translatable\HasTranslations;
+
 class Student extends Authenticatable implements MustVerifyEmail
 {
-    use HasApiTokens,Messageable;
+    use HasApiTokens,Messageable , HasTranslations;
+    protected $translatable = ['name', 'description'];
     protected $table = 'students';
     public $timestamps = true;
     protected $fillable = [
@@ -17,6 +20,7 @@ class Student extends Authenticatable implements MustVerifyEmail
         'email',
         'password',
         'phone',
+        "status",
         "email_verified_at",
         "description",
         "education_level_id",
@@ -80,6 +84,13 @@ class Student extends Authenticatable implements MustVerifyEmail
 
     public function hiddenConversations(){
         return $this->morphToMany(Conversation::class,"messageable","hidden_conversation")->withTimestamps();
+    }
+
+    public function notifications()
+    {
+        return $this->morphToMany(Notification::class, 'modelable', 'model_has_notifications', 'model_id', 'notification_id')
+                    ->wherePivot('model_type', self::class)
+                    ->withTimestamps();
     }
 
 }

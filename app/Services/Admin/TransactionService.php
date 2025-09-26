@@ -12,7 +12,7 @@ class TransactionService extends BaseService
     protected string $folder = 'content/transaction';
     protected string $route = 'transactions';
 
-    public function __construct(ObjModel $objModel)
+    public function __construct(protected ObjModel $objModel)
     {
         parent::__construct($objModel);
     }
@@ -27,6 +27,9 @@ class TransactionService extends BaseService
                 })
                 ->editColumn("teacher_id", function($obj){
                     return $obj->teacher ? $obj->teacher->name : trns("N/A");
+                })
+                ->editColumn("amount", function($obj){
+                    return $obj->amount ? $obj->amount : trns("N/A");
                 })
                 ->addColumn('action', function ($obj) {
                             $user = Auth::guard('admin')->user();
@@ -52,6 +55,13 @@ class TransactionService extends BaseService
                                         <i class="fas fa-trash"></i>
                                     </button>';
                             }
+                             $buttons .= '
+                                <a href="' . route("transactions.report", ["id" => $obj->id]) . '" 
+                                class="btn btn-success btn-sm rounded-pill me-1" 
+                                style="opacity:0.7;" 
+                                title="Print">
+                                    <i class="fas fa-print"></i>
+                                </a>';
 
                             return $buttons;
                         })
@@ -86,4 +96,21 @@ class TransactionService extends BaseService
     {
        return view("content.404");
     }
+
+   public function report($request)
+    {
+
+        if(isset($request->id)){
+            $transactions = $this->objModel->where("id",$request->id)->get();
+        }else{
+            $transactions = $this->objModel->get();
+        }
+        return view($this->folder . '/partials/report', [
+            'transactions' => $transactions,
+            'teachers' => \App\Models\Teacher::all(),
+            'route' => $this->route,
+        ]);
+    }
+
+
 }

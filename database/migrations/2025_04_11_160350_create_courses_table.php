@@ -23,6 +23,8 @@ return new class extends Migration
             $table->foreign("teacher_id")->references("id")->on("teachers")->onDelete("cascade")->onUpdate("cascade");
             $table->decimal("price")->default(0.0);
             $table->string("level")->default(CourseLevelsEnums::BEGINNER->value);
+            $table->bigInteger("discount_id")->unsigned()->nullable();
+            $table->foreign("discount_id")->references("id")->on("course_discounts")->onDelete("set null")->onUpdate("cascade");
             $table->timestamps();
         });
     }
