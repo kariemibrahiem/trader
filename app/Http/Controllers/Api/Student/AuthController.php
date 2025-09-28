@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\Student;
 
+use App\Enums\UserTypeEnum;
 use App\Enums\VerificationTypeEnums;
 use App\Http\Requests\Api\Student\ProfileUpdateRequest;
 use App\Http\Resources\StudentResource;
@@ -12,6 +13,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Student\LoginRequest;
 use App\Http\Requests\Api\Student\RegisterRequest;
+use App\Models\DeviceToken;
 use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
@@ -56,6 +58,23 @@ class AuthController extends Controller
         return successResponse("success register done", [
             "token" => $token,
         ]);
+    }
+
+    public function userToken(Request $request)
+    {
+        $data = $request->validate([
+            "device_type" => "required",
+            "token" => "required",
+        ]);
+
+        DeviceToken::create([
+            "user_id" => auth("student")->id(),
+            "device_type" => $data["device_type"],
+            "token" => $data["token"],
+            "user_type" => UserTypeEnum::Student->value,
+        ]);
+
+        return successResponse("device token stored successfully");
     }
 
     public function logout(Request $request)

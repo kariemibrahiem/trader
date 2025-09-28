@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\Family;
 
+use App\Enums\UserTypeEnum;
 use App\Enums\VerificationTypeEnums;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Family\LoginRequest;
@@ -10,6 +11,7 @@ use App\Http\Requests\Api\Family\RegisterRequest;
 use App\Http\Resources\FamilyResource;
 use App\Http\Services\ImageService;
 use App\Http\Services\VerficationService;
+use App\Models\DeviceToken;
 use App\Models\Family;
 use App\Models\Student;
 use Illuminate\Http\Request;
@@ -62,6 +64,24 @@ class AuthController extends Controller
             "token" => $token,
         ]);
     }
+
+    public function userToken(Request $request)
+    {
+        $data = $request->validate([
+            "device_type" => "required",
+            "token" => "required",
+        ]);
+
+        DeviceToken::create([
+            "user_id" => auth("family")->id(),
+            "device_type" => $data["device_type"],
+            "token" => $data["token"],
+            "user_type" => UserTypeEnum::Parent->value,
+        ]);
+
+        return successResponse("device token stored successfully");
+    }
+
 
     public function logout(Request $request)
     {
