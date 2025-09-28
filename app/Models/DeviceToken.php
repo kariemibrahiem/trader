@@ -10,7 +10,7 @@ class DeviceToken extends Model
 
 
 
-    protected $fillable = ['token', 'device_type', 'user_id'];
+    protected $fillable = ['token', 'device_type', 'user_id' , "user_type"];
 
     use HasFactory;
 }

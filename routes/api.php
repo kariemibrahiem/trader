@@ -67,6 +67,7 @@ Route::group(["prefix" => "student"], function () {
     Route::post("/reset-password", [StudentAuthController::class, "resetPassword"]);
 
     Route::middleware('auth:student')->group(function () {
+        Route::post("student-token" , [StudentAuthController::class , "userToken"])->name("storestudentToken");
         Route::post("/verification-email/verify", [StudentAuthController::class, "verifyCode"]);
         Route::post('/logout', [StudentAuthController::class, 'logout']);
         Route::group(["middleware" => "hasVerified"], function () {
@@ -99,8 +100,10 @@ Route::group(["prefix" => "parent"], function () {
     Route::post('/login', [FamilyAuthController::class, 'login']);
     Route::post("/forget-password", [FamilyAuthController::class, "forgetPassword"])->middleware("throttleApi:1,1");
     Route::post("/reset-password", [FamilyAuthController::class, "resetPassword"]);
+    
 
     Route::middleware('auth:family')->group(function () {
+        Route::post("parent-token" , [FamilyAuthController::class , "userToken"])->name("storeparentToken");
         Route::post("/verification-email/verify", [FamilyAuthController::class, "verifyCode"]);
         Route::post('/logout', [FamilyAuthController::class, 'logout']);
         Route::group(["middleware" => "hasVerified"], function () {
@@ -124,6 +127,7 @@ Route::group(["prefix" => "teacher"], function () {
     Route::post("/reset-password", [TeacherAuthController::class, "resetPassword"]);
 
     Route::middleware('auth:teacher')->group(function () {
+        Route::post("teacher-token" , [TeacherAuthController::class , "userToken"])->name("storeTeacherToken");
         Route::post("/verification-email/verify", [TeacherAuthController::class, "verifyCode"]);
         Route::post('/logout', [TeacherAuthController::class, 'logout']);
         Route::group(["middleware" => "hasVerified"], function () {

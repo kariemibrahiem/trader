@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\UserTypeEnum;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -16,6 +17,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete();
             $table->string('token')->nullable();
             $table->enum('device_type', ['android', 'ios'])->nullable();
+            $table->enum('user_type', array_column(UserTypeEnum::cases(), 'value'))->nullable();
             $table->timestamps();
         });
     }

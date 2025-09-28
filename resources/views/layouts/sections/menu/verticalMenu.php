@@ -303,20 +303,20 @@ return [
     ],
 
         (object)[
-        'name' => 'Content',
-        'icon' => 'bx bx-user',
-        'url' => 'contents.index',
-        "permissions" => "contents_read",
-        'slug' => 'contents',
-        'submenu' => [
-            (object)[
-                'name' => 'Content',
-                'url' => 'contents.index',
-                "permissions" => "contents_read",
-                'slug' => 'contents',
-            ],
-        
-        ]
+            'name' => 'Content',
+            'icon' => 'bx bx-file', 
+            'url' => 'contents.index',
+            "permissions" => "contents_read",
+            'slug' => 'contents',
+            'submenu' => [
+                (object)[
+                    'name' => 'Content',
+                    "icon" => "bx bx-file",
+                    'url' => 'contents.index',
+                    "permissions" => "contents_read",
+                    'slug' => 'contents',
+                ],
+            ]
     
     ]
 ];
