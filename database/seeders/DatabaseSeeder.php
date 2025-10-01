@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
             "email" => "admin@admin.com",
             "password" => bcrypt("admin"),
             "code" => "admin",
+            "phone" => 123456,
             "image" => "testImage"
         ]);
 

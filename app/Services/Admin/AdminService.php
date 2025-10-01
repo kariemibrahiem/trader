@@ -25,6 +25,10 @@ class AdminService extends BaseService
         if ($request->ajax()) {
             $obj = $this->getDataTable();
             return DataTables::of($obj)
+
+            ->editColumn("created_at" , function($obj){
+                return $obj->created_at->fromat("Y-m-d");
+            })
                 ->addColumn('action', function ($obj) {
                             $user = Auth::guard('admin')->user();
                             $buttons = '';
