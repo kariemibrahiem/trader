@@ -25,35 +25,26 @@ class AdminService extends BaseService
         if ($request->ajax()) {
             $obj = $this->getDataTable();
             return DataTables::of($obj)
-            ->editColumn('created_at', function ($obj) {
-                    return $obj->created_at ? $obj->created_at->format('Y-m-d') : '';
-                })
-                ->editColumn('image', function ($obj) {
-                    return $this->imageDataTable($obj->image);
-                })
                 ->addColumn('action', function ($obj) {
                             $user = Auth::guard('admin')->user();
                             $buttons = '';
 
-                                                        if ($user && $user->can($this->route . "_edit")) {
+                            if ($user && $user->can($this->route . "_edit")) {
                                 $buttons .= '
-                                    <a href="' . route($this->route . '.edit', $obj->id) . '" 
-                                    class="btn btn-info btn-sm rounded-pill me-1" 
-                                    style="opacity:0.7 !important;" 
-                                    title="Edit">
-                                        <i class="fas fa-edit"></i>
-                                    </a>';
+                                    <button type="button" data-id="' . $obj->id . '" class="btn btn-pill btn-info-light editBtn">
+                                        <a href="' . route($this->route . '.edit', $obj->id) . '" class="text-decoration-none text-info">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                    </button>';
                             }
 
-                            if ($user && $user->can($this->route . "_delete")) {
+                            if ($user && $user->can($this->route . "_delete") && $obj->id != $user->id && $user->user_name != "admin") {
                                 $buttons .= '
-                                    <button type="button" 
-                                            class="btn btn-danger btn-sm rounded-pill delete-confirm" 
-                                            data-url="' . route($this->route . '.destroy', $obj->id) . '" 
-                                            style="opacity:0.7;" 
-                                            title="Delete">
+                                    <button type="button" class="btn btn-pill btn-danger-light delete-confirm"
+                                        data-url="' . route($this->route . '.destroy', $obj->id) . '">
                                         <i class="fas fa-trash"></i>
                                     </button>';
+
                             }
 
                             return $buttons;
@@ -84,9 +75,6 @@ class AdminService extends BaseService
     {
         try {
             $data['code'] = rand(100000, 999999) . Str::random(5); 
-            if(isset($data["image"])){
-                $data['image'] = $this->handleFile($data['image'], 'admins');
-            }
             $this->createData(
                 collect($data)->only($this->model->getFillable())->toArray()
             );
@@ -127,11 +115,6 @@ class AdminService extends BaseService
         $oldObj = $this->getById($id);
 
         try {
-            if(isset($data["image"])){
-                $data['image'] = $this->handleFile($data['image'], 'admins', $oldObj->image);
-            }else{
-                $data = Arr::except($data, ['image']);
-            }
             if($data['password'] == null){
                 $data = Arr::except($data, ['password']);
             } else {

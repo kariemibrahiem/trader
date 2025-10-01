@@ -23,7 +23,5 @@ class AppServiceProvider extends ServiceProvider
 
             $view->with('userProvider', $userProvider);
         });
-        // error_reporting(E_ALL ^ E_DEPRECATED);
-
     }
 }

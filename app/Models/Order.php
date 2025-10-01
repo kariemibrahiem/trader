@@ -2,35 +2,57 @@
 
 namespace App\Models;
 
-use App\Enums\PaymentStatusEnums;
 use Illuminate\Database\Eloquent\Model;
-use Spatie\Translatable\HasTranslations;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Order extends Model
 {
+    use HasFactory;
 
     protected $table = 'orders';
 
     protected $fillable = [
-        'student_id',
-        'amount',
-        "paymob_order_id",
-        'transaction_id',
-        'status'
+        'user_id',
+        'bot_id',
+        'trading_account_id',
+        'symbol_id',
+        'type',
+        'price',
+        'quantity',
+        'status',
+        'executed_at',
+        "profit"
     ];
 
-    protected function casts(){
-        return [
-            "status"=>PaymentStatusEnums::class,
-        ];
-    }
-
-    public function student()
+    /**
+     * علاقة الأوردر بالمستخدم
+     */
+    public function user()
     {
-        return $this->belongsTo(Student::class,"student_id");
+        return $this->belongsTo(User::class);
     }
 
-    public function orderable(){
-        return $this->morphTo();
+    /**
+     * علاقة الأوردر بالبوت (لو موجود)
+     */
+    public function bot()
+    {
+        return $this->belongsTo(Bot::class);
+    }
+
+    /**
+     * علاقة الأوردر بحساب التداول
+     */
+    public function tradingAccount()
+    {
+        return $this->belongsTo(TradingAccount::class);
+    }
+
+    /**
+     * علاقة الأوردر بالعملة/الأداة
+     */
+    public function symbol()
+    {
+        return $this->belongsTo(Symbol::class);
     }
 }

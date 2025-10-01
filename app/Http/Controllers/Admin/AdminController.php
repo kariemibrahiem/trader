@@ -54,7 +54,7 @@ class AdminController extends Controller
         return $this->objService->updateColumnSelected($request,'status');
     }
 
-    public function destroySelected(Request $request){
+    public function deleteSelected(Request $request){
         return $this->objService->deleteSelected($request);
     }
 }

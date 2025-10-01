@@ -1627,7 +1627,6 @@ Stack Trace:
   'Humidity:' => 'Humidity:',
   'Wind Speed:' => 'Wind Speed:',
   'education_systems' => 'Education Systems',
-
   'Name is required.' => 'Name Is Required.',
   'Name must be a string.' => 'Name Must Be A String.',
   'Name may not be greater than 255 characters.' => 'Name May Not Be Greater Than 255 Characters.',
@@ -1650,7 +1649,6 @@ Stack Trace:
   'The profile image must be an image.' => 'The Profile Image Must Be An Image.',
   'The profile image must be a file of type: jpeg, png, jpg, gif, webp.' => 'The Profile Image Must Be A File Of Type: Jpeg, Png, Jpg, Gif, Webp.',
   'The profile image may not be greater than 2048 kilobytes.' => 'The Profile Image May Not Be Greater Than 2048 Kilobytes.',
-
   'countrys' => 'Countrys',
   'elmulm' => 'Elmulm',
   'familys' => 'Familys',
@@ -1821,4 +1819,5 @@ Stack Trace:
   'teacher' => 'Teacher',
   'content_name' => 'Content Name',
   ', made  by' => ', Made  By',
+  'Matrex' => 'Matrex',
 );

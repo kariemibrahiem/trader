@@ -40,19 +40,4 @@ class AdminRequest extends FormRequest
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ];
     }
-    
-    public function messages()
-    {
-        return [
-            'user_name.required' => trns('The user name field is required.'),
-            'email.required' => trns('The email field is required.'),
-            'email.email' => trns('The email must be a valid email address.'),
-            'email.unique' => trns('The email has already been taken.'),
-            'password.required' => trns('The password field is required.'),
-            'password.min' => trns('The password must be at least :min characters.', ['min' => 8]),
-            'image.image' => trns('The image must be an image file.'),
-            'image.mimes' => trns('The image must be a file of type: :values.', ['values' => 'jpeg, png, jpg, gif, svg']),
-            'image.max' => trns('The image may not be greater than :max kilobytes.', ['max' => 2048]),
-        ];
-    }
 }

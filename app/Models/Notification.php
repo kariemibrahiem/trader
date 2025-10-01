@@ -1,34 +1,32 @@
 <?php
+
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Notification extends Model
 {
     use HasFactory;
 
+    // الجدول المرتبط بالـ Model
     protected $table = 'notifications';
 
+    // الحقول اللي ممكن تتعبأ مباشرة (Mass Assignment)
     protected $fillable = [
+        'user_id',
         'title',
         'message',
+        'type',
+        'is_read',
     ];
 
-    protected $casts = [
-        'created_at' => 'datetime:Y-m-d',
-        'updated_at' => 'datetime:Y-m-d',
-    ];
-
-    // Polymorphic Many-to-Many relation
-    public function models($type)
+    /**
+     * علاقة الـ Notification بالمستخدم
+     * كل إشعار تابع لمستخدم واحد
+     */
+    public function user()
     {
-        return $this->morphedByMany(
-            $type,
-            'model',                   // morph name
-            'model_has_notifications',  // pivot table
-            'notification_id',          // foreign key on pivot for this model
-            'model_id'                  // foreign key on pivot for related model
-        )->withTimestamps();
+        return $this->belongsTo(User::class);
     }
 }

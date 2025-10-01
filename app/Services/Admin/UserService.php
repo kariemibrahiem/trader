@@ -29,32 +29,26 @@
                         ->editColumn('email', fn($obj) => $obj->email)
                         ->editColumn('created_at', fn($obj) => $obj->created_at->format("Y-m-d"))
                         ->editColumn('status', fn($obj) => $this->statusDatatable($obj))
-                        ->editColumn('image', function($obj){
-                            return $this->imageDataTable($obj->image);
-                        })
                         ->addColumn('action', function ($obj) {
                             $user = Auth::guard('admin')->user();
                             $buttons = '';
 
-                                                        if ($user && $user->can($this->route . "_edit")) {
+                            if ($user && $user->can($this->route . "_edit")) {
                                 $buttons .= '
-                                    <a href="' . route($this->route . '.edit', $obj->id) . '" 
-                                    class="btn btn-info btn-sm rounded-pill me-1" 
-                                    style="opacity:0.7 !important;" 
-                                    title="Edit">
-                                        <i class="fas fa-edit"></i>
-                                    </a>';
+                                    <button type="button" data-id="' . $obj->id . '" class="btn btn-pill btn-info-light editBtn">
+                                        <a href="' . route($this->route . '.edit', $obj->id) . '" class="text-decoration-none text-info">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                    </button>';
                             }
 
                             if ($user && $user->can($this->route . "_delete")) {
                                 $buttons .= '
-                                    <button type="button" 
-                                            class="btn btn-danger btn-sm rounded-pill delete-confirm" 
-                                            data-url="' . route($this->route . '.destroy', $obj->id) . '" 
-                                            style="opacity:0.7;" 
-                                            title="Delete">
+                                    <button type="button" class="btn btn-pill btn-danger-light delete-confirm"
+                                        data-url="' . route($this->route . '.destroy', $obj->id) . '">
                                         <i class="fas fa-trash"></i>
                                     </button>';
+
                             }
 
                             return $buttons;
@@ -89,45 +83,22 @@
             return view($this->folder . "/patials/create");
         }
 
-        // public function store($request){
-        //     try{
+        public function store($request){
+            try{
 
+                if($request->has("image")){
+                    $this->handleFiles($request->file("image") , $this->route);
+                }
 
-        //         if($request["image"]){
-        //             $request["image"] = $this->handleFile($request["image"] , $this->route , "image");
-        //         }
+                $this->createData($request->only($this->objModel->getFillable()));
 
-        //         $this->createData($request->only($this->objModel->getFillable()));
-
-        //         toastr()->success(trns("createing success"));
-        //         return redirect()->route("users.index");
-        //     }catch(Exception $e){
-        //         toastr()->error(trns("store field" . $e));
-        //         return redirect()->back();
-        //     }
-        // }
-        public function store($request)
-        {
-            $data = $request->validated(); 
-
-            if ($request->hasFile('image')) {
-                $data['image'] = $this->handleFile($request->file('image'), $this->route, 'image');
+                toastr()->success(trns("createing success"));
+                return redirect()->route("users.index");
+            }catch(Exception $e){
+                toastr()->error(trns("store field" . $e));
+                return redirect()->back();
             }
-
-            $data['status'] = 1;
-
-            if (isset($data['password'])) {
-                $data['password'] = bcrypt($data['password']);
-            }
-
-            try {
-                $this->createData($data);
-                return redirect()->route("{$this->route}.index");
-            } catch (\Exception $e) {
-                return redirect()->back()->withErrors(['error' => $e->getMessage()]);
-            }
-}
-
+        }
 
         public function edit($id){
             try {
@@ -143,40 +114,23 @@
             }
         }
 
-        public function update($request, $id)
-        {
-            $oldObj = $this->getById($id);
-            $data = $request->validated(); 
-
-            if (isset($data['image'])) {
-                $data['image'] = $this->handleFile($request->file('image'), $this->route, 'image');
-
-                if ($oldObj->image) {
-                    $this->deleteFile($oldObj->image);
-                }
-            } else {
-                unset($data['image']);
-            }
-
-            if (empty($data['password'])) {
-                unset($data['password']);
-            } else {
-                $data['password'] = bcrypt($data['password']);
-            }
-
-            $data['status'] = 1;
-
+        public function update($request, $id){
             try {
-                $oldObj->update($data);
-                return redirect()->route("{$this->route}.index");
-            } catch (\Exception $e) {
-                return redirect()->back()->withErrors(['error' => $e->getMessage()]);
+                $user = $this->model->findOrFail($id);
+
+                if ($request->has("image")) {
+                    $this->handleFiles($request->file("image"), $this->route);
+                }
+
+                $user->update($request->only($this->objModel->getFillable()));
+
+                toastr()->success(trns("update success"));
+                return redirect()->route("users.index");
+            } catch (Exception $e) {
+                toastr()->error(trns("update field" . $e));
+                return redirect()->back();
             }
         }
-
-
-
-
 
         public function destroy($id){
             try {

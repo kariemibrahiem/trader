@@ -17,15 +17,7 @@
     <div class="col-lg-4">
         <div class="card shadow-sm">
             <div class="card-body text-center">
-
-                @php
-                    $adminImage = auth('admin')->user()->image;
-                    $imagePath = $adminImage && file_exists(public_path($adminImage))
-                        ? asset($adminImage)
-                        : asset('assets/img/avatars/1.png');
-                @endphp
-
-                <img alt="{{ trns('admin_image') }}" src="{{ $imagePath }}" class=" h-auto rounded-circle" style="max-width: 110px">
+              
                 <h4 class="mb-1 text-capitalize">{{ $admin->user_name }}</h4>
                 <h6 class="text-muted">{{ $admin->email }}</h6>
                 <button class="btn btn-secondary mt-3 editBtn">

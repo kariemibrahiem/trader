@@ -35,6 +35,7 @@ class UserRequest extends FormRequest
             'name'     => 'required|string|max:255',
             'email'    => 'required|email|unique:users,email',
             'password' => 'required|min:8|confirmed',
+            'status'   => 'nullable|boolean',
             'image'    => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ];
     }
@@ -50,25 +51,6 @@ class UserRequest extends FormRequest
             'password' => 'nullable|min:8|confirmed',
             'status'   => 'nullable|boolean',
             'image'    => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-        ];
-    }
-
-    public function messages()
-    {
-        return [
-            'name.required'     => trns('Name is required.'),
-            'name.string'       => trns('Name must be a string.'),
-            'name.max'          => trns('Name may not be greater than 255 characters.'),
-            'email.required'    => trns('Email is required.'),
-            'email.email'       => trns('Email must be a valid email address.'),
-            'email.unique'      => trns('Email has already been taken.'),
-            'password.required' => trns('Password is required.'),
-            'password.min'      => trns('Password must be at least 8 characters.'),
-            'password.confirmed'=> trns('Password confirmation does not match.'),
-            'status.boolean'    => trns('Status must be true or false.'),
-            'image.image'       => trns('Image must be an image file.'),
-            'image.mimes'       => trns('Image must be a file of type: jpeg, png, jpg, webp.'),
-            'image.max'         => trns('Image may not be greater than 2048 kilobytes.'),
         ];
     }
 }

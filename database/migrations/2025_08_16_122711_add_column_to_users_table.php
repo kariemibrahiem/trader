@@ -12,8 +12,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->unsignedBigInteger("coupon_id")->nullable();
-            $table->foreign("coupon_id")->references("id")->on("coupons")->onDelete("cascade");
             $table->unsignedBigInteger("email_id")->nullable();
             $table->foreign("email_id")->references("id")->on("emails")->onDelete("cascade");
         });

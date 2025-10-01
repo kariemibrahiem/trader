@@ -43,166 +43,14 @@ use App\Http\Controllers\Admin\form_elements\BasicInput;
 use App\Http\Controllers\Admin\form_elements\InputGroups;
 use App\Http\Controllers\Admin\form_layouts\VerticalForm;
 use App\Http\Controllers\Admin\form_layouts\HorizontalForm;
-use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\Admin\tables\Basic as TablesBasic;
-use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Admin\UserController;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
 // Main Page Route
-Route::group(['prefix' => LaravelLocalization::setLocale()], function(){
-
-Route::group(["middleware" => "auth:admin"], function() {
-    Route::get('/', [Analytics::class, 'index'])->name('dashboard-analytics');
-    Route::get('change_language/{id}', [SettingController::class, 'changeLanguage'])->name('change_language');
-    Route::post('/user/updateColumnSelected', [UserController::class, 'updateColumnSelected'])->name('users.updateColumnSelected');
-    Route::resource("users", UserController::class);
 
 
-    Route::get('/admins/profile', [\App\Http\Controllers\Admin\AdminController::class, 'profile'])->name('admins.profile');
-    Route::resource('admins', \App\Http\Controllers\Admin\AdminController::class);
-    Route::post('/admins/updateColumnSelected', [\App\Http\Controllers\Admin\AdminController::class, 'updateColumnSelected'])->name('admins.updateColumnSelected');
-    Route::post('/admins/destroySelected', [\App\Http\Controllers\Admin\AdminController::class, 'destroySelected'])->name('admins.destroySelected');
-
-
-    Route::resource('users', \App\Http\Controllers\Admin\UserController::class);
-    Route::post('/users/updateColumnSelected', [\App\Http\Controllers\Admin\UserController::class, 'updateColumnSelected'])
-        ->name('users.updateColumnSelected');
-    Route::post('/users/destroySelected', [\App\Http\Controllers\Admin\UserController::class, 'destroySelected'])
-        ->name('users.destroySelected');
-
-    Route::resource('teachers', \App\Http\Controllers\Admin\TeacherController::class);
-    Route::post('/teachers/updateColumnSelected', [\App\Http\Controllers\Admin\TeacherController::class, 'updateColumnSelected'])
-        ->name('teachers.updateColumnSelected');
-    Route::post('/teachers/destroySelected', [\App\Http\Controllers\Admin\TeacherController::class, 'destroySelected'])
-        ->name('teachers.destroySelected');
-
-    Route::resource('familys', \App\Http\Controllers\Admin\FamilyController::class);
-    Route::post('/familys/updateColumnSelected', [\App\Http\Controllers\Admin\FamilyController::class, 'updateColumnSelected'])
-        ->name('familys.updateColumnSelected');
-    Route::post('/familys/destroySelected', [\App\Http\Controllers\Admin\FamilyController::class, 'destroySelected'])
-        ->name('familys.destroySelected');
-
-    Route::resource('countrys', \App\Http\Controllers\Admin\CountryController::class);
-    Route::post('/countrys/updateColumnSelected', [\App\Http\Controllers\Admin\CountryController::class, 'updateColumnSelected'])
-        ->name('countrys.updateColumnSelected');
-    Route::post('/countrys/destroySelected', [\App\Http\Controllers\Admin\CountryController::class, 'destroySelected'])
-        ->name('countrys.destroySelected');
-
-    Route::resource('education_systems', \App\Http\Controllers\Admin\EducationSystemController::class);
-    Route::post('/education_systems/updateColumnSelected', [\App\Http\Controllers\Admin\EducationSystemController::class, 'updateColumnSelected'])
-        ->name('education_systems.updateColumnSelected');
-    Route::post('/education_systems/destroySelected', [\App\Http\Controllers\Admin\EducationSystemController::class, 'destroySelected'])
-        ->name('education_systems.destroySelected');
-
-    Route::resource('education_levels', \App\Http\Controllers\Admin\EducationLevelController::class);
-    Route::post('/education_levels/updateColumnSelected', [\App\Http\Controllers\Admin\EducationLevelController::class, 'updateColumnSelected'])
-        ->name('education_levels.updateColumnSelected');
-    Route::post('/education_levels/destroySelected', [\App\Http\Controllers\Admin\EducationLevelController::class, 'destroySelected'])
-        ->name('education_levels.destroySelected');
-
-    Route::resource('subjects', \App\Http\Controllers\Admin\SubjectController::class);
-    Route::post('/subjects/updateColumnSelected', [\App\Http\Controllers\Admin\SubjectController::class, 'updateColumnSelected'])
-        ->name('subjects.updateColumnSelected');
-    Route::post('/subjects/destroySelected', [\App\Http\Controllers\Admin\SubjectController::class, 'destroySelected'])
-        ->name('subjects.destroySelected');
-
-    Route::resource('categorys', \App\Http\Controllers\Admin\CategoryController::class);
-    Route::post('/categorys/updateColumnSelected', [\App\Http\Controllers\Admin\CategoryController::class, 'updateColumnSelected'])
-        ->name('categorys.updateColumnSelected');
-    Route::post('/categorys/destroySelected', [\App\Http\Controllers\Admin\CategoryController::class, 'destroySelected'])
-        ->name('categorys.destroySelected');
-
-    Route::resource('sub_categorys', \App\Http\Controllers\Admin\SubCategoryController::class);
-    Route::post('/sub_categorys/updateColumnSelected', [\App\Http\Controllers\Admin\SubCategoryController::class, 'updateColumnSelected'])
-        ->name('sub_categorys.updateColumnSelected');
-    Route::post('/sub_categorys/destroySelected', [\App\Http\Controllers\Admin\SubCategoryController::class, 'destroySelected'])
-        ->name('sub_categorys.destroySelected');
-
-    Route::resource('courses', \App\Http\Controllers\Admin\CourseController::class);
-    Route::post('/courses/updateColumnSelected', [\App\Http\Controllers\Admin\CourseController::class, 'updateColumnSelected'])
-        ->name('courses.updateColumnSelected');
-    Route::post('/courses/destroySelected', [\App\Http\Controllers\Admin\CourseController::class, 'destroySelected'])
-        ->name('courses.destroySelected');
-
-    Route::resource('lessons', \App\Http\Controllers\Admin\LessonController::class);
-    Route::post('/lessons/updateColumnSelected', [\App\Http\Controllers\Admin\LessonController::class, 'updateColumnSelected'])
-        ->name('lessons.updateColumnSelected');
-    Route::post('/lessons/destroySelected', [\App\Http\Controllers\Admin\LessonController::class, 'destroySelected'])
-        ->name('lessons.destroySelected');
-
-    Route::resource('quizs', \App\Http\Controllers\Admin\QuizController::class);
-    Route::post('/quizs/updateColumnSelected', [\App\Http\Controllers\Admin\QuizController::class, 'updateColumnSelected'])
-        ->name('quizs.updateColumnSelected');
-    Route::post('/quizs/destroySelected', [\App\Http\Controllers\Admin\QuizController::class, 'destroySelected'])
-        ->name('quizs.destroySelected');
-
-    Route::resource('orders', \App\Http\Controllers\Admin\OrderController::class);
-    Route::post('/orders/updateColumnSelected', [\App\Http\Controllers\Admin\OrderController::class, 'updateColumnSelected'])
-        ->name('orders.updateColumnSelected');
-    Route::post('/orders/destroySelected', [\App\Http\Controllers\Admin\OrderController::class, 'destroySelected'])
-        ->name('orders.destroySelected');
-
-
-        // web.php
-    Route::get('/admin/transactions/report', [TransactionController::class, 'report'])->name('transactions.report');
-    Route::resource('transactions', \App\Http\Controllers\Admin\TransactionController::class);
-    Route::post('/transactions/updateColumnSelected', [\App\Http\Controllers\Admin\TransactionController::class, 'updateColumnSelected'])
-        ->name('transactions.updateColumnSelected');
-    Route::post('/transactions/destroySelected', [\App\Http\Controllers\Admin\TransactionController::class, 'destroySelected'])
-        ->name('transactions.destroySelected');
-
-    Route::post('/questions/updateColumnSelected', [\App\Http\Controllers\Admin\QuestionController::class, 'updateColumnSelected'])
-        ->name('questions.updateColumnSelected');
-    Route::post('/questions/destroySelected', [\App\Http\Controllers\Admin\QuestionController::class, 'destroySelected'])
-        ->name('questions.destroySelected');
-    Route::resource('questions', \App\Http\Controllers\Admin\QuestionController::class);
-
-    Route::resource('contents', \App\Http\Controllers\Admin\ContentController::class);
-    Route::post('/contents/updateColumnSelected', [\App\Http\Controllers\Admin\ContentController::class, 'updateColumnSelected'])
-        ->name('contents.updateColumnSelected');
-    Route::post('/contents/destroySelected', [\App\Http\Controllers\Admin\ContentController::class, 'destroySelected'])
-        ->name('contents.destroySelected');
-
-        
-    Route::get('/admin/students/{student}/courses', [StudentController::class, 'getCourses']);
-    Route::get('/admin/students/{student}/lessons', [StudentController::class, 'getLesson']);
-    Route::resource('students', \App\Http\Controllers\Admin\StudentController::class);
-    Route::post('/students/updateColumnSelected', [\App\Http\Controllers\Admin\StudentController::class, 'updateColumnSelected'])
-        ->name('students.updateColumnSelected');
-    Route::post('/students/destroySelected', [\App\Http\Controllers\Admin\StudentController::class, 'destroySelected'])
-        ->name('students.destroySelected');
-
-
-
-    Route::resource('course_discounts', \App\Http\Controllers\Admin\CourseDiscountController::class);
-    Route::post('/course_discounts/updateColumnSelected', [\App\Http\Controllers\Admin\CourseDiscountController::class, 'updateColumnSelected'])
-        ->name('course_discounts.updateColumnSelected');
-    Route::post('/course_discounts/destroySelected', [\App\Http\Controllers\Admin\CourseDiscountController::class, 'destroySelected'])
-        ->name('course_discounts.destroySelected');
-
-
-
-
-    // routes/web.php
-    Route::post('notifications/get-model-instances', [\App\Http\Controllers\Admin\NotificationController::class, 'getModelInstances'])
-        ->name('notifications.getModelInstances');
-    Route::resource('notifications', \App\Http\Controllers\Admin\NotificationController::class);
-    Route::post('/notifications/updateColumnSelected', [\App\Http\Controllers\Admin\NotificationController::class, 'updateColumnSelected'])
-        ->name('notifications.updateColumnSelected');
-    Route::post('/notifications/destroySelected', [\App\Http\Controllers\Admin\NotificationController::class, 'destroySelected'])
-        ->name('notifications.destroySelected');
-
-
-
-
-        
-
-    Route::get('chatss/index', [\App\Http\Controllers\Admin\ChatsController::class , "index"])->name("chatss.index");
-    Route::get('chat/show/{id}', [\App\Http\Controllers\Admin\ChatsController::class , "Show"])->name("chat.show");
-    
-});
 Route::post("reset-password", [ForgotPasswordController::class, 'resetPassword'])->name("reset-password");
 
 
@@ -210,6 +58,44 @@ Route::get("check-otp", [ForgotPasswordController::class, 'showCheckOtp'])->name
 
 
 Route::post("verify-otp", [ForgotPasswordController::class, 'CheckOtp'])->name("verify-otp");
+
+
+
+Route::group(['prefix' => LaravelLocalization::setLocale()], function(){
+
+
+Route::group(["middleware" => "auth:admin"], function(){
+    Route::get('/', [Analytics::class, 'index'])->name('dashboard-analytics');
+    Route::get('change_language/{id}', [SettingController::class, 'changeLanguage'])->name('change_language');
+    Route::post('/user/updateColumnSelected', [UserController::class, 'updateColumnSelected'])->name('users.updateColumnSelected');
+    Route::resource("users" , UserController::class);
+
+
+    Route::get('/admins/profile', [\App\Http\Controllers\Admin\AdminController::class, 'profile'])->name('admins.profile');
+    Route::resource('admins', \App\Http\Controllers\Admin\AdminController::class);
+    Route::post('/admins/updateColumnSelected', [\App\Http\Controllers\Admin\AdminController::class, 'updateColumnSelected'])->name('admins.updateColumnSelected');
+
+
+    Route::resource('users', \App\Http\Controllers\Admin\UserController::class);
+    Route::post('/users/updateColumnSelected', [\App\Http\Controllers\Admin\UserController::class, 'updateColumnSelected'])
+        ->name('users.updateColumnSelected');
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // layout
 Route::get('/layouts/without-menu', [WithoutMenu::class, 'index'])->name('layouts-without-menu');
@@ -276,6 +162,4 @@ Route::get('/tables/basic', [TablesBasic::class, 'index'])->name('tables-basic')
 
 
 });
-Route::fallback(function () {
-    return view('content.404');
-});
+

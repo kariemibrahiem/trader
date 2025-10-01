@@ -226,9 +226,9 @@ abstract class BaseService
 
     public function handleFiles($files, $folder = null)
     {
-        $data = "";
+        $data = [];
         foreach ($files as $file) {
-            $data = $this->saveImage($file, $folder);
+            $data[] = $this->saveImage($file, $folder);
         }
 
         return $data;

@@ -50,7 +50,7 @@
         </div>
 
         <label class="form-label" for="image">{{ trns('image') }}</label>
-          <input class="form-control" accept="image/*" type="file" id="image" name="image">
+          <input class="form-control" type="file" id="image" name="image">
           @if($obj->image)
             <div class="mt-2">
               <img src="{{ asset($obj->image) }}" alt="Current Image"

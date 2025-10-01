@@ -21,8 +21,6 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        "image"
-        
     ];
 
     /**
@@ -44,12 +42,4 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
-
-    public function notifications()
-    {
-        return $this->morphToMany(Notification::class, 'modelable', 'model_has_notifications', 'model_id', 'notification_id')
-                    ->wherePivot('model_type', self::class)
-                    ->withTimestamps();
-    }
-
 }

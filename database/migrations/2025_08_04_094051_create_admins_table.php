@@ -13,10 +13,10 @@ return new class extends Migration
     {
         Schema::create('admins', function (Blueprint $table) {
             $table->id();
-            $table->string("user_name");
+            $table->string("name");
             $table->string("password");
+            $table->string("phone");
             $table->string("email");
-            $table->boolean("status")->default(1)->nullable();
             $table->string("code");
             $table->integer("otp")->default()->nullable();
             $table->string("image")->nullable()->default(null);

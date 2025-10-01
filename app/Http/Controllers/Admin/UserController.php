@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\UserRequest;
 use App\Services\Admin\UserService;
 use Illuminate\Http\Request;
 
@@ -19,19 +18,18 @@ class UserController extends Controller
         return $this->service->create();
     }
 
-    public function store(UserRequest $request){
+    public function store(Request $request){
+        // dd($request->all());
         return $this->service->store($request);
     }
-
 
     public function edit($id){
         return $this->service->edit($id);
     }
 
-    public function update(UserRequest $request, $id){
+    public function update(Request $request, $id){
         return $this->service->update($request, $id);
     }
-
 
     public function destroy($id){
         return $this->service->destroy($id);
@@ -45,7 +43,7 @@ class UserController extends Controller
 
 
 
-    public function destroySelected(Request $request){
+    public function deleteSelected(Request $request){
         return $this->service->deleteSelected($request);
     }
 }
