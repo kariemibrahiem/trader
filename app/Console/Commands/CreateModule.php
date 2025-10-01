@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Models\Teacher as ObjModel;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
@@ -34,6 +35,18 @@ class CreateModule extends Command
         $folderName  = strtolower(Str::snake($modelName));
 
         if (!$isApi) {
+            // $this->createModel($modelName);
+            // $this->createMigration($name, $modelName);
+            $this->createController($modelName, $serviceName);
+            $this->createService($modelName);
+            // $this->createRequest($modelName);
+            $this->createViews($modelName, $folderName);
+            $this->addResourceRoute($modelName, $folderName);
+            $this->updatePermissionEnum($modelName, $enumFile);
+            $this->updateSidebar($modelName, $folderName);
+            // $this->createApiController($modelName, $serviceName, $controller);
+            // $this->addApiRoutes($modelName, $folderName);
+        } else {
             $this->createModel($modelName);
             $this->createMigration($name, $modelName);
             $this->createController($modelName, $serviceName);
@@ -43,9 +56,6 @@ class CreateModule extends Command
             $this->addResourceRoute($modelName, $folderName);
             $this->updatePermissionEnum($modelName, $enumFile);
             $this->updateSidebar($modelName, $folderName);
-            $this->createApiController($modelName, $serviceName, $controller);
-            $this->addApiRoutes($modelName, $folderName);
-        } else {
             $this->createApiController($modelName, $serviceName, $controller);
             $this->addApiRoutes($modelName, $folderName);
         }
@@ -176,35 +186,33 @@ class CreateModule extends Command
             return;
         }
 
-        $slugName  = Str::snake(Str::pluralStudly($modelName));
+        $slugName  = $folderName."s";
+        $permissionName = strtolower($modelName) . "s";
         $labelName = Str::headline($modelName);
         $menuHeader = Str::headline($modelName) . " Management";
 
         $sidebarTag = <<<PHP
             (object)[
-                'menuHeader' => '{$menuHeader}',
-            ],
-            (object)[
                 'name' => '{$labelName}',
                 'icon' => 'bx bx-user',
                 'url' => '{$slugName}.index',
-                "permissions" => "{$slugName}_read",
+                "permissions" => "{$permissionName}_read",
                 'slug' => '{$slugName}',
                 'submenu' => [
                     (object)[
-                        'name' => 'All {$labelName}',
-                        'url' => '{$slugName}',
-                        "permissions" => "{$slugName}_read",
+                        'name' => '{$labelName}',
+                        'url' => '{$slugName}.index',
+                        "permissions" => "{$permissionName}_read",
                         'slug' => '{$slugName}',
                     ],
                     (object)[
                         'name' => 'Create {$modelName}',
-                        'url' => '{$slugName}/create',
-                        "permissions" => "{$slugName}_create",
+                        'url' => '{$slugName}.create',
+                        "permissions" => "{$permissionName}_create",
                         'slug' => '{$slugName}.create',
-                    ]
-                ]
-            ]
+                    ]]
+
+            
         PHP;
 
         $content = File::get($sidebarFile);
@@ -313,7 +321,7 @@ use Illuminate\Support\Facades\Auth;
 
 class {$modelName}Controller extends Controller
 {
-    public function __construct(protected ObjService \$objService) {}
+    public function __construct(protected ObjService \$objService  , protected ObjModel \$objModel) {}
 
     public function index(Request \$request)
     {
@@ -331,8 +339,9 @@ class {$modelName}Controller extends Controller
         return \$this->objService->store(\$data);
     }
 
-    public function edit(ObjModel \$model)
+    public function edit(\$id)
     {
+        \$model = \$this->objModel->findOrFail(\$id);
         return \$this->objService->edit(\$model);
     }
 
@@ -351,7 +360,7 @@ class {$modelName}Controller extends Controller
         return \$this->objService->updateColumnSelected(\$request,'status');
     }
 
-    public function deleteSelected(Request \$request){
+    public function destroySelected(Request \$request){
         return \$this->objService->deleteSelected(\$request);
     }
 }
@@ -452,6 +461,7 @@ EOT;
     {
         $folderName = strtolower(Str::snake($modelName)); // Derive folder name from model
 
+        $permissionName = strtolower($modelName) . "s";
         return <<<EOT
 <?php
 
@@ -460,10 +470,11 @@ namespace App\Services\Admin;
 use App\Models\\{$modelName} as ObjModel;
 use App\Services\BaseService;
 use Yajra\DataTables\DataTables;
+use Illuminate\Support\Facades\Auth;
 
 class {$modelName}Service extends BaseService
 {
-    protected string \$folder = 'admin/{$folderName}';
+    protected string \$folder = 'content/{$folderName}';
     protected string \$route = '{$folderName}s';
 
     public function __construct(ObjModel \$objModel)
@@ -480,22 +491,25 @@ class {$modelName}Service extends BaseService
                             \$user = Auth::guard('admin')->user();
                             \$buttons = '';
 
-                            if (\$user && \$user->can(\$this->route . "_edit")) {
+                            if (\$user && \$user->can("{$permissionName}_edit")) {
                                 \$buttons .= '
-                                    <button type="button" data-id="' . \$obj->id . '" class="btn btn-pill btn-info-light editBtn">
-                                        <a href="' . route(\$this->route . '.edit', \$obj->id) . '" class="text-decoration-none text-info">
-                                            <i class="fas fa-edit"></i>
-                                        </a>
-                                    </button>';
+                                    <a href="' . route(\$this->route . '.edit', \$obj->id) . '" 
+                                    class="btn btn-info btn-sm rounded-pill me-1" 
+                                    style="opacity:0.7 !important;" 
+                                    title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </a>';
                             }
 
-                            if (\$user && \$user->can(\$this->route . "_delete")) {
+                            if (\$user && \$user->can("{$permissionName}_delete")) {
                                 \$buttons .= '
-                                    <button type="button" class="btn btn-pill btn-danger-light delete-confirm"
-                                        data-url="' . route(\$this->route . '.destroy', \$obj->id) . '">
+                                    <button type="button" 
+                                            class="btn btn-danger btn-sm rounded-pill delete-confirm" 
+                                            data-url="' . route(\$this->route . '.destroy', \$obj->id) . '" 
+                                            style="opacity:0.7;" 
+                                            title="Delete">
                                         <i class="fas fa-trash"></i>
                                     </button>';
-
                             }
 
                             return \$buttons;
@@ -514,12 +528,13 @@ class {$modelName}Service extends BaseService
 
     public function create()
     {
-        return view("{\$this->folder}/parts/create", [
+        return view("{\$this->folder}/partials/create", [
             'storeRoute' => route("{\$this->route}.store"),
+            "route" => \$this->route,
         ]);
     }
 
-    public function store(\$data): \Illuminate\Http\JsonResponse
+    public function store(\$data)
     {
         if (isset(\$data['image'])) {
             \$data['image'] = \$this->handleFile(\$data['image'], '{$modelName}');
@@ -527,18 +542,19 @@ class {$modelName}Service extends BaseService
 
         try {
             \$this->createData(\$data);
-            return response()->json(['status' => 200, 'message' => "تمت العملية بنجاح"]);
+            return redirect()->route("{\$this->route}.index")->with(['success' => trns('The operation was successful.')]);
         } catch (\Exception \$e) {
-return response()->json(['status' => 500, 'message' => 'حدث خطأ ما.', 'خطأ' => \$e->getMessage()]);
+            return redirect()->back()->with(['error' => trns('An error occurred.') . ' ' . \$e->getMessage()])->withInput();
 
         }
     }
 
     public function edit(\$obj)
     {
-        return view("{\$this->folder}/parts/edit", [
+        return view("{\$this->folder}/partials/edit", [
             'obj' => \$obj,
-            'updateRoute' => route("{\$this->route}.update", \$obj->id),
+            "route" => \$this->route,
+            'updateRoute' => route("{\$this->route}.update", (int)\$obj->id),
         ]);
     }
 
@@ -556,10 +572,10 @@ return response()->json(['status' => 500, 'message' => 'حدث خطأ ما.', '�
 
         try {
             \$oldObj->update(\$data);
-            return response()->json(['status' => 200, 'message' => "تمت العملية بنجاح"]);
+            return redirect()->route("{\$this->route}.index")->with(['success' => trns('The operation was successful.')]);
 
         } catch (\Exception \$e) {
-return response()->json(['status' => 500, 'message' => 'حدث خطأ ما.', 'خطأ' => \$e->getMessage()]);
+            return redirect()->back()->with(['error' => trns('An error occurred.') . ' ' . \$e->getMessage()])->withInput();
 
         }
     }
@@ -639,6 +655,8 @@ EOT;
         Route::resource('{$folderName}s', \\App\\Http\\Controllers\\Admin\\{$modelName}Controller::class);
         Route::post('/{$folderName}s/updateColumnSelected', [\\App\\Http\\Controllers\\Admin\\{$modelName}Controller::class, 'updateColumnSelected'])
             ->name('{$folderName}s.updateColumnSelected');
+        Route::post('/{$folderName}s/destroySelected', [\\App\\Http\\Controllers\\Admin\\{$modelName}Controller::class, 'destroySelected'])
+            ->name('{$folderName}s.destroySelected');
     EOT;
 
             $updatedGroup = $matches[1] . $matches[2] . $newRoutes . "\n" . $matches[3];

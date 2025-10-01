@@ -192,11 +192,11 @@
             <i class="bx bx-chalkboard" style="font-size: 1.75rem;"></i>
           </div>
           <div class="dropdown-menu-end" >
-              <a class="dropdown-item" href="{{route('teachers.index')}}">{{ trns("View More") }}</a>
+              {{-- <a class="dropdown-item" href="{{route('teachers.index')}}">{{ trns("View More") }}</a> --}}
             </div>
         </div>
         <span>{{ trns("teachers") }}</span>
-        <h3 class="card-title text-nowrap mb-1">{{$teachersCount}}</h3>
+        {{-- <h3 class="card-title text-nowrap mb-1">{{$teachersCount}}</h3> --}}
       </div>
     </div>
   </div>
@@ -210,11 +210,11 @@
             <i class="bx bx-user" style="font-size: 1.75rem;"></i>
           </div>
           <div class=" dropdown-menu-end">
-              <a class="dropdown-item" href="{{route('familys.index')}}">{{ trns("View More") }}</a>
+              {{-- <a class="dropdown-item" href="{{route('familys.index')}}">{{ trns("View More") }}</a> --}}
             </div>
         </div>
         <span>{{ trns("families") }}</span>
-        <h3 class="card-title text-nowrap mb-1">{{$familiesCount}}</h3>
+        {{-- <h3 class="card-title text-nowrap mb-1">{{$familiesCount}}</h3> --}}
       </div>
     </div>
   </div>
@@ -228,11 +228,11 @@
             <img src="{{asset('assets/img/icons/unicons/paypal.png')}}" alt="Payments" class="rounded">
           </div>
           <div class=" dropdown-menu-end">
-              <a class="dropdown-item" href="{{route('orders.index')}}">{{ trns("View More") }}</a>
+              {{-- <a class="dropdown-item" href="{{route('orders.index')}}">{{ trns("View More") }}</a> --}}
             </div>
         </div>
         <span class="d-block mb-1">{{ trns("Payments") }}</span>
-        <h3 class="card-title text-nowrap mb-2">{{ $paymentsCount }}</h3>
+        {{-- <h3 class="card-title text-nowrap mb-2">{{ $paymentsCount }}</h3> --}}
       </div>
     </div>
   </div>
@@ -246,11 +246,11 @@
             <img src="{{asset('assets/img/icons/unicons/cc-primary.png')}}" alt="Transactions" class="rounded">
           </div>
           <div class=" dropdown-menu-end">
-              <a class="dropdown-item" href="{{route('transactions.index')}}">{{ trns("View More") }}</a>
+              {{-- <a class="dropdown-item" href="{{route('transactions.index')}}">{{ trns("View More") }}</a> --}}
             </div>
         </div>
         <span class="fw-semibold d-block mb-1">{{ trns("Transactions") }}</span>
-        <h3 class="card-title mb-2">{{ $transactionsCount }}</h3>
+        {{-- <h3 class="card-title mb-2">{{ $transactionsCount }}</h3> --}}
       </div>
     </div>
   </div>
@@ -273,7 +273,7 @@
     <div class="card-body">
       <div class="d-flex justify-content-between align-items-center mb-3">
         <div class="d-flex flex-column align-items-center gap-1">
-          <h2 class="mb-2">{{ $ordersCompletedCount }}</h2>
+          {{-- <h2 class="mb-2">{{ $ordersCompletedCount }}</h2> --}}
           <span>{{ trns("Total Orders completed") }}</span>
         </div>
         <canvas id="ordersChart" style="max-width: 150px; max-height: 150px;"></canvas>
@@ -295,7 +295,7 @@
               <small class="text-muted">{{ trns("orders waiting for payment") }}</small>
             </div>
             <div class="user-progress flex-shrink-0">
-              <small class="fw-medium">{{ $ordersPendingCount }}</small>
+              {{-- <small class="fw-medium">{{ $ordersPendingCount }}</small> --}}
             </div>
           </div>
         </li>
@@ -314,7 +314,7 @@
               <small class="text-muted">{{ trns("orders that have been refunded") }}</small>
             </div>
             <div class="user-progress flex-shrink-0">
-              <small class="fw-medium">{{ $ordersRefundedCount }}</small>
+              {{-- <small class="fw-medium">{{ $ordersRefundedCount }}</small> --}}
             </div>
           </div>
         </li>
@@ -331,7 +331,7 @@
               <small class="text-muted">{{ trns("orders that have been cancelled") }}</small>
             </div>
             <div class="user-progress flex-shrink-0">
-              <small class="fw-medium">{{ $ordersCancelledCount }}</small>
+              {{-- <small class="fw-medium">{{ $ordersCancelledCount }}</small> --}}
             </div>
           </div>
         </li>
@@ -341,7 +341,7 @@
 </div>
 <!--/ Order Statistics -->
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{{-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const ctx = document.getElementById('ordersChart').getContext('2d');
@@ -388,7 +388,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     new Chart(ctx, config);
 });
-</script>
+</script> --}}
 
 
 <!-- Expense Overview -->
@@ -418,7 +418,7 @@ document.addEventListener('DOMContentLoaded', function () {
       </div>
 
       <ul class="list-unstyled mb-0">
-         @foreach($orders5 as $order)
+         {{-- @foreach($orders5 as $order)
               @php
                   $status = $order->status->value ?? 'N/A';
               @endphp
@@ -440,7 +440,7 @@ document.addEventListener('DOMContentLoaded', function () {
                   </small>
                 </div>
               </li>
-            @endforeach
+            @endforeach --}}
       </ul>
     </div>
   </div>
@@ -470,7 +470,7 @@ document.addEventListener('DOMContentLoaded', function () {
       </div>
 
       <ul class="list-unstyled mb-0">
-        @foreach($transaction as $tran)
+        {{-- @foreach($transaction as $tran)
           <li class="d-flex align-items-center justify-content-between py-2 border-bottom">
             <div>
               <h6 class="mb-0">{{ $tran->teacher?->name ?? trns('Teacher') }}</h6>
@@ -481,7 +481,7 @@ document.addEventListener('DOMContentLoaded', function () {
               <span class="text-muted">USD</span>
             </div>
           </li>
-        @endforeach
+        @endforeach --}}
       </ul>
     </div>
   </div>

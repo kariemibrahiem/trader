@@ -74,11 +74,15 @@ Route::group(["middleware" => "auth:admin"], function(){
     Route::get('/admins/profile', [\App\Http\Controllers\Admin\AdminController::class, 'profile'])->name('admins.profile');
     Route::resource('admins', \App\Http\Controllers\Admin\AdminController::class);
     Route::post('/admins/updateColumnSelected', [\App\Http\Controllers\Admin\AdminController::class, 'updateColumnSelected'])->name('admins.updateColumnSelected');
+    Route::post('/admins/destroySelected', [\App\Http\Controllers\Admin\AdminController::class, 'deleteSelected'])->name('admins.destroySelected');
 
 
     Route::resource('users', \App\Http\Controllers\Admin\UserController::class);
     Route::post('/users/updateColumnSelected', [\App\Http\Controllers\Admin\UserController::class, 'updateColumnSelected'])
         ->name('users.updateColumnSelected');
+        Route::post('/users/destroySelected', [\App\Http\Controllers\Admin\UserController::class, 'deleteSelected'])
+        ->name('users.destroySelected');
+
 });
 
 

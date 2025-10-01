@@ -8,6 +8,8 @@
     use Illuminate\Support\Facades\Auth;
     use Illuminate\Support\Facades\Mail;
     use Yajra\DataTables\DataTables;
+    use Illuminate\Support\Str;
+
 
     class UserService extends BaseService
     {
@@ -85,6 +87,8 @@
 
         public function store($request){
             try{
+
+                $data['code'] = rand(100000, 999999) . Str::random(5); 
 
                 if($request->has("image")){
                     $this->handleFiles($request->file("image") , $this->route);

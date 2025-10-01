@@ -2,8 +2,9 @@
 
 namespace App\Enums;
 
-enum StrategyEnum:string
+
+enum StrategyEnum: string
 {
     case DCA = "DCA";
-    case GRID = "DCA";
+    case GRID = "GRID"; 
 }
