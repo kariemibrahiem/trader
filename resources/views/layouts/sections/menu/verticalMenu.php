@@ -57,4 +57,26 @@ return [
             ]]
 
     
+],
+        (object)[
+        'name' => 'Trading Account',
+        'icon' => 'bx bx-user',
+        'url' => 'trading_accounts.index',
+        "permissions" => "tradingaccounts_read",
+        'slug' => 'trading_accounts',
+        'submenu' => [
+            (object)[
+                'name' => 'Trading Account',
+                'url' => 'trading_accounts.index',
+                "permissions" => "tradingaccounts_read",
+                'slug' => 'trading_accounts',
+            ],
+            (object)[
+                'name' => 'Create TradingAccount',
+                'url' => 'trading_accounts.create',
+                "permissions" => "tradingaccounts_create",
+                'slug' => 'trading_accounts.create',
+            ]]
+
+    
 ]];

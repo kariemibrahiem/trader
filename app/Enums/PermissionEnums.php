@@ -9,7 +9,9 @@ enum PermissionEnums: string
     case Permission = 'permission';
     case ADMINs = "admins";
     case USERs = "users";
-    case SYMBOLs = "symbols";
+    case SYMBOLs = "symbols";
+    case TRADINGACCOUNTs = "tradingaccounts";
+
 
 
 

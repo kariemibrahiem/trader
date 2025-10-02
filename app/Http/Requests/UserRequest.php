@@ -35,7 +35,7 @@ class UserRequest extends FormRequest
             'name'     => 'required|string|max:255',
             'email'    => 'required|email|unique:users,email',
             'password' => 'required|min:8|confirmed',
-            'image'    => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'image'    => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ];
     }
 

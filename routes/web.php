@@ -89,6 +89,12 @@ Route::group(["middleware" => "auth:admin"], function(){
         ->name('symbols.updateColumnSelected');
     Route::post('/symbols/destroySelected', [\App\Http\Controllers\Admin\SymbolController::class, 'destroySelected'])
         ->name('symbols.destroySelected');
+
+    Route::resource('trading_accounts', \App\Http\Controllers\Admin\TradingAccountController::class);
+    Route::post('/trading_accounts/updateColumnSelected', [\App\Http\Controllers\Admin\TradingAccountController::class, 'updateColumnSelected'])
+        ->name('trading_accounts.updateColumnSelected');
+    Route::post('/trading_accounts/destroySelected', [\App\Http\Controllers\Admin\TradingAccountController::class, 'destroySelected'])
+        ->name('trading_accounts.destroySelected');
 });
 
 
