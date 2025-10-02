@@ -40,22 +40,13 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
-        'family' => [
-            'driver' => 'sanctum',
-            'provider' => 'familes',
-        ],
-        'teacher' => [
-            'driver' => 'sanctum',
-            'provider' => 'teachers',
-        ],
-
-        'student' => [
-            'driver' => 'sanctum',
-            'provider' => 'students',
-        ],
          "admin" => [
             "driver" => "session",
             "provider" => "admin"
+         ],
+        "user-api" => [
+            "driver" => "sanctum",
+            "provider" => "users"
         ]
     ],
 
@@ -85,21 +76,7 @@ return [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', App\Models\User::class),
         ],
-        "familes" => [
-            'driver' => 'eloquent',
-            'model' => App\Models\Family::class,
-        ],
-
-        'teachers' => [
-            'driver' => 'eloquent',
-            'model' => App\Models\Teacher::class,
-        ],
-
-        'students' => [
-            'driver' => 'eloquent',
-            'model' => App\Models\Student::class,
-        ],
-
+       
     ],
 
     /*

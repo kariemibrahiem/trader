@@ -16,46 +16,52 @@ class AuthService
         return view('content.authentications.auth-login-basic');
     }
 
-    public function login($request)
+    public function login( $request)
     {
-        try{
+        try {
             $data = $request->validate(
                 [
-                    'email-username' => 'required|string',
+                    'email_username' => 'required|string',
                     'password' => 'required|string',
-                    'remeber' => 'nullable',
+                    'remember' => 'nullable',
                 ],
                 [
-                    'email-username.required' => 'يرجى إدخال البريد الإلكتروني أو اسم المستخدم',
+                    'email_username.required' => 'يرجى إدخال البريد الإلكتروني أو اسم المستخدم',
                     'password.required' => 'يرجى إدخال كلمة المرور',
                 ]
             );
 
-            $loginInput = $data['email-username'];
-            $password = $data['password'];
+            $loginInput = $data['email_username'];
+            $password   = $data['password'];
+            $remember   = !empty($data['remember']);
 
             $fieldType = filter_var($loginInput, FILTER_VALIDATE_EMAIL) ? 'email' : 'user_name';
+            // dd($loginInput , $password , $fieldType);
+            // dd(Auth::guard('admin')->attempt([$fieldType => $loginInput, 'password' => $password], $remember));
 
-            $credentials = [
-                $fieldType => $loginInput,
-                'password' => $password,
-            ];
-            $admin = Admin::where("email" , $data['email-username'])->first();
-        
-
-            if ($admin && Hash::check($password, $admin->password)) {
-                Auth::guard('admin')->login($admin, !empty($data['remember']));
-
-                toastr()->success("login successfully");
-                return redirect()->route('dashboard-analytics');
+            if (Auth::guard('admin')->attempt([$fieldType => $loginInput, 'password' => $password], $remember)) {
+                return response()->json([
+                    'status' => 200,
+                    'message' => 'تم تسجيل الدخول بنجاح',
+                    'redirect' => route('dashboard-analytics')
+                ]);
             }
-            toastr()->error(trns("error in login field"));
-            return back();
-        }catch(Exception $e){
-            toastr()->error("login field");
-            return redirect()->back();
+
+
+            return response()->json([
+                'status' => 401,
+                'message' => 'خطأ في البريد الإلكتروني/اسم المستخدم أو كلمة المرور'
+            ], 401);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'status' => 500,
+                'message' => 'حدث خطأ أثناء تسجيل الدخول',
+                'error'   => $e->getMessage()
+            ], 500);
         }
     }
+
 
 
     public function logout()

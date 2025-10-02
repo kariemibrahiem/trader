@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Services\Admin\UserService;
 use Illuminate\Http\Request;
+use App\Http\Requests\UserRequest as objRequest;
 
 class UserController extends Controller
 {
@@ -18,8 +19,7 @@ class UserController extends Controller
         return $this->service->create();
     }
 
-    public function store(Request $request){
-        // dd($request->all());
+    public function store(objRequest $request){
         return $this->service->store($request);
     }
 

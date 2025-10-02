@@ -4,8 +4,8 @@ namespace App\Http\Controllers\v1;
 use App\Http\Controllers\Controller;
 use App\Http\Traits\ApiTrait;
 use App\Models\coupon;
-use App\Models\Email;
 use App\Models\User;
+use App\Models\UserMail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
@@ -14,7 +14,7 @@ class AuthController extends Controller
 {
     use ApiTrait;
     
-    public function __construct(protected User $objmodel , protected Email $emailModel)
+    public function __construct(protected User $objmodel , protected UserMail $emailModel)
     {
     
     }

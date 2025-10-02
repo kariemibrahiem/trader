@@ -19,7 +19,7 @@ class Admin extends Authenticatable
         'phone',
     ];
 
-    protected $guard_name = 'web';
+    protected $guard_name = 'admin';
 
     // تشفير الباسورد تلقائي عند التحديث
     public function setPasswordAttribute($value)

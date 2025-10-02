@@ -25,7 +25,7 @@ return new class extends Migration
             // الكود الخاص بالعملة/الأداة (مثال: BTC)
 
             // نوع العملة/الأداة: crypto, fiat, stock ... حسب Enum
-            $table->enum('type', array_map(fn($case) => $case->value, SymbolsEnum::cases()));
+            $table->string('type');
 
             $table->boolean('status')->default(true); 
             // حالة العملة/الأداة: active / inactive

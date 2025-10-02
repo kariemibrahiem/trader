@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-
 use App\Models\Admin;
+use App\Models\User;
+// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -14,24 +14,22 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // First seed roles and permissions
         $this->call([
             RoleSeeder::class,
             PermissionSeeder::class,
-        ]);
+             
 
-        // Then create admin user
+        ]);
+     
         Admin::create([
             "user_name" => "admin",
             "email" => "admin@admin.com",
-            "password" => bcrypt("admin"),
+            "password" => "admin",
             "code" => "admin",
-            "phone" => 123456,
+            "phone" => "01000000000",
             "image" => "testImage"
         ]);
 
-        // Now assign the role (roles exist now)
         Admin::latest()->first()->assignRole("super_admin");
     }
-
 }

@@ -4,6 +4,7 @@ namespace App\Services\Admin;
 
 use App\Models\Admin as ObjModel;
 use App\Services\BaseService;
+use Carbon\Carbon;
 use Flasher\Laravel\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
@@ -26,35 +27,38 @@ class AdminService extends BaseService
             $obj = $this->getDataTable();
             return DataTables::of($obj)
 
-            ->editColumn("created_at" , function($obj){
-                return $obj->created_at->fromat("Y-m-d");
-            })
+                ->editColumn("created_at" , function($obj){
+                    return Carbon::parse($obj->created_at)->translatedFormat('Y-m-d');
+                })
                 ->addColumn('action', function ($obj) {
                             $user = Auth::guard('admin')->user();
                             $buttons = '';
 
                             if ($user && $user->can($this->route . "_edit")) {
                                 $buttons .= '
-                                    <button type="button" data-id="' . $obj->id . '" class="btn btn-pill btn-info-light editBtn">
-                                        <a href="' . route($this->route . '.edit', $obj->id) . '" class="text-decoration-none text-info">
-                                            <i class="fas fa-edit"></i>
-                                        </a>
-                                    </button>';
+                                    <a href="' . route($this->route . '.edit', $obj->id) . '" 
+                                    class="btn btn-sm btn-primary me-1" 
+                                    title="Edit">
+                                        <i class="fas fa-pencil-alt"></i>
+                                    </a>';
                             }
 
-                            if ($user && $user->can($this->route . "_delete") && $obj->id != $user->id && $user->user_name != "admin") {
+                            if ($user && $user->can($this->route . "_delete")) {
                                 $buttons .= '
-                                    <button type="button" class="btn btn-pill btn-danger-light delete-confirm"
-                                        data-url="' . route($this->route . '.destroy', $obj->id) . '">
-                                        <i class="fas fa-trash"></i>
+                                    <button type="button" 
+                                            class="btn btn-sm btn-danger delete-confirm" 
+                                            data-url="' . route($this->route . '.destroy', $obj->id) . '" 
+                                            title="Delete">
+                                        <i class="fas fa-trash-alt"></i>
                                     </button>';
-
                             }
+
 
                             return $buttons;
                         })
-                        ->editColumn("created_at", function ($obj) {
-                            return $obj->created_at ? $obj->created_at->format('Y-m-d H:i:s') : '';
+                       
+                        ->editColumn('image', function ($obj) {
+                            return $obj->image ? '<img src="' . $obj->image . '" alt="Image" class="rounded" width="50">' : '';
                         })
                 ->addIndexColumn()
                 ->escapeColumns([])
@@ -70,7 +74,7 @@ class AdminService extends BaseService
 
     public function create()
     {
-        return view("{$this->folder}/patials/create", [
+        return view("{$this->folder}/partials/create", [
             'storeRoute' => route("{$this->route}.store"),
         ]);
     }
@@ -79,12 +83,26 @@ class AdminService extends BaseService
     {
         try {
             $data['code'] = rand(100000, 999999) . Str::random(5); 
+
+            if ($data->image) {
+                $path = $this->handleFile($data->file('image'), $this->route, 'image');
+                $data['image'] = $path;
+            }
+
+            
+
             $this->createData(
                 collect($data)->only($this->model->getFillable())->toArray()
             );
+
+            
+
+
             if (request()->ajax()) {
                 return response()->json(['status' => 200, 'message' => "تمت العملية بنجاح"]);
             }
+
+            
 
             return redirect()->route("{$this->route}.index")->with('success', 'تمت العملية بنجاح');
 
@@ -108,7 +126,7 @@ class AdminService extends BaseService
 
     public function edit($obj)
     {
-        return view("{$this->folder}/patials/edit", [
+        return view("{$this->folder}/partials/edit", [
             'obj' => $obj,
             'updateRoute' => route("{$this->route}.update", $obj->id),
         ]);
@@ -122,8 +140,14 @@ class AdminService extends BaseService
             if($data['password'] == null){
                 $data = Arr::except($data, ['password']);
             } else {
-                $data['password'] = bcrypt($data['password']);
+                $data['password'] = $data['password'];
             }
+
+        //    if ($data->image) {
+        //         $path = $this->handleFile($data->file('image'), $this->route, 'image');
+        //         $data->merge(['newImage' => $path]);
+        //     }
+
 
             $this->updateData($id, $data);
 
