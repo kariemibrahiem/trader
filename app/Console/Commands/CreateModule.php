@@ -491,24 +491,22 @@ class {$modelName}Service extends BaseService
                             \$user = Auth::guard('admin')->user();
                             \$buttons = '';
 
-                            if (\$user && \$user->can("{$permissionName}_edit")) {
+                            if (\$user && \$user->can(\$this->route . "_edit")) {
                                 \$buttons .= '
                                     <a href="' . route(\$this->route . '.edit', \$obj->id) . '" 
-                                    class="btn btn-info btn-sm rounded-pill me-1" 
-                                    style="opacity:0.7 !important;" 
+                                    class="btn btn-sm btn-primary me-1" 
                                     title="Edit">
-                                        <i class="fas fa-edit"></i>
+                                        <i class="fas fa-pencil-alt"></i>
                                     </a>';
                             }
 
-                            if (\$user && \$user->can("{$permissionName}_delete")) {
+                            if (\$user && \$user->can(\$this->route . "_delete")) {
                                 \$buttons .= '
                                     <button type="button" 
-                                            class="btn btn-danger btn-sm rounded-pill delete-confirm" 
+                                            class="btn btn-sm btn-danger delete-confirm" 
                                             data-url="' . route(\$this->route . '.destroy', \$obj->id) . '" 
-                                            style="opacity:0.7;" 
                                             title="Delete">
-                                        <i class="fas fa-trash"></i>
+                                        <i class="fas fa-trash-alt"></i>
                                     </button>';
                             }
 

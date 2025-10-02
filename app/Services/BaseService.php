@@ -389,6 +389,19 @@ abstract class BaseService
         return '<img src="' . getFile($image) . '" onclick="window.open(' . "'" . getFile($image) . "'" . ')" class="avatar avatar-md rounded-circle" style="cursor:pointer;" width="100" height="100">';
     }
 
+
+    public function iamgeFromStorage($image)
+    {
+        $src = imageFromStorage($image);
+
+        return '<img src="' . $src . '" 
+                    onclick="window.open(\'' . $src . '\')" 
+                    class="avatar avatar-md rounded-circle" 
+                    style="cursor:pointer;" 
+                    width="100" 
+                    height="100">';
+    }
+
     /**
      * @param $request
      * @param $rules

@@ -115,6 +115,7 @@
       <table class="table table-bordered" id="dataTable">
         <thead>
           <tr>
+            <th><input type="checkbox" id="select-all"></th>
             <th>{{ trns('user_name') }}</th>
             <th>{{ trns('email') }}</th>
             <th>{{ trns('image') }}</th>
@@ -149,6 +150,14 @@ $(document).ready(function () {
         serverSide: true,
         ajax: '{{ route($route . ".index") }}',
         columns: [
+        {
+                data: 'id',
+                orderable: false,
+                searchable: false,
+                render: function(data) {
+                    return `<input type="checkbox" class="row-checkbox" value="${data}">`;
+                }
+            },
             { data: 'user_name', name: 'user_name' },
             { data: 'email', name: 'email' },
             { data: 'image', name: 'image'},

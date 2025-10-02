@@ -11,9 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->unsignedBigInteger("email_id")->nullable();
-            $table->foreign("email_id")->references("id")->on("emails")->onDelete("cascade");
+        Schema::create('user_mails', function (Blueprint $table) {
+            $table->id();
+            $table->string('email')->unique();
+            $table->string("otp");
+            $table->timestamp('verified_at')->nullable();
+            $table->timestamp("exp_date")->nullable();
+            $table->timestamps();
         });
     }
 
@@ -22,8 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            //
-        });
+        Schema::dropIfExists('user_mails');
     }
 };

@@ -21,6 +21,10 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        "image",
+        "email_id",
+        "code",
+        "status"
     ];
 
     /**
@@ -42,4 +46,8 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    public function UserMail(){
+        return $this->belongsTo(UserMail::class , "email_id");
+    }
 }

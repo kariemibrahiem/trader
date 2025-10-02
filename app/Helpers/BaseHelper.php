@@ -49,6 +49,29 @@ if (!function_exists('getFile')) {
 }
 
 
+    if (!function_exists('imageFromStorage')) {
+        function imageFromStorage($image, $default = 'assets/uploads/empty.jpg')
+        {
+            if (!$image) {
+                return asset($default);
+            }
+
+            if (str_starts_with($image, 'http://') || str_starts_with($image, 'https://')) {
+                return $image;
+            }
+
+            $relativePath = str_replace('storage/', '', $image);
+
+            if (Storage::disk('public')->exists($relativePath)) {
+                return asset('storage/' . $relativePath);
+            }
+
+            return asset($default);
+        }
+    }
+
+
+
 
 if (!function_exists('statusDatatable')) {
      function statusDatatable($obj)

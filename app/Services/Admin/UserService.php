@@ -16,7 +16,7 @@
         protected string $folder = 'content.users';
         protected string $route = 'users';
 
-        public function __construct(protected User $objModel, protected Mail $mail)
+        public function __construct(protected User $objModel, protected Mail $mail , protected \App\Models\UserMail $userMail)
         {
             parent::__construct($objModel);
         }
@@ -28,7 +28,9 @@
 
                     return DataTables::of($query)
                         ->editColumn('name', fn($obj) => $obj->name)
-                        ->editColumn('email', fn($obj) => $obj->email)
+                        ->editColumn('email', function($obj) {
+                            return $obj->UserMail ? $obj->UserMail->email : '';
+                        })
                         ->editColumn('created_at', fn($obj) => $obj->created_at->format("Y-m-d"))
                         ->editColumn('status', fn($obj) => $this->statusDatatable($obj))
                         ->addColumn('action', function ($obj) {
@@ -37,36 +39,30 @@
 
                             if ($user && $user->can($this->route . "_edit")) {
                                 $buttons .= '
-                                    <button type="button" data-id="' . $obj->id . '" class="btn btn-pill btn-info-light editBtn">
-                                        <a href="' . route($this->route . '.edit', $obj->id) . '" class="text-decoration-none text-info">
-                                            <i class="fas fa-edit"></i>
-                                        </a>
-                                    </button>';
+                                    <a href="' . route($this->route . '.edit', $obj->id) . '" 
+                                    class="btn btn-sm btn-info me-1" 
+                                    title="Edit">
+                                        <i class="fas fa-pencil-alt"></i>
+                                    </a>';
                             }
 
                             if ($user && $user->can($this->route . "_delete")) {
                                 $buttons .= '
-                                    <button type="button" class="btn btn-pill btn-danger-light delete-confirm"
-                                        data-url="' . route($this->route . '.destroy', $obj->id) . '">
-                                        <i class="fas fa-trash"></i>
+                                    <button type="button" 
+                                            class="btn btn-sm btn-danger delete-confirm" 
+                                            data-url="' . route($this->route . '.destroy', $obj->id) . '" 
+                                            title="Delete">
+                                        <i class="fas fa-trash-alt"></i>
                                     </button>';
-
                             }
+
 
                             return $buttons;
                         })
                         ->editColumn('image', function ($obj) {
-                            if ($obj->image == null) {
-                                $photo = getFileWithName($obj->name);
-                                return '<a href="#" class="nav-link pl-2 pr-2 mt-2 leading-none d-flex">
-                                            <span>
-                                                <img src="' . $photo . '" alt="profile-user"
-                                                    class="avatar ml-xl-3 profile-user brround cover-image">
-                                            </span>
-                                        </a>';
-                            }
-                            return $this->imageDataTable($obj->image);
+                            return $this->iamgeFromStorage($obj->image);
                         })
+
                         ->addIndexColumn()
                         ->escapeColumns([])
                         ->make(true);
@@ -82,19 +78,40 @@
 
 
         public function create(){
-            return view($this->folder . "/patials/create");
+            return view($this->folder . "/partials/create");
         }
 
         public function store($request){
             try{
 
-                $data['code'] = rand(100000, 999999) . Str::random(5); 
+                $request['code'] = rand(100000, 999999) . Str::random(5); 
 
-                if($request->has("image")){
-                    $this->handleFiles($request->file("image") , $this->route);
+                if ($request->hasFile('image')) {
+                    $path = $this->handleFile($request->file('image'), $this->route, 'image');
+                    $request['newImage'] = $path;
                 }
 
-                $this->createData($request->only($this->objModel->getFillable()));
+               if($request->has("email")){
+                    $mail = $this->userMail->create([
+                        "email" => $request->email,
+                        "otp" => rand(100000, 999999),
+                        "verified_at" => now(),
+                    ]);
+                    $request->merge(['email_id' => $mail->id]);
+                }   
+                
+
+                $request['status'] = 0;
+
+                $this->objModel->create([
+                    "name" => $request->name,
+                    "email_id" => $request->email_id,
+                    "password" => $request->password,
+                    "code" => $request->code,
+                    "email" => $request->email,
+                    "status" => $request->status,
+                    "image" => $request->newImage,
+                ]);
 
                 toastr()->success(trns("createing success"));
                 return redirect()->route("users.index");
@@ -107,7 +124,7 @@
         public function edit($id){
             try {
                 $user = $this->model->findOrFail($id);
-                return view($this->folder . "/patials/edit", [
+                return view($this->folder . "/partials/edit", [
                     'user' => $user,
                     'route' => $this->route,
                 ]);
@@ -120,21 +137,34 @@
 
         public function update($request, $id){
             try {
-                $user = $this->model->findOrFail($id);
+                $user = $this->objModel->findOrFail($id);
 
-                if ($request->has("image")) {
-                    $this->handleFiles($request->file("image"), $this->route);
+                if ($request->hasFile('image')) {
+                    $path = $this->handleFile($request->file('image'), $this->route, 'image');
+                    $request->merge(['newImage' => $path]);
                 }
 
-                $user->update($request->only($this->objModel->getFillable()));
+                $user->userMail()->update([
+                    "email" => $request->email ?? $user->UserMail->email,
+                ]);
+
+                $user->update([
+                    "name" => $request->name ?? $user->name,
+                    "password" => $request->password ? bcrypt($request->password) : $user->password,
+                    "code" => $request->code ?? $user->code,
+                    "email" => $request->email ?? $user->email,
+                    "status" => $request->status ?? $user->status,
+                    "image" => $request->newImage ?? $user->image,
+                ]);
 
                 toastr()->success(trns("update success"));
                 return redirect()->route("users.index");
             } catch (Exception $e) {
-                toastr()->error(trns("update field" . $e));
-                return redirect()->back();
+                toastr()->error(trns("update failed: " . $e->getMessage()));
+                return redirect()->back()->withInput();
             }
         }
+
 
         public function destroy($id){
             try {

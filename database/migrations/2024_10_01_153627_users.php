@@ -15,8 +15,12 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('password');
-            $table->tinyInteger("status")->default(1);
+            $table->boolean("status")->default(1);
             $table->string("code");
+            $table->unsignedBigInteger("email_id")->nullable();
+            $table->foreign("email_id")->references("id")->on("user_mails")->nullOnDelete();
+            $table->string('image')->nullable();
+            $table->string('email')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

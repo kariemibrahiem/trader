@@ -35,8 +35,7 @@ class UserRequest extends FormRequest
             'name'     => 'required|string|max:255',
             'email'    => 'required|email|unique:users,email',
             'password' => 'required|min:8|confirmed',
-            'status'   => 'nullable|boolean',
-            'image'    => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'image'    => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
         ];
     }
 
@@ -49,7 +48,6 @@ class UserRequest extends FormRequest
             'name'     => 'required|string|max:255',
             'email'    => 'required|email|unique:users,email,' . $this->route('user'),
             'password' => 'nullable|min:8|confirmed',
-            'status'   => 'nullable|boolean',
             'image'    => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ];
     }

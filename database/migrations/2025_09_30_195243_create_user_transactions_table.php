@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId("user_id")->constrained("users")->cascadeOnDelete();
             $table->text("transaction");
             $table->text("routeApi");
+            $table->string("iamge")->nullable();
             $table->timestamps();
         });
     }

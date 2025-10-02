@@ -83,6 +83,12 @@ Route::group(["middleware" => "auth:admin"], function(){
         Route::post('/users/destroySelected', [\App\Http\Controllers\Admin\UserController::class, 'deleteSelected'])
         ->name('users.destroySelected');
 
+
+    Route::resource('symbols', \App\Http\Controllers\Admin\SymbolController::class);
+    Route::post('/symbols/updateColumnSelected', [\App\Http\Controllers\Admin\SymbolController::class, 'updateColumnSelected'])
+        ->name('symbols.updateColumnSelected');
+    Route::post('/symbols/destroySelected', [\App\Http\Controllers\Admin\SymbolController::class, 'destroySelected'])
+        ->name('symbols.destroySelected');
 });
 
 
