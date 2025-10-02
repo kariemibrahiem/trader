@@ -17,9 +17,9 @@ class TradingAccount extends Model
         'user_id',
         'api_key',
         'api_secret',
+        "account_name",
         'account_type',
         'balance',
-        'leverage',
         'status',
         'last_sync',
     ];
@@ -32,7 +32,7 @@ class TradingAccount extends Model
      */
     public function user()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class , 'user_id' , 'id');
     }
 
     // لو حبيت، ممكن تضيف Accessor لتشفير أو فك تشفير الـ api_secret

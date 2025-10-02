@@ -31,9 +31,11 @@ return new class extends Migration
 
             $table->decimal('balance', 18, 8)->default(0); 
             // رصيد الحساب، 18 خانة ككل و8 أرقام عشرية
+            
+            $table->string('account_name'); 
 
 
-            $table->string('status')->default('active'); 
+            $table->boolean('status')->default(0); 
             // حالة الحساب: active / disabled / suspended
 
             $table->timestamp('last_sync')->nullable(); 

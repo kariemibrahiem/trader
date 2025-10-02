@@ -103,7 +103,7 @@ abstract class BaseService
     public function acceptOrReject($obj, $column = 'ad_confirmation')
     {
         $acceptBtn = "<button class='btn btn-success' data-id='{$obj->id}' name='acceptBtn' id='acceptBtn-{$obj->id}' onclick='changeConfirmation({$obj->id}, \"" . AdConfirmationEnum::CONFIRMED->value . "\")'>
-         " . ($obj->{$column} == AdConfirmationEnum::CONFIRMED->value ? trns('accepted') : trns('accept')) . "
+         " . ($obj->{$column} == App\Services\AdConfirmationEnum::CONFIRMED->value ? trns('accepted') : trns('accept')) . "
             </button>";
 
         $acceptBtnDisabled = "<button disabled class='btn btn-success' data-id='{$obj->id}'>

@@ -35,11 +35,11 @@ class CreateModule extends Command
         $folderName  = strtolower(Str::snake($modelName));
 
         if (!$isApi) {
-            // $this->createModel($modelName);
-            // $this->createMigration($name, $modelName);
+            $this->createModel($modelName);
+            $this->createMigration($name, $modelName);
             $this->createController($modelName, $serviceName);
             $this->createService($modelName);
-            // $this->createRequest($modelName);
+            $this->createRequest($modelName);
             $this->createViews($modelName, $folderName);
             $this->addResourceRoute($modelName, $folderName);
             $this->updatePermissionEnum($modelName, $enumFile);

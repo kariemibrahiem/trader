@@ -27,7 +27,6 @@ class AdminRequest extends FormRequest
             'email' => 'required|email|max:255|unique:admins,email',
             'password' => 'required|string|min:8',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            "phone" => "required",
             
         ];
     }
@@ -39,7 +38,20 @@ class AdminRequest extends FormRequest
             'email' => 'required|email|max:255|unique:admins,email,' . $this->route('admin'),
             'password' => 'nullable|string|min:8',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            "phone" => "nullable",
         ];
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
