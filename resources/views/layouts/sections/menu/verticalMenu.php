@@ -144,4 +144,21 @@ return [
 
     
     
+],
+        (object)[
+        'name' => 'Setting',
+        'icon' => 'bx bx-user',
+        'url' => 'settings.index',
+        "permissions" => "settings_read",
+        'slug' => 'settings',
+        'submenu' => [
+            (object)[
+                'name' => 'Setting',
+                'url' => 'settings.index',
+                "permissions" => "settings_read",
+                'slug' => 'settings',
+            ],
+           ]
+
+    
 ]];

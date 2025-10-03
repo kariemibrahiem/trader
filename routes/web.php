@@ -134,6 +134,14 @@ Route::group(["middleware" => "auth:admin"], function(){
         ->name('Role.destroySelected');
 
 
+
+    Route::resource('settings', \App\Http\Controllers\Admin\SettingController::class);
+    Route::post('/settings/updateColumnSelected', [\App\Http\Controllers\Admin\SettingController::class, 'updateColumnSelected'])
+        ->name('settings.updateColumnSelected');
+    Route::post('/settings/destroySelected', [\App\Http\Controllers\Admin\SettingController::class, 'destroySelected'])
+        ->name('settings.destroySelected');
+    Route::post('/settings/update', [SettingController::class, 'update'])->name('setting.update');
+    
 });
 
 
