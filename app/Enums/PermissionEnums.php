@@ -15,7 +15,9 @@ enum PermissionEnums: string
     case WALLETLOGs = "walletlogs";
     case USERTRANSACTIONs = "usertransactions";
     case BOTs = "bots";
-    case ORDERs = "orders";
+    case ORDERs = "orders";
+    case SETTINGs = "settings";
+
 
 
 
