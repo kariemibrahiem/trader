@@ -219,10 +219,11 @@ abstract class BaseService
         return $this->model->where($column, 1)->get();
     }
 
-    public function handleFile($file, $folder = null, $type = 'image')
+    function handleFile($file, $folder = null, $type = 'image')
     {
-        return $this->saveImage($file, $folder, $type);
+        return saveImage($file, $folder, $type);
     }
+
 
     public function handleFiles($files, $folder = null)
     {
@@ -380,14 +381,17 @@ abstract class BaseService
      * @param $image
      * @return string
      */
-    public function imageDataTable($image): string
+    function imageDataTable($image): string
     {
-        if ($image)
-            return '<img src="' . getFile($image) . '" onclick="window.open(' . "'" . getFile($image) . "'" . ')" class="avatar avatar-md rounded-circle" style="cursor:pointer;" width="100" height="100">';
-        else
-            $image = getFile('assets/uploads/empty.png');
-        return '<img src="' . getFile($image) . '" onclick="window.open(' . "'" . getFile($image) . "'" . ')" class="avatar avatar-md rounded-circle" style="cursor:pointer;" width="100" height="100">';
+        $imagePath = $image ? getFile($image) : getFile('assets/uploads/empty.png');
+
+        return '<img src="' . $imagePath . '" 
+                     onclick="window.open(\'' . $imagePath . '\')" 
+                     class="avatar avatar-md rounded-circle" 
+                     style="cursor:pointer;" 
+                     width="100" height="100">';
     }
+
 
 
     public function iamgeFromStorage($image)

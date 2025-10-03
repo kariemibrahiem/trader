@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('password');
             $table->boolean("status")->default(1);
             $table->string("code");
+            $table->string("phone")->unique();
             $table->unsignedBigInteger("email_id")->nullable();
             $table->foreign("email_id")->references("id")->on("user_mails")->nullOnDelete();
             $table->string('image')->nullable();

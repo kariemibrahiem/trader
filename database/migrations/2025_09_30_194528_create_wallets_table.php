@@ -26,7 +26,7 @@ return new class extends Migration
             $table->decimal('balance', 18, 8)->default(0); 
             // رصيد المحفظة، 18 خانة ككل و8 أرقام عشرية
 
-            $table->string('status')->default('active'); 
+            $table->boolean('status')->default(0); 
             // حالة المحفظة: active / disabled / frozen
 
             $table->timestamps(); 

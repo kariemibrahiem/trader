@@ -491,7 +491,7 @@ class {$modelName}Service extends BaseService
                             \$user = Auth::guard('admin')->user();
                             \$buttons = '';
 
-                            if (\$user && \$user->can(\$this->route . "_edit")) {
+                            if (\$user && \$user->can( "{$permissionName}_edit")) {
                                 \$buttons .= '
                                     <a href="' . route(\$this->route . '.edit', \$obj->id) . '" 
                                     class="btn btn-sm btn-primary me-1" 
@@ -500,7 +500,7 @@ class {$modelName}Service extends BaseService
                                     </a>';
                             }
 
-                            if (\$user && \$user->can(\$this->route . "_delete")) {
+                            if (\$user && \$user->can("{$permissionName}_delete")) {
                                 \$buttons .= '
                                     <button type="button" 
                                             class="btn btn-sm btn-danger delete-confirm" 

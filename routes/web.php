@@ -95,6 +95,45 @@ Route::group(["middleware" => "auth:admin"], function(){
         ->name('trading_accounts.updateColumnSelected');
     Route::post('/trading_accounts/destroySelected', [\App\Http\Controllers\Admin\TradingAccountController::class, 'destroySelected'])
         ->name('trading_accounts.destroySelected');
+
+    Route::resource('wallets', \App\Http\Controllers\Admin\WalletController::class);
+    Route::post('/wallets/updateColumnSelected', [\App\Http\Controllers\Admin\WalletController::class, 'updateColumnSelected'])
+        ->name('wallets.updateColumnSelected');
+    Route::post('/wallets/destroySelected', [\App\Http\Controllers\Admin\WalletController::class, 'destroySelected'])
+        ->name('wallets.destroySelected');
+
+    Route::resource('wallet_logs', \App\Http\Controllers\Admin\WalletLogController::class);
+    Route::post('/wallet_logs/updateColumnSelected', [\App\Http\Controllers\Admin\WalletLogController::class, 'updateColumnSelected'])
+        ->name('wallet_logs.updateColumnSelected');
+    Route::post('/wallet_logs/destroySelected', [\App\Http\Controllers\Admin\WalletLogController::class, 'destroySelected'])
+        ->name('wallet_logs.destroySelected');
+
+    Route::resource('user_transactions', \App\Http\Controllers\Admin\UserTransactionController::class);
+    Route::post('/user_transactions/updateColumnSelected', [\App\Http\Controllers\Admin\UserTransactionController::class, 'updateColumnSelected'])
+        ->name('user_transactions.updateColumnSelected');
+    Route::post('/user_transactions/destroySelected', [\App\Http\Controllers\Admin\UserTransactionController::class, 'destroySelected'])
+        ->name('user_transactions.destroySelected');
+
+    Route::resource('bots', \App\Http\Controllers\Admin\BotController::class);
+    Route::post('/bots/updateColumnSelected', [\App\Http\Controllers\Admin\BotController::class, 'updateColumnSelected'])
+        ->name('bots.updateColumnSelected');
+    Route::post('/bots/destroySelected', [\App\Http\Controllers\Admin\BotController::class, 'destroySelected'])
+        ->name('bots.destroySelected');
+
+    Route::resource('orders', \App\Http\Controllers\Admin\OrderController::class);
+    Route::post('/orders/updateColumnSelected', [\App\Http\Controllers\Admin\OrderController::class, 'updateColumnSelected'])
+        ->name('orders.updateColumnSelected');
+    Route::post('/orders/destroySelected', [\App\Http\Controllers\Admin\OrderController::class, 'destroySelected'])
+        ->name('orders.destroySelected');
+
+
+    Route::resource('Role', \App\Http\Controllers\Admin\RoleController::class);
+    Route::post('/Role/updateColumnSelected', [\App\Http\Controllers\Admin\RoleController::class, 'updateColumnSelected'])
+        ->name('Role.updateColumnSelected');
+    Route::post('/Role/destroySelected', [\App\Http\Controllers\Admin\RoleController::class, 'destroySelected'])
+        ->name('Role.destroySelected');
+
+
 });
 
 

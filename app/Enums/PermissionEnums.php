@@ -10,7 +10,17 @@ enum PermissionEnums: string
     case ADMINs = "admins";
     case USERs = "users";
     case SYMBOLs = "symbols";
-    case TRADINGACCOUNTs = "tradingaccounts";
+    case TRADINGACCOUNTs = "tradingaccounts";
+    case WALLETs = "wallets";
+    case WALLETLOGs = "walletlogs";
+    case USERTRANSACTIONs = "usertransactions";
+    case BOTs = "bots";
+    case ORDERs = "orders";
+
+
+
+
+
 
 
 

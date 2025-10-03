@@ -6,9 +6,9 @@ use Buglinjo\LaravelWebp\Exceptions\CwebpShellExecutionFailed;
 use Buglinjo\LaravelWebp\Exceptions\DriverIsNotSupportedException;
 use Buglinjo\LaravelWebp\Exceptions\ImageMimeNotSupportedException;
 use Buglinjo\LaravelWebp\Webp;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Http\UploadedFile;
 
 trait PhotoTrait
 {
@@ -18,7 +18,8 @@ trait PhotoTrait
      * @throws DriverIsNotSupportedException
      */
 
-    public function saveImage(UploadedFile $file, string $folder, string $type = 'image')
+
+    function saveImage(UploadedFile $file, string $folder, string $type = 'image')
     {
         Storage::disk('public')->makeDirectory($folder);
 
@@ -30,4 +31,6 @@ trait PhotoTrait
 
         return 'storage/' . $path;
     }
+
+
 }

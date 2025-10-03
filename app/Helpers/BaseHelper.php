@@ -5,6 +5,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Http\UploadedFile;
+
 
 
 
@@ -30,23 +32,41 @@ if (!function_exists('copyable_text')) {
 
 
 
-if (!function_exists('getFile')) {
-    function getFile($image, $default = 'assets/uploads/empty.jpg')
-    {
-        if (str_starts_with($image,'https://')){
-            return $image;
-        }elseif ($image != null) {
-            $relativePath = str_replace('storage/', '', $image);
-            if (Storage::disk('public')->exists($relativePath)) {
-                return asset('storage/' . $relativePath);
+    if (!function_exists('getFile')) {
+        function getFile($image, $default = 'assets/uploads/empty.jpg')
+        {
+            if (str_starts_with($image, 'https://')) {
+                return $image;
+            } elseif ($image != null) {
+                $relativePath = str_replace('storage/', '', $image);
+                if (\Illuminate\Support\Facades\Storage::disk('public')->exists($relativePath)) {
+                    return asset('storage/' . $relativePath);
+                } else {
+                    return asset($default);
+                }
             } else {
                 return asset($default);
             }
-        } else {
-            return asset($default);
         }
     }
-}
+
+
+    if (!function_exists('saveImage')) {
+        function saveImage(UploadedFile $file, string $folder, string $type = 'image')
+        {
+            Storage::disk('public')->makeDirectory($folder);
+
+            $extension = $file->getClientOriginalExtension();
+            $file_name = uniqid() . time() . '.' . $extension;
+            $path = $folder . '/' . $file_name;
+
+            $file->move(storage_path('app/public/' . $folder), $file_name);
+
+            return 'storage/' . $path;
+        }
+    }
+
+
 
 
     if (!function_exists('imageFromStorage')) {

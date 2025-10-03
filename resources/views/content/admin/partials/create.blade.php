@@ -5,7 +5,7 @@
 @section('content')
 <h4 class="py-3 mb-4">
   <span class="text-muted fw-light">
-    <a href="{{ route('users.index') }}">{{ trns('Users') }}</a> /
+    <a href="{{ route('admins.index') }}">{{ trns('Admins') }}</a> /
   </span> {{ trns('Create Admin') }}
 </h4>
 
@@ -55,15 +55,6 @@
           @enderror
         </div>
 
-        {{-- Image --}}
-        <div class="col-md-6 mb-3">
-          <label class="form-label" for="image">{{ trns('image') }}</label>
-          <input class="form-control @error('image') is-invalid @enderror" type="file" id="image" name="image">
-          @error('image')
-              <div class="invalid-feedback">{{ $message }}</div>
-          @enderror
-        </div>
-
         {{-- Password --}}
         <div class="col-md-6 mb-3">
           <label class="form-label" for="password">{{ trns('password') }}</label>
@@ -84,7 +75,30 @@
           @enderror
         </div>
 
-        
+        {{-- Image --}}
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="image">{{ trns('image') }}</label>
+          <input class="form-control @error('image') is-invalid @enderror"  accept="image/*" type="file" id="image" name="image">
+          @error('image')
+              <div class="invalid-feedback">{{ $message }}</div>
+          @enderror
+        </div>
+
+        {{-- Role as Select --}}
+        <div class="col-md-12 mb-3">
+          <label class="form-label" for="role_id">{{ trns('Role') }}</label>
+          <select class="form-select @error('role_id') is-invalid @enderror" name="role_id" id="role_id" required>
+            <option value="">{{ trns('Select Role') }}</option>
+            @foreach($roles as $role)
+              <option value="{{ $role->id }}" {{ old('role_id') == $role->id ? 'selected' : '' }}>
+                {{ $role->name }}
+              </option>
+            @endforeach
+          </select>
+          @error('role_id')
+            <div class="invalid-feedback">{{ $message }}</div>
+          @enderror
+        </div>
 
       </div>
 

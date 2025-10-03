@@ -10,19 +10,12 @@ return [
     ],
 
     (object)[
-        'name' => 'people_Management',
+        'name' => 'admins_Management',
         'icon' => 'bx bx-group',
         'url' => 'users.index',
-        "permissions" => "user_read",
+        "permissions" => "admins_read",
         'slug' => 'users',
         'submenu' => [
-            (object)[
-                'name' => 'Users',
-                'icon' => 'bx bx-user',
-                'url' => 'users.index',
-                "permissions" => "user_read",
-                'slug' => 'users',
-            ],
             (object)[
                 'name' => 'Admins',
                 'icon' => 'bx bx-shield-quarter',
@@ -30,11 +23,56 @@ return [
                 "permissions" => "admins_read",
                 'slug' => 'admins',
             ],
-         
+            (object)[
+                'name' => 'Create_admin',
+                'url' => 'admins.create',
+                "permissions" => "admins_create",
+                'slug' => 'admins.create',
+            ]]
         ]
-    ]
-    
-    
+            
+        ,
+
+         (object)[
+            'name' => 'users_management',
+            'icon' => 'bx bx-user',
+            'url' => 'trading_accounts.index',
+            "permissions" => "user_read",
+            'slug' => 'trading_accounts',
+            'submenu' => [
+                (object)[
+                    'name' => 'Users',
+                    'icon' => 'bx bx-user',
+                    'url' => 'users.index',
+                    "permissions" => "user_read",
+                    'slug' => 'users',
+                ],
+                (object)[
+                    'name' => 'trading_account',
+                    'url' => 'trading_accounts.index',
+                    "permissions" => "tradingaccounts_read",
+                    'slug' => 'trading_accounts',
+                ],
+                (object)[
+                    'name' => 'user_transaction',
+                    'url' => 'user_transactions.index',
+                    "permissions" => "usertransactions_read",
+                    'slug' => 'user_transactions',
+                ],
+                (object)[
+                    'name' => 'Bot',
+                    'url' => 'bots.index',
+                    "permissions" => "bots_read",
+                    'slug' => 'bots',
+                ],
+                (object)[
+                    'name' => 'Order',
+                    'url' => 'orders.index',
+                    "permissions" => "orders_read",
+                    'slug' => 'orders',
+                ],
+                ]
+                ]
 ,
         (object)[
         'name' => 'Symbol',
@@ -50,33 +88,60 @@ return [
                 'slug' => 'symbols',
             ],
             (object)[
-                'name' => 'Create Symbol',
+                'name' => 'create_symbol',
                 'url' => 'symbols.create',
                 "permissions" => "symbols_create",
                 'slug' => 'symbols.create',
             ]]
 
     
-],
+        ],
+           
         (object)[
-        'name' => 'Trading Account',
+        'name' => 'Wallet',
         'icon' => 'bx bx-user',
-        'url' => 'trading_accounts.index',
-        "permissions" => "tradingaccounts_read",
-        'slug' => 'trading_accounts',
+        'url' => 'wallets.index',
+        "permissions" => "wallets_read",
+        'slug' => 'wallets',
         'submenu' => [
             (object)[
-                'name' => 'Trading Account',
-                'url' => 'trading_accounts.index',
-                "permissions" => "tradingaccounts_read",
-                'slug' => 'trading_accounts',
+                'name' => 'Wallet',
+                'url' => 'wallets.index',
+                "permissions" => "wallets_read",
+                'slug' => 'wallets',
             ],
             (object)[
-                'name' => 'Create TradingAccount',
-                'url' => 'trading_accounts.create',
-                "permissions" => "tradingaccounts_create",
-                'slug' => 'trading_accounts.create',
-            ]]
+                'name' => 'Wallet_Log',
+                'url' => 'wallet_logs.index',
+                "permissions" => "walletlogs_read",
+                'slug' => 'wallet_logs',
+            ],
+            ]
 
+    
+    
+        ],
+     (object)[
+        'name' => 'role',
+        'icon' => 'bx bx-user',
+        'url' => 'Role.index',
+        "permissions" => "wallets_read",
+        'slug' => 'role',
+        'submenu' => [
+            (object)[
+                'name' => 'role',
+                'url' => 'Role.index',
+                "permissions" => "wallets_read",
+                'slug' => 'Role',
+            ],
+            // (object)[
+            //     'name' => 'Wallet_Log',
+            //     'url' => 'wallet_logs.index',
+            //     "permissions" => "walletlogs_read",
+            //     'slug' => 'wallet_logs',
+            // ],
+            ]
+
+    
     
 ]];

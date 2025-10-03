@@ -118,6 +118,7 @@
             <th><input type="checkbox" id="select-all"></th>
             <th>{{ trns('user_name') }}</th>
             <th>{{ trns('email') }}</th>
+            <th>{{ trns('role') }}</th>
             <th>{{ trns('image') }}</th>
             <th>{{ trns('code') }}</th>
             <th>{{ trns('created_at') }}</th>
@@ -160,6 +161,7 @@ $(document).ready(function () {
             },
             { data: 'user_name', name: 'user_name' },
             { data: 'email', name: 'email' },
+            { data: 'role', name: 'role' },
             { data: 'image', name: 'image'},
             { data: 'code', name: 'code' },
             { data: 'created_at', name: 'created_at' },
