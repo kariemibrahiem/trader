@@ -61,6 +61,16 @@
           @enderror
         </div>
 
+        <!-- Phone -->
+        <div class="col-5 mb-3">
+          <label class="form-label" for="phone">{{ trns('phone') }}</label>
+          <input type="text" class="form-control @error('phone') is-invalid @enderror" 
+                 id="phone" name="phone" value="{{ old('phone') }}">
+          @error('phone')
+            <div class="invalid-feedback">{{ $message }}</div>
+          @enderror
+        </div>
+
         <!-- Password -->
         <div class="col-5 mb-3">
           <label class="form-label" for="password">{{ trns('password') }}</label>
@@ -71,6 +81,7 @@
           @enderror
         </div>
 
+        <!-- Password Confirmation -->
         <div class="col-5 mb-3">
           <label class="form-label" for="password_confirmation">{{ trns('password_confirmation') }}</label>
           <input type="password" class="form-control @error('password_confirmation') is-invalid @enderror" 
@@ -83,7 +94,7 @@
         <!-- Image -->
         <div class="col-12 mb-3">
           <label class="form-label" for="image">{{ trns('image') }}</label>
-          <input class="form-control @error('image') is-invalid @enderror" 
+          <input  accept="image/*"  class="form-control @error('image') is-invalid @enderror" 
                  type="file" id="image" name="image">
           @error('image')
             <div class="invalid-feedback">{{ $message }}</div>
@@ -91,7 +102,7 @@
         </div>
 
       </div>
-
+      
       <!-- Submit & Cancel Buttons -->
       <button type="submit" class="btn btn-primary">{{ trns('create') }}</button>
       <a href="{{ route('users.index') }}" class="btn btn-secondary">{{ trns('cancel') }}</a>

@@ -23,6 +23,7 @@ class User extends Authenticatable
         'password',
         "image",
         "email_id",
+        "phone",
         "code",
         "status"
     ];

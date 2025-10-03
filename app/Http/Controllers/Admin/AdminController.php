@@ -32,7 +32,7 @@ class AdminController extends Controller
         return $this->objService->store($data);
     }
 
-    public function edit(ObjModel $admin)
+    public function edit(ObjModel $admin) 
     {
         return $this->objService->edit($admin);
     }
@@ -48,9 +48,8 @@ class AdminController extends Controller
     {
         return $this->objService->delete($id);
     }
-        public function updateColumnSelected(Request $request)
+    public function updateColumnSelected(Request $request)
     {
-        dd($request->all());
         return $this->objService->updateColumnSelected($request,'status');
     }
 

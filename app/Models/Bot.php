@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class Bot extends Model
 {
@@ -21,7 +22,23 @@ class Bot extends Model
         'start_price',
         'grid_levels',
         'spread',
-        "profit"
+        'order_size',
+        'profit',
+    ];
+
+    /**
+     * تحويل الحقول لتكون Carbon أو النوع المناسب
+     */
+    protected $casts = [
+        'status' => 'boolean',
+        'capital' => 'decimal:8',
+        'start_price' => 'decimal:8',
+        'spread' => 'decimal:8',
+        'order_size' => 'decimal:8',
+        'profit' => 'decimal:8',
+        'grid_levels' => 'integer',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 
     /**
@@ -54,5 +71,15 @@ class Bot extends Model
     public function orders()
     {
         return $this->hasMany(Order::class);
+    }
+
+    /**
+     * Accessor لحساب حالة البوت كنص
+     */
+    protected function statusText(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->status ? 'Active' : 'Inactive'
+        );
     }
 }

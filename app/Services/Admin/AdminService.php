@@ -9,6 +9,7 @@ use Flasher\Laravel\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
+use Spatie\Permission\Models\Role;
 use Yajra\DataTables\DataTables;
 
 class AdminService extends BaseService
@@ -16,7 +17,7 @@ class AdminService extends BaseService
     protected string $folder = 'content/admin';
     protected string $route = 'admins';
 
-    public function __construct(ObjModel $objModel)
+    public function __construct(ObjModel $objModel , protected Role $roleModel)
     {
         parent::__construct($objModel);
     }
@@ -29,6 +30,9 @@ class AdminService extends BaseService
 
                 ->editColumn("created_at" , function($obj){
                     return Carbon::parse($obj->created_at)->translatedFormat('Y-m-d');
+                })
+                ->addColumn("role" , function($obj){
+                    return $obj->roles->first() ? $obj->roles->first()->name : '';
                 })
                 ->addColumn('action', function ($obj) {
                             $user = Auth::guard('admin')->user();
@@ -58,7 +62,7 @@ class AdminService extends BaseService
                         })
                        
                         ->editColumn('image', function ($obj) {
-                            return $obj->image ? '<img src="' . $obj->image . '" alt="Image" class="rounded" width="50">' : '';
+                            return $this->imageDatatable($obj->image);
                         })
                 ->addIndexColumn()
                 ->escapeColumns([])
@@ -76,6 +80,7 @@ class AdminService extends BaseService
     {
         return view("{$this->folder}/partials/create", [
             'storeRoute' => route("{$this->route}.store"),
+            "roles" => $this->roleModel->get(),
         ]);
     }
 
@@ -84,23 +89,31 @@ class AdminService extends BaseService
         try {
             $data['code'] = rand(100000, 999999) . Str::random(5); 
 
-            if ($data->image) {
-                $path = $this->handleFile($data->file('image'), $this->route, 'image');
+            if (isset($data['image']) && $data['image'] instanceof \Illuminate\Http\UploadedFile) {
+                $path = $this->handleFile($data['image'], $this->route, 'image');
                 $data['image'] = $path;
             }
 
-            
 
-            $this->createData(
+
+            $roleId = $data['role_id'];
+            unset($data['role_id']);
+             
+            $model = $this->createData(
                 collect($data)->only($this->model->getFillable())->toArray()
             );
 
-            
+            $role = $this->roleModel->find($roleId);
+            if ($role) {
+                $model->assignRole($role->name);
+            }
 
 
             if (request()->ajax()) {
                 return response()->json(['status' => 200, 'message' => "تمت العملية بنجاح"]);
             }
+
+            
 
             
 
@@ -129,6 +142,7 @@ class AdminService extends BaseService
         return view("{$this->folder}/partials/edit", [
             'obj' => $obj,
             'updateRoute' => route("{$this->route}.update", $obj->id),
+            "roles" => $this->roleModel->get(),
         ]);
     }
 
@@ -143,10 +157,14 @@ class AdminService extends BaseService
                 $data['password'] = $data['password'];
             }
 
-        //    if ($data->image) {
-        //         $path = $this->handleFile($data->file('image'), $this->route, 'image');
-        //         $data->merge(['newImage' => $path]);
-        //     }
+            
+            if (isset($data['image']) && $data['image'] instanceof \Illuminate\Http\UploadedFile) {
+                $path = $this->handleFile($data['image'], $this->route, 'image');
+                $data['image'] = $path;
+            } elseif (!isset($data['image'])) {
+                unset($data['image']);
+            }
+
 
 
             $this->updateData($id, $data);

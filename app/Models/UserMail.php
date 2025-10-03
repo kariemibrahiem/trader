@@ -10,6 +10,6 @@ class UserMail extends Model
         "email",
         "otp",
         "verified_at",
-        "verified"
+        "exp_date"
     ];
 }

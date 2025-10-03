@@ -62,6 +62,16 @@
           @enderror
         </div>
 
+        <!-- Phone -->
+        <div class="col-5 mb-3">
+          <label class="form-label" for="phone">{{ trns('phone') }}</label>
+          <input type="text" class="form-control @error('phone') is-invalid @enderror" 
+                 id="phone" name="phone" value="{{ old('phone', $user->phone) }}">
+          @error('phone')
+            <div class="invalid-feedback">{{ $message }}</div>
+          @enderror
+        </div>
+
         <!-- Password -->
         <div class="col-5 mb-3">
           <label class="form-label" for="password">{{ trns('password') }}</label>
@@ -72,6 +82,7 @@
           @enderror
         </div>
 
+        <!-- Password Confirmation -->
         <div class="col-5 mb-3">
           <label class="form-label" for="password_confirmation">{{ trns('password_confirmation') }}</label>
           <input type="password" class="form-control @error('password_confirmation') is-invalid @enderror" 
@@ -84,7 +95,7 @@
         <!-- Image -->
         <div class="col-12 mb-3">
           <label class="form-label" for="image">{{ trns('image') }}</label>
-          <input class="form-control @error('image') is-invalid @enderror" type="file" id="image" name="image">
+          <input accept="image/*" class="form-control @error('image') is-invalid @enderror" type="file" id="image" name="image">
           @error('image')
             <div class="invalid-feedback">{{ $message }}</div>
           @enderror
@@ -99,7 +110,6 @@
                   onclick="window.open('{{ imageFromStorage($user->image) }}')">
             </div>
           @endif
-
         </div>
 
       </div>
