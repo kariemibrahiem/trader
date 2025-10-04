@@ -15,9 +15,28 @@ class Symbol extends Model
     // الحقول اللي ممكن تتعبأ مباشرة (Mass Assignment)
     protected $fillable = [
         'name',
-        'code',
-        'type',
+        'quoteAsset',
+        'baseAsset',
+        "BinanceStatus",
         'status',
+        'baseAssetPrecision',
+        'quotePrecision',
+        'quoteAssetPrecision',
+        'baseCommissionPrecision',
+        'quoteCommissionPrecision',
+        'orderTypes',
+        'icebergAllowed',
+        'ocoAllowed',
+        'otoAllowed',
+        'quoteOrderQtyMarketAllowed',
+        'allowTrailingStop',
+        'cancelReplaceAllowed',
+        'amendAllowed',
+        'pegInstructionsAllowed',
+        'isSpotTradingAllowed',
+        'isMarginTradingAllowed',
+        'filters',
+        
     ];
 
     /**

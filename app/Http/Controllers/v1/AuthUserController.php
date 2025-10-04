@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\v1;
 
 use App\Http\Controllers\Controller;
+use App\Http\Traits\ApiTrait;
 use App\Models\User;
 use App\Models\UserMail;
 use Exception;
@@ -13,6 +14,7 @@ use Illuminate\Support\Str;
 
 class AuthUserController extends Controller
 {
+    use ApiTrait;
 
     protected User $user;
     protected UserMail $userMail;
@@ -29,6 +31,18 @@ class AuthUserController extends Controller
             "email"    => "required|email",
             "password" => "required"   // use "password" not "pass"
         ]);
+
+        $user = $this->user->where('email', $request->email)->first();
+        if (!$user) {
+            return $this->errorResponse('User not found', 404);
+        }
+        if($user->status == 0){
+            return $this->errorResponse('User not active', 403);
+        }
+
+        if (!$user->UserMail || is_null($user->UserMail->verified_at)) {
+            return $this->errorResponse('User email not verified', 403);
+        }
 
         if (auth()->attempt($credentials)) {
             $token = auth()->user()->createToken('API Token')->plainTextToken;

@@ -90,40 +90,40 @@ class DatabaseSeeder extends Seeder
             "transaction_date" => now()
         ]);
 
-        $symbol = Symbol::create([
-            "name" => "EUR/USD",
-            "status" => 1,
-            "code" => "EURUSD",
-            "type" => "forex",
-        ]);
+        // $symbol = Symbol::create([
+        //     "name" => "EUR/USD",
+        //     "status" => 1,
+        //     "code" => "EURUSD",
+        //     "type" => "forex",
+        // ]);
 
-        $bot = Bot::create([
-            'user_id' => $user->id,
-            'status' => 1,
-            'capital' => 1000,
-            'strategy' => 'grid',
-            'trading_account_id' => $tradingAccount->id,
-            'symbol_id' => $symbol->id,
-            'start_price' => 1.2345,
-            'grid_levels' => 5,
-            'spread' => 0.5,
-            "profit" => 0,
-            "order_size" => 100
-        ]);
+        // $bot = Bot::create([
+        //     'user_id' => $user->id,
+        //     'status' => 1,
+        //     'capital' => 1000,
+        //     'strategy' => 'grid',
+        //     'trading_account_id' => $tradingAccount->id,
+        //     'symbol_id' => $symbol->id,
+        //     'start_price' => 1.2345,
+        //     'grid_levels' => 5,
+        //     'spread' => 0.5,
+        //     "profit" => 0,
+        //     "order_size" => 100
+        // ]);
 
-        Order::create([
-            'user_id' => $user->id,
-            'bot_id' => $bot->id,
-            'trading_account_id' => $tradingAccount->id,
-            'symbol_id' => $symbol->id,
-            'type' => 'buy',
-            'price' => 1.2350,
-            'quantity' => 100,
-            'status' => 'pending',
-            'executed_at' => now(),
-            "profit" => 10,
+        // Order::create([
+        //     'user_id' => $user->id,
+        //     'bot_id' => $bot->id,
+        //     'trading_account_id' => $tradingAccount->id,
+        //     'symbol_id' => $symbol->id,
+        //     'type' => 'buy',
+        //     'price' => 1.2350,
+        //     'quantity' => 100,
+        //     'status' => 'pending',
+        //     'executed_at' => now(),
+        //     "profit" => 10,
 
-        ]);
+        // ]);
 
         Admin::latest()->first()->assignRole("super_admin");
     }

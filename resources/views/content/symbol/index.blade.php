@@ -117,9 +117,27 @@
           <tr>
             <th><input type="checkbox" id="select-all"></th>
             <th>{{ trns('name') }}</th>
-            <th>{{ trns('code') }}</th>
+            <th>{{ trns('baseAsset') }}</th>
             <th>{{ trns('status') }}</th>
-            <th>{{ trns('type') }}</th>
+            <th>{{ trns('BinanceStatus') }}</th>
+            <th>{{ trns('quoteAsset') }}</th>
+            <th>{{ trns('baseAssetPrecision') }}</th>
+            <th>{{ trns('quotePrecision') }}</th>
+            <th>{{ trns('quoteAssetPrecision') }}</th>
+            <th>{{ trns('baseCommissionPrecision') }}</th>
+            <th>{{ trns('quoteCommissionPrecision') }}</th>
+            <th>{{ trns('orderTypes') }}</th>
+            <th>{{ trns('filters') }}</th>
+            <th>{{ trns('icebergAllowed') }}</th>
+            <th>{{ trns('ocoAllowed') }}</th>
+            <th>{{ trns('otoAllowed') }}</th>
+            <th>{{ trns('quoteOrderQtyMarketAllowed') }}</th>
+            <th>{{ trns('allowTrailingStop') }}</th>
+            <th>{{ trns('cancelReplaceAllowed') }}</th>
+            <th>{{ trns('amendAllowed') }}</th>
+            <th>{{ trns('pegInstructionsAllowed') }}</th>
+            <th>{{ trns('isSpotTradingAllowed') }}</th>
+            <th>{{ trns('isMarginTradingAllowed') }}</th>            
             <th>{{ trns('Actions') }}</th>
           </tr>
         </thead>
@@ -158,9 +176,27 @@ $(document).ready(function () {
                 }
             },
             { data: 'name', name: 'name' },
-            { data: 'code', name: 'code' },
+            { data: 'baseAsset', name: 'baseAsset' },
             { data: 'status', name: 'status' },
-            { data: 'type', name: 'type' },
+            { data: 'BinanceStatus', name: 'BinanceStatus' },
+            { data: 'quoteAsset', name: 'quoteAsset' },
+            { data: 'baseAssetPrecision', name: 'baseAssetPrecision' },
+            { data: 'quotePrecision', name: 'quotePrecision' },
+            { data: 'quoteAssetPrecision', name: 'quoteAssetPrecision' },
+            { data: 'baseCommissionPrecision', name: 'baseCommissionPrecision' },
+            { data: 'quoteCommissionPrecision', name: 'quoteCommissionPrecision' },
+            { data: 'orderTypes', name: 'orderTypes' },
+            { data: 'filters', name: 'filters' },
+            { data: 'icebergAllowed', name: 'icebergAllowed' },
+            { data: 'ocoAllowed', name: 'ocoAllowed' },
+            { data: 'otoAllowed', name: 'otoAllowed' },
+            { data: 'quoteOrderQtyMarketAllowed', name: 'quoteOrderQtyMarketAllowed' },
+            { data: 'allowTrailingStop', name: 'allowTrailingStop' },
+            { data: 'cancelReplaceAllowed', name: 'cancelReplaceAllowed' },
+            { data: 'amendAllowed', name: 'amendAllowed' },
+            { data: 'pegInstructionsAllowed', name: 'pegInstructionsAllowed' },
+            { data: 'isSpotTradingAllowed', name: 'isSpotTradingAllowed' },
+            { data: 'isMarginTradingAllowed', name: 'isMarginTradingAllowed' },
             { data: 'action', name: 'action', orderable: false, searchable: false }
         ],
 

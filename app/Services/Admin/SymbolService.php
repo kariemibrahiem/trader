@@ -110,4 +110,57 @@ class SymbolService extends BaseService
         }
     }
 
+    public function syncSymbols(){
+        $apiKey = config('Binance.BINANCE_CONNECTION');
+        if(!$apiKey){
+            return false;
+        }
+        $client = new \GuzzleHttp\Client();
+
+        try{
+            $response = $client->request('GET' , $apiKey)
+            ->getBody()
+            ->getContents();
+            $data = json_decode($response, true);
+
+            if(isset($data['symbols']) && is_array($data['symbols'])){
+                foreach($data['symbols'] as $symbolData){
+                    $this->objModel->updateOrCreate(
+                        ['name' => $symbolData['symbol']], // Unique key
+                        [
+                            'BinanceStatus'                   => $symbolData['status'],
+                            'baseAsset'                => $symbolData['baseAsset'],
+                            'baseAssetPrecision'       => $symbolData['baseAssetPrecision'],
+                            'quoteAsset'               => $symbolData['quoteAsset'],
+                            'quotePrecision'           => $symbolData['quotePrecision'],
+                            'quoteAssetPrecision'      => $symbolData['quoteAssetPrecision'],
+                            'baseCommissionPrecision'  => $symbolData['baseCommissionPrecision'],
+                            'quoteCommissionPrecision' => $symbolData['quoteCommissionPrecision'],
+                            'orderTypes'               => json_encode($symbolData['orderTypes']),
+                            'filters'                  => json_encode($symbolData['filters']),
+                            'icebergAllowed'           => $symbolData['icebergAllowed'],
+                            'ocoAllowed'               => $symbolData['ocoAllowed'],
+                            'otoAllowed'               => $symbolData['otoAllowed'],
+                            'quoteOrderQtyMarketAllowed'=> $symbolData['quoteOrderQtyMarketAllowed'],
+                            'allowTrailingStop'        => $symbolData['allowTrailingStop'],
+                            'cancelReplaceAllowed'     => $symbolData['cancelReplaceAllowed'],
+                            'amendAllowed'             => $symbolData['amendAllowed'],
+                            'pegInstructionsAllowed'   => $symbolData['pegInstructionsAllowed'],
+                            'isSpotTradingAllowed'     => $symbolData['isSpotTradingAllowed'],
+                            'isMarginTradingAllowed'   => $symbolData['isMarginTradingAllowed'],
+                            "status"                   => 1,
+                        ]
+                    );
+
+                }
+                \Log::error('Symbols synchronized successfully.');
+                return true;
+            }
+        }catch(\Exception $e){
+            // سجل الخطأ في اللوج
+            \Log::error('Error fetching symbols from Binance: ' . $e->getMessage());
+            return false;
+        }
+    }
+
 }

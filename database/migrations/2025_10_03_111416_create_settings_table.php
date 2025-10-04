@@ -19,12 +19,12 @@ return new class extends Migration
             $table->integer("vat_value");
             $table->string("phone")->nullable();
             $table->string("email")->nullable();
-            $table->integer("max_capital")->nullable();
-            $table->integer("min_capital")->nullable();
-            $table->integer("min_grid")->nullable();
-            $table->integer("max_grid")->nullable();
-            $table->integer("min_sprade")->nullable();
-            $table->integer("max_sprade")->nullable();
+            // $table->integer("max_capital")->nullable();
+            // $table->integer("min_capital")->nullable();
+            // $table->integer("min_grid")->nullable();
+            // $table->integer("max_grid")->nullable();
+            // $table->integer("min_sprade")->nullable();
+            // $table->integer("max_sprade")->nullable();
             $table->string("bot_api")->nullable();
             $table->string("lat")->nullable();
             $table->string("long")->nullable();

@@ -3,6 +3,8 @@
 use App\Http\Controllers\v1\AdminController;
 use App\Http\Controllers\v1\AuthController;
 use App\Http\Controllers\v1\AuthUserController;
+use App\Http\Controllers\v1\SymbolController;
+use App\Http\Controllers\v1\TradingAccountController;
 use App\Http\Controllers\v1\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -24,18 +26,26 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 Route::post("user-login" , [AuthUserController::class, "login"]);
 Route::post("user-regist" , [AuthUserController::class, "regist"]);
 Route::post("user-checkOtp" , [AuthUserController::class, "checkOtp"]);
-Route::post("login" , [AuthController::class, "login"]);
-Route::post("user-regist" , [AuthController::class, "regist"]);
-Route::post("user-otp" , [AuthController::class, "otpCheck"]);
+// Route::post("login" , [AuthController::class, "login"]);
+// Route::post("user-regist" , [AuthController::class, "regist"]);
+// Route::post("user-otp" , [AuthController::class, "otpCheck"]);
 
 Route::group(["middleware" => "auth:sanctum"] , function(){
-    Route::get("user-getDate" , [UserController::class, "getDate"]);
-    Route::post("user-update" , [UserController::class, "updateUser"]);
+    Route::get("user-show" , [UserController::class, "show"]);
+    Route::put("user-update" , [UserController::class, "update"]);
     Route::delete("user-destroy" , [UserController::class, "destroyUser"]);
     Route::post("user-logout" , [AuthController::class, "logout"]);
-    // admin routes 
-    Route::get("admin-getDate" , [AdminController::class, "getDate"]);
-    Route::post("admin-create" , [AdminController::class, "store"]);
-    Route::post("admin-update" , [AdminController::class, "update"]);
-    Route::delete("admin-destroy" , [AdminController::class, "destroy"]);
+
+
+    // symbol routes
+    Route::get("symbols" , [SymbolController::class, "symbols"]);
+    
+
+    // trading accounts routes 
+    Route::get("trading-accounts-getData" , [TradingAccountController::class , "getData"]);
+    Route::post("trading-accounts-store" , [TradingAccountController::class , "store"]);
+    Route::put("trading-accounts-update" , [TradingAccountController::class , "update"]);
+    Route::delete("trading-accounts-delete" , [TradingAccountController::class , "delete"]);
+    
+
 });

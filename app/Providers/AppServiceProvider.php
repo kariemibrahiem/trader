@@ -3,13 +3,11 @@ namespace App\Providers;
 
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
-
+use App\StrategyInterface;
+use App\Services\Strategies\DCAStrategy;
+use App\Services\Strategies\GridStrategy;
 class AppServiceProvider extends ServiceProvider
 {
-    public function register(): void
-    {
-        //
-    }
 
     public function boot(): void
     {
@@ -24,4 +22,11 @@ class AppServiceProvider extends ServiceProvider
             $view->with('userProvider', $userProvider);
         });
     }
+
+    // public function register()
+    // {
+    //     $this->app->bind(StrategyInterface::class, DCAStrategy::class);
+    //     $this->app->bind(StrategyInterface::class, GridStrategy::class);
+    // }
+
 }

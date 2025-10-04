@@ -47,60 +47,81 @@ class UserController extends Controller
     /**
      * Display the specified user.
      */
-    public function show($id)
+    public function show()
     {
-        $user = $this->user->with('UserMail')->find($id);
+        $user = $this->user->where("id" , auth("user-api")->id())->with('UserMail')->get();
 
-        if (!$user) {
-            return $this->errorResponse('User not found', 404);
+        if(!$user){
+            return $this->errorResponse("User not found" , 404);
         }
 
-        return $this->successResponse(['user' => $user]);
+        return $this->successResponse([
+            'user' => $user
+        ]);
     }
 
     /**
      * Update the specified user in storage.
      */
-    public function update(Request $request, $id)
+    public function update(Request $request)
     {
         try {
-            $user = $this->user->findOrFail($id);
+            $user = $this->user->findOrFail(auth("user-api")->id());
 
             $request->validate([
                 "name" => "sometimes|string|max:255",
                 "email" => "sometimes|email|unique:users,email," . $user->id,
                 "password" => "nullable|string|min:6|confirmed",
                 "image" => "nullable|image|max:2048",
+                "phone" => "sometimes|string|max:20",
             ]);
 
-            // Handle image
             $path = $user->image;
             if ($request->hasFile('image')) {
-                $path = $request->file('image')->store("users", "public");
+                $path = $this->handleFile($request->file('image'), $this->route, 'image');
             }
 
-            // Update UserMail
             if ($request->has("email")) {
                 $user->userMail()->update([
                     "email" => $request->email,
                 ]);
             }
 
-            // Update user
-            $user->update([
-                "name" => $request->name ?? $user->name,
-                "password" => $request->password ? Hash::make($request->password) : $user->password,
-                "code" => $request->code ?? $user->code,
-                "email" => $request->email ?? $user->email,
-                "status" => $request->status ?? $user->status,
-                "image" => $path,
-            ]);
 
+            if($request->email && $request->email != null){
+                $user->update([
+                    "email" => $request->email ?? $user->email,
+                ]);
+            }
+            if($request->phone && $request->phone != null){
+                $user->update([
+                    "phone" => $request->phone ?? $user->phone,
+                ]);
+            }
+            if($request->has("password") && $request->password != null){
+                $user->update([
+                    "password" => $request->password,
+                ]);
+            }
+            if($request->has("name") && $request->name != null){
+                $user->update([
+                    "name" => $request->name,
+                ]);
+            }
+            if($request->has("image") && $request->image != null){
+                $user->update([
+                    "image" => $path,
+                ]);
+            }
+            
+            
+        
             return $this->successResponse(['user' => $user], "User updated successfully");
         } catch (Exception $e) {
             return $this->errorResponse("Update failed: " . $e->getMessage(), 500);
         }
     }
+
 
     /**
      * Remove the specified user from storage.

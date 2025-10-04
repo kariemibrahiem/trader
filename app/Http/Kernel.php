@@ -3,6 +3,7 @@
 namespace App\Http;
 
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
+use Illuminate\Support\Facades\Schedule;
 
 class Kernel extends HttpKernel
 {
@@ -71,4 +72,15 @@ class Kernel extends HttpKernel
     'localeCookieRedirect'    => \Mcamara\LaravelLocalization\Middleware\LocaleCookieRedirect::class,
     'localeViewPath'          => \Mcamara\LaravelLocalization\Middleware\LaravelLocalizationViewPath::class
   ];
+
+  public function schedule(Schedule  $schedule)
+  {
+      $schedule->call(function(){
+        app(\App\Services\Admin\SymbolService::class)->syncSymbols();
+      })->daily();
+
+      $schedule->command('run:bots')->everyMinute();
+
+      $schedule->command('app:bot-notification')->hourly();
+  }
 }

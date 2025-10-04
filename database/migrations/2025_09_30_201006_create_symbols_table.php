@@ -1,6 +1,5 @@
 <?php
 
-use App\Enums\SymbolsEnum;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -12,26 +11,44 @@ return new class extends Migration
      */
     public function up(): void
     {
-        // إنشاء جدول symbols لتخزين العملات أو الأدوات المالية
         Schema::create('symbols', function (Blueprint $table) {
+            $table->id();
 
-            $table->id(); 
-            // المفتاح الأساسي للجدول
+            // الأساسيات
+            $table->string('name')->unique();        // الرمز الكامل (BNTETH)
+            $table->string('BinanceStatus')->default('TRADING'); // حالة التداول TRADING, BREAK ..
+            $table->string('baseAsset');               // العملة الأساسية (BNT)
+            $table->integer('baseAssetPrecision');     // الدقة للأصل
+            $table->string('quoteAsset');              // العملة المقابلة (ETH)
+            $table->integer('quotePrecision');         // الدقة للـ quote
+            $table->integer('quoteAssetPrecision');    // دقة إضافية للـ quote
+            $table->integer('baseCommissionPrecision')->nullable(); // دقة العمولة للأصل
+            $table->integer('quoteCommissionPrecision')->nullable(); // دقة العمولة للـ quote
 
-            $table->string('name'); 
-            // اسم العملة/الأداة المالية (مثال: Bitcoin)
+            // أنواع الأوامر المسموحة
+            $table->json('orderTypes')->nullable();    
 
-            $table->string('code'); 
-            // الكود الخاص بالعملة/الأداة (مثال: BTC)
+            // Flags (boolean options)
+            $table->boolean('icebergAllowed')->default(false);
+            $table->boolean('ocoAllowed')->default(false);
+            $table->boolean('otoAllowed')->default(false);
+            $table->boolean('quoteOrderQtyMarketAllowed')->default(false);
+            $table->boolean('allowTrailingStop')->default(false);
+            $table->boolean('cancelReplaceAllowed')->default(false);
+            $table->boolean('amendAllowed')->default(false);
+            $table->boolean('pegInstructionsAllowed')->default(false);
+            $table->boolean('isSpotTradingAllowed')->default(false);
+            $table->boolean('isMarginTradingAllowed')->default(false);
 
-            // نوع العملة/الأداة: crypto, fiat, stock ... حسب Enum
-            $table->string('type');
+            // القوانين والقيود (filters) هتتخزن كـ JSON
+            $table->json('filters')->nullable();
 
-            $table->boolean('status')->default(true); 
-            // حالة العملة/الأداة: active / inactive
+            // لو حبيت تضيف control من عندك
+            $table->boolean('active')->default(true); 
 
-            $table->timestamps(); 
-            // created_at و updated_at
+            $table->boolean('status')->default(1); // حالة التفعيل
+
+            $table->timestamps();
         });
     }
 
@@ -40,7 +57,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        // حذف الجدول عند الرجوع عن الميجريشن
         Schema::dropIfExists('symbols');
     }
 };

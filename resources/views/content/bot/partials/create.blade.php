@@ -26,6 +26,16 @@
           <input class="form-control" type="file" id="image" name="image">
         </div>
 
+        <div class="col-5 mt-3">
+          <label class="form-label" for="symbols">{{ trns('symbols') }}</label>
+          <select class="form-select" id="symbols" name="symbol_id" required>
+            <option value="">{{ trns('select') }}</option>
+            @foreach($users as $user)
+            <option value="{{ $user->email }}" {{ old('email') == $user->email ? 'selected' : '' }}>{{ $user->email }}</option>
+            @endforeach
+          </select>
+        </div>
+
       </div>
 
       <button type="submit" class="btn btn-primary">{{ trns('create') }}</button>
