@@ -18,14 +18,14 @@ class BotRunJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    protected int $botId;
+    protected Bot $bot;
 
     /**
      * Create a new job instance.
      */
-    public function __construct(int $botId)
+    public function __construct(Bot $bot)
     {
-        $this->botId = $botId;
+        $this->bot = $bot;
     }
 
     /**
@@ -33,22 +33,20 @@ class BotRunJob implements ShouldQueue
      */
     public function handle(): void
     {
-        $bot = Bot::find($this->botId);
-
-        if (!$bot || $bot->status != 1) {
-            Log::warning("Bot {$this->botId} not found or inactive.");
+        if (!$this->bot || $this->bot->status != 1) {
+            Log::warning("Bot {$this->bot->id} not found or inactive.");
             return;
         }
 
-        $strategyClass = match ($bot->strategy) {
+        $strategyClass = match ($this->bot->strategy) {
             StrategyEnum::GRID->value => GridStrategy::class,
-            StrategyEnum::DCA->value => DCAStrategy::class,
+            StrategyEnum::DCA->value  => DCAStrategy::class,
             default => DCAStrategy::class,
         };
 
         $service = new TradingService(app($strategyClass));
-        $service->run($bot);
+        $service->run($this->bot);
 
-        Log::info("Bot {$bot->id} executed successfully via Job.");
+        Log::info("Bot {$this->bot->id} executed successfully via Job.");
     }
 }

@@ -20,7 +20,8 @@ class Bot extends Model
         'trading_account_id',
         'symbol_id',
         'start_price',
-        'grid_levels',
+        'buy_grid_levels',
+        'sell_grid_levels',
         'spread',
         'order_size',
         'profit',
@@ -36,7 +37,6 @@ class Bot extends Model
         'spread' => 'decimal:8',
         'order_size' => 'decimal:8',
         'profit' => 'decimal:8',
-        'grid_levels' => 'integer',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];

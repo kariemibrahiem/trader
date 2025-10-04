@@ -35,6 +35,11 @@ class TradingAccount extends Model
         return $this->belongsTo(User::class , 'user_id' , 'id');
     }
 
+    public function bots()
+    {
+        return $this->hasMany(Bot::class , 'trading_account_id' , 'id');
+    }
+
     // لو حبيت، ممكن تضيف Accessor لتشفير أو فك تشفير الـ api_secret
     /*
     public function getApiSecretAttribute($value)
