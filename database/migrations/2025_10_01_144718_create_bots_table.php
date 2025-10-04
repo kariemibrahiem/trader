@@ -33,7 +33,8 @@ return new class extends Migration
             $table->decimal('start_price', 18, 8);
 
             // عدد مستويات الجريد
-            $table->integer('grid_levels');
+            $table->integer('buy_grid_levels');
+            $table->integer('sell_grid_levels');
 
             // السبريد (فرق السعر)
             $table->decimal('spread', 18, 8);
