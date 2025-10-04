@@ -145,9 +145,16 @@ class AuthController extends Controller
 
 
 
-    public function logout(Request $request)
+    public function logout()
     {
-        $request->user()->currentAccessToken()->delete();
+        auth("user-api")->user()->currentAccessToken()->delete();
         return $this->successResponse([], 'Logout successful');
     }
+
+    // public function logout(Request $request)
+    // {
+    //     $request->user()->tokens()->delete();
+    //     return $this->successResponse([], 'Logged out from all devices');
+    // }
+
 }

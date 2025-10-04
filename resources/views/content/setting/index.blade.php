@@ -372,14 +372,14 @@ $(document).ready(function() {
                         </div>
                     </div>
 
-                    <!-- vat_value -->
+                    {{-- <!-- vat_value -->
                     <div class="col-3">
                         <div class="form-group">
                             <label for="vat_value" class="form-control-label">{{ trns('vat_value') }}</label>
                             <input type="number" class="form-control" min="1" name="vat_value" id="vat_value"
                                 value="{{ old('vat_value', $settings['vat_value'] ?? '') }}">
                         </div>
-                    </div>
+                    </div> --}}
 
                     <!-- phone -->
                     <div class="col-3">
@@ -398,7 +398,7 @@ $(document).ready(function() {
                                 value="{{ old('email', $settings['email'] ?? '') }}">
                         </div>
                     </div>
-
+{{-- 
                     <!-- max_capital -->
                     <div class="col-6">
                         <div class="form-group">
@@ -451,7 +451,7 @@ $(document).ready(function() {
                             <input type="number" class="form-control" min="1" name="min_sprade" id="min_sprade"
                                 value="{{ old('min_sprade', $settings['min_sprade'] ?? '') }}">
                         </div>
-                    </div>
+                    </div> --}}
 
                     <!-- bot_api -->
                     <div class="col-12">
