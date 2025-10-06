@@ -11,19 +11,18 @@
       Kariem - Dashboard
    </a>
 </h1>
-# 🎓 LMS Project
+# 💹 Trader Project
 
-A **Learning Management System (LMS)** built with **Laravel**, featuring a comprehensive **Admin Dashboard**, and separate frontends for **Teachers**, **Students**, and **Parents**.  
-Includes **real-time chat**, **wallet management**, **Paymob integration**, and a **multi-teacher course system**.
+A **Trading & Investment Platform** built with **Laravel**, featuring a comprehensive **Admin Dashboard**, and separate frontends for **Traders**, **Investors**, and **Agents**.  
+Includes **real-time wallet updates**, **multi-currency management**, **Paymob integration**, and a **smart profit distribution system** for automated revenue sharing.
 
 ---
-
 ## ⚙️ Installation & Setup
 
 ### 1. Clone the Repository
 ```bash
 git clone https://github.com/kariemibrahiem/elmulm.git
-cd elmulm
+cd trader
 
 
 ---
