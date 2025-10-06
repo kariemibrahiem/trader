@@ -19,9 +19,24 @@ class Order extends Model
         'type',
         'price',
         'quantity',
+        'profit',
         'status',
+        'filled_price',
+        'filled_quantity',
+        'filled_at',
         'executed_at',
-        "profit"
+    ];
+
+    protected $casts = [
+        'price' => 'decimal:8',
+        'quantity' => 'decimal:8',
+        'profit' => 'decimal:8',
+        'filled_price' => 'decimal:8',
+        'filled_quantity' => 'decimal:8',
+        'filled_at' => 'datetime',
+        'executed_at' => 'datetime',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 
     /**
@@ -54,5 +69,26 @@ class Order extends Model
     public function symbol()
     {
         return $this->belongsTo(Symbol::class);
+    }
+
+    /**
+     * هل الأوردر مُنفّذ؟
+     */
+    public function isFilled(): bool
+    {
+        return $this->status === 'filled' || ! is_null($this->filled_at);
+    }
+
+    /**
+     * وسيلة مساعدة لتحويل النوع (buy/sell)
+     */
+    public function isBuy(): bool
+    {
+        return $this->type === 'buy';
+    }
+
+    public function isSell(): bool
+    {
+        return $this->type === 'sell';
     }
 }
