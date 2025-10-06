@@ -11,201 +11,136 @@
       Kariem - Dashboard
    </a>
 </h1>
+# 🎓 LMS Project
 
-<p align="center">Most Powerful & Comprehensive Free Bootstrap 5 HTML Laravel Admin Dashboard Template built for developers!</p>
+A **Learning Management System (LMS)** built with **Laravel**, featuring a comprehensive **Admin Dashboard**, and separate frontends for **Teachers**, **Students**, and **Parents**.  
+Includes **real-time chat**, **wallet management**, **Paymob integration**, and a **multi-teacher course system**.
 
-![GitHub](https://img.shields.io/github/license/themeselection/sneat-html-laravel-admin-template-free) ![GitHub release (latest by date)](https://img.shields.io/github/v/release/themeselection/sneat-html-laravel-admin-template-free) ![GitHub issues](https://img.shields.io/github/issues/themeselection/sneat-html-laravel-admin-template-free) ![GitHub closed issues](https://img.shields.io/github/issues-closed/themeselection/sneat-html-laravel-admin-template-free) ![Twitter Follow](https://img.shields.io/twitter/follow/Theme_Selection?style=social)
+---
 
-<kbd>[![Bootstrap 5 HTML Laravel Admin Template Demo Screenshot](https://cdn.jsdelivr.net/gh/themeselection/ts-assets/sneat/sneat-bootstrap-laravel-admin-template-free/marketing/sneat-bootstrap-laravel-admin-template-free-github.png)](https://themeselection.com/item/sneat-free-bootstrap-html-laravel-admin-template/)</kbd>
+## ⚙️ Installation & Setup
 
-## Introduction 🚀
-
-If you’re a developer looking for the most Powerful & comprehensive [**Free Bootstrap 5 HTML Laravel Admin Template**](https://themeselection.com/item/sneat-free-bootstrap-html-laravel-admin-template/) built for developers, rich with features, and highly customizable look no further than Sneat. We’ve followed the highest industry standards to bring you the very best admin template that is not only fast and easy to use but highly scalable. Offering ultimate convenience and flexibility, you’ll be able to build whatever application you want with very little hassle.
-
-Build premium quality applications with ease. Use our innovative **[Laravel admin template](https://themeselection.com/item/category/laravel-admin-templates/)** to create eye-catching, high-quality WebApps. Your apps will be completely responsive, ensuring they’ll look stunning and function flawlessly on desktops, tablets, and mobile devices.
-
-[View Demo](https://demos.themeselection.com/sneat-bootstrap-html-laravel-admin-template-free/demo/)
-
-## Installation ⚒️
-
-Installing and running Sneat is super easy, please Follow below steps and you will be ready to rock 🤘
-
-1. Open the terminal in your root directory of Sneat Laravel.
-2. Use the following command to install the composer
-
+### 1. Clone the Repository
 ```bash
-composer install
-```
+git clone https://github.com/kariemibrahiem/elmulm.git
+cd elmulm
 
-3. Run the following command to generate the key
 
+---
+
+## ⚙️ Installation & Setup
+
+### Step 1: Create required cache directories
 ```bash
-php artisan key:generate
-```
+mkdir -p storage/framework/{sessions,cache,views}
 
-4. By running the following command, you will be able to get all the dependencies in your **node_modules** folder:
+### Step 2: install dependances
+  cause of we sue yajra datatable we must use this command it fully safe 
+  composer install --ignore-platform-reqs
 
-```bash
-yarn
-```
+### Step 3: configer database and project key 
+      cp .env.example .env
+      php artisan key:generate
+      php artisan migrate --seed
+      php artisan storage:link
 
-5. To run the project, you need to run the following command in the project directory. It will compile JavaScript and Styles.
+### latest run project
+    php artisan serve
 
-```bash
-yarn dev
-```
 
-6. To serve the application, you need to run the following command in the project directory
 
-```bash
-php artisan serve
-```
+---
+# 💹 Trader Project
 
-7. Now navigate to the given address, and you will see your application is running.🥳
+A **Crypto Trading Automation System** built with **Laravel**, providing a complete automated trading experience for cryptocurrency users.  
+The system securely connects to **Binance accounts**, executes trades automatically through smart bots, and keeps users updated in real time.
 
-## Available Tasks 🧑‍💻
+---
 
-**Building for Production:** If you want to run the project and make the build in the production mode then run the following command in the root directory, by default The project will continue to run in the development mode:
+## 🚀 Key Features
 
-```bash
-yarn prod
-```
+- 🔑 **Binance API Integration**
+  - Traders securely add their **Binance API Key** and **Secret Key** from the frontend dashboard.
+  - The system connects directly to their Binance account via the **official Binance API**.
+  - All API credentials are **encrypted** for maximum security.
 
-## What's Included 📦
+- 🤖 **Automated Trading Bots**
+  - Users can **create, configure, and manage bots** from their personal dashboard.
+  - Each bot executes trades **automatically** based on the **strategy** chosen by the user.
+  - Bots handle all trade operations including:
+    - Opening and closing orders  
+    - Tracking profit/loss  
+    - Applying stop-loss and take-profit limits  
+    - Adjusting behavior dynamically based on market data
 
-- Dashboard
-- Layouts
-  - Without menu
-  - Without Navbar
-  - Container
-  - Fluid
-  - Blank
-- Pages
-  - Account Settings
-  - Login
-  - Register
-  - Forgot Password
-  - Error
-  - Under Maintenance
-- Cards
-- User Interface
-  - **All Bootstrap Components**
-- Extended UI
-  - Perfect Scrollbar
-  - Text Divider
-- Boxicon
-- Form Elements
-  - Basic Inputs
-  - Input Groups
-- Form Layout
-  - Vertical Form
-  - Horizontal Form
-- Tables
+- 📈 **Strategy-Based Order Execution**
+  - Bots follow **customizable trading strategies** such as:
+    - Grid Trading  
+    - DCA (Dollar-Cost Averaging)  
+    - Custom Algorithms defined by admin or user
+  - Each strategy determines **order timing**, **trade size**, and **profit targets**.
 
-## What's in Premium Version 💎
+- 🧩 **Webhook & External API Integration**
+  - The system exposes secure **external APIs** and **webhooks** for:
+    - Real-time order notifications  
+    - External system triggers (e.g., start/stop bot, modify strategy)  
+    - Trade analytics and synchronization  
+  - Binance webhooks are handled through **HMAC SHA256 verification** for secure communication.
 
-| Sneat Free Version                                                                              | Sneat Premium Version                                                                                                                                                                         |
-| ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Demo](https://demos.themeselection.com/sneat-bootstrap-html-laravel-admin-template-free/demo/) | [Demo](https://demos.themeselection.com/sneat-bootstrap-html-laravel-admin-template/demo-1/)                                                                                                  |
-| [Download](https://themeselection.com/item/sneat-free-bootstrap-html-laravel-admin-template/)   | [Purchase](https://themeselection.com/item/sneat-bootstrap-laravel-admin-template/)                                                                                                           |
-| Single vertical Menu                                                                            | Vertical Menu + Horizontal Menu                                                                                                                                                               |
-| Simple Light Style                                                                              | Light, Dark & System Style                                                                                                                                                                    |
-| Default Theme                                                                                   | Default, Semi Dark & Bordered Themes                                                                                                                                                          |
-| Fixed Layout(Menu)                                                                              | Fixed & Static Layout(Menu)                                                                                                                                                                   |
-| 1 Simple Dashboard                                                                              | 5 Niche Dashboards                                                                                                                                                                            |
-| -                                                                                               | Multiple Ready to use Application like **Laravel CRUD Application**, Email, Chat, Calendar, Kanban, eCommerce, Academy, Logistics, Invoice, Users List, Users View, Roles and Permission etc. |
-| Simple From Elements                                                                            | Advance form elements, validation & form wizard                                                                                                                                               |
-| Basic Cards                                                                                     | Basic, Advance , Statistics, Analytics, Gamifications and Actions Cards                                                                                                                       |
-| Basic User Interface(Components)                                                                | Advance and Custom User Interfaces(Components)                                                                                                                                                |
-| Two Extended Components                                                                         | Twelve Ready to use Extended Components                                                                                                                                                       |
-| -                                                                                               | Quick Search - Quickly navigate between pages (w/ hotkey support)                                                                                                                             |
-| Basic Pages                                                                                     | Authentication Pages in 2 Variants + Ready to use pages like User Profile, Account Settings,FAQ, Help Center, Pricing, Misc etc.                                                              |
-| -                                                                                               | 3D Characters + Illustrations                                                                                                                                                                 |
-| Basic tables                                                                                    | Advanced & Data tables                                                                                                                                                                        |
-| -                                                                                               | Quick customization using theme config file                                                                                                                                                   |
-| -                                                                                               | Leaflet Maps                                                                                                                                                                                  |
-| 1 Chart Library                                                                                 | 2 Chart Libraries                                                                                                                                                                             |
-| -                                                                                               | Multiple Navbar & Menu Options                                                                                                                                                                |
-| -                                                                                               | Starter-kit                                                                                                                                                                                   |
-| -                                                                                               | **Localization support**                                                                                                                                                                      |
-| -                                                                                               | RTL Support                                                                                                                                                                                   |
-| Regular Support                                                                                 | Priority Support                                                                                                                                                                              |
-| Detailed Documentation                                                                          | Detailed Documentation                                                                                                                                                                        |
+- ⏰ **Telegram Notifications**
+  - Each user connects their **Telegram account** to receive updates via a Telegram Bot.
+  - The system sends:
+    - **Hourly performance reports**
+    - **Instant alerts** for executed trades and errors
+    - **Bot status updates** (running, paused, stopped)
+  - Admins can also broadcast system-wide updates through Telegram.
 
-## Documentation 📜
+- 🧠 **Smart Monitoring & Analytics**
+  - Real-time trade tracking with **live Binance WebSocket data**.
+  - Dashboard charts and tables for:
+    - Trade history  
+    - Profit summaries  
+    - Market movement visualization  
+  - Each bot’s performance is automatically analyzed hourly and daily.
 
-<!-- If you have live docs then use below line -->
+- 🔒 **Secure Account Management**
+  - Binance keys are **AES-256 encrypted** and stored safely.
+  - Webhook requests are validated using **signature verification**.
+  - All communication between services uses **HTTPS and SSL certificates**.
+  - Two-Factor Authentication (2FA) for user accounts.
 
-Check out our live [Documentation](https://themeselection.com/demo/sneat-bootstrap-html-admin-template/documentation/laravel-introduction.html)
+- 🧰 **Admin Control Panel**
+  - Manage all registered traders, their bots, and API connections.
+  - Monitor overall trading activity and system performance.
+  - Configure trading strategies and update algorithmic parameters globally.
+  - View Telegram logs and webhook statistics.
 
-## Browser Support 🖥️
+- ⚙️ **Automation & Background Jobs**
+  - Bots run as **queued jobs** under Laravel’s queue system.
+  - **Supervisor** or **Redis** ensures background tasks stay alive.
+  - Regular jobs perform:
+    - Order monitoring  
+    - Profit recalculations  
+    - Telegram message dispatch  
+    - Webhook event handling
 
-At present, we officially aim to support the last two versions of the following browsers:
+- 🌐 **External Access Layer**
+  - Third-party platforms can interact through **secure REST APIs**.
+  - Developers can:
+    - Integrate custom dashboards  
+    - Fetch user trading data  
+    - Connect external monitoring tools
+  - Each API endpoint uses **token-based authentication**.
 
-- Chrome (latest)
-- FireFox (latest)
-- Safari (latest)
-- Microsoft Edge (latest)
-- Opera (latest)
+---
 
-## Useful Links 🎁
+💡 **In summary**, the Trader Project empowers users to:
+- Connect Binance accounts safely  
+- Launch automated bots tailored to specific strategies  
+- Monitor performance in real-time  
+- Receive hourly Telegram reports  
+- And control all trading activity through a modern, secure Laravel-powered dashboard.
 
-- [Freebies](https://themeselection.com/item/category/freebies/)
-- [Download Free Admin Templates](https://themeselection.com/item/category/free-admin-templates/)
-- [Bootstrap 5 CheatSheet](https://bootstrap-cheatsheet.themeselection.com/)
+---
 
-## Support 👨‍💻
 
-We use GitHub issues as support tickets to manage Item support.
-
-1. In order to raise the GitHub issue, you must have a GitHub account. [Raise an Issue](https://github.com/themeselection/sneat-html-laravel-admin-template-free/issues)
-
-## License ©
-
-- Copyright © [ThemeSelection](https://themeselection.com/)
-- Licensed under [MIT](LICENSE)
-
-## Contributing 🦸
-
-Contribution are always welcome and recommended! Here is how:
-
-- Fork the repository ([here is the guide](https://docs.github.com/en/get-started/quickstart/fork-a-repo)).
-- Clone to your machine `git clone https://github.com/YOUR_USERNAME/REPO_NAME` Make your changes
-- Create a pull request
-
-### Contribution Requirements 🧰
-
-- When you contribute, you agree to give a non-exclusive license to ThemeSelection to use that contribution in any context as we (ThemeSelection) see appropriate.
-- If you use content provided by another party, it must be appropriately licensed using an open-source license.
-- Contributions are only accepted through Github pull requests.
-- Finally, the contributed code must work in all supported browsers (see above for browser support).
-
-## Creators 😇
-
-- [ThemeSelection](https://themeselection.com)
-
-## Changelog 📆
-
-Please refer to the [CHANGELOG](CHANGELOG.md) file. We will add detailed release notes to each new release.
-
-## NOTE 🏷️
-
-**We request you to keep the ThemeSelection credit link in the footer section.**
-
-## Looking For Premium Admin Templates ?? 👀
-
-**[ThemeSelection](https://themeselection.com/)** provides Selected high quality, modern design, professional and easy-to-use Free and Premium [Bootstrap Admin Templates](https://themeselection.com/item/category/bootstrap-admin-templates/), [VueJS Admin Templates](https://themeselection.com/item/category/vuejs-admin-templates/), [Laravel Admin Templates](https://themeselection.com/item/category/laravel-admin-templates/), HTML Themes, and [Free UI Kits](https://themeselection.com/item/category/free-ui-kits/) to create your applications faster!.
-
-If you want to Download [Free Admin Templates](https://themeselection.com/item/category/free-ui-kits/) like Materio then do visit [ThemeSelection](https://themeselection.com/).
-
-## Other variants
-
-- [html variant]({https://themeselection.com/item/sneat-free-bootstrap-html-admin-template/})
-<!-- Add others here -->
-
-## Social Media :earth_africa:
-
-- Twitter : [https://twitter.com/Theme_Selection](https://twitter.com/Theme_Selection)
-- Facebook : [https://www.facebook.com/ThemeSelections/](https://www.facebook.com/ThemeSelections/)
-- Pinterest : [https://pinterest.com/themeselect/](https://pinterest.com/themeselect/)
-- Instagram : [https://www.instagram.com/themeselection/](https://www.instagram.com/themeselection/)
