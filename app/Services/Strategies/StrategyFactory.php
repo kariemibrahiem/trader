@@ -12,7 +12,7 @@ class StrategyFactory
     {
         return match($bot->strategy) {
             'grid' => new GridStrategy(),
-            'dca'  => new DcaStrategy(),
+            'dca'  => new DCAStrategy(),
             default => throw new \Exception("Unknown strategy"),
         };
     }

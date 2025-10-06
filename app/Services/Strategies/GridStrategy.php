@@ -70,6 +70,44 @@ class GridStrategy implements \App\StrategyInterface
             return false;
         }
     }
+
+
+    public function onOrderFilled($order, $fillPrice, $fillQty)
+    {
+        $bot = $order->bot;
+
+        if ($order->type === 'sell') {
+            $newBuyPrice = $fillPrice - $bot->spread;
+
+            Order::create([
+                'user_id' => $bot->user_id,
+                'bot_id' => $bot->id,
+                'trading_account_id' => $bot->trading_account_id,
+                'symbol_id' => $bot->symbol_id,
+                'type' => 'buy',
+                'price' => $newBuyPrice,
+                'quantity' => $bot->order_size,
+                'status' => 'pending',
+            ]);
+        }
+
+        if ($order->type === 'buy') {
+            $newSellPrice = $fillPrice + $bot->spread;
+
+            Order::create([
+                'user_id' => $bot->user_id,
+                'bot_id' => $bot->id,
+                'trading_account_id' => $bot->trading_account_id,
+                'symbol_id' => $bot->symbol_id,
+                'type' => 'sell',
+                'price' => $newSellPrice,
+                'quantity' => $bot->order_size,
+                'status' => 'pending',
+            ]);
+        }
+    }
+
+
 }
 
 

@@ -23,7 +23,7 @@ return new class extends Migration
             $table->foreignId('bot_id')
                   ->nullable()
                   ->constrained('bots')
-                  ->cascadeOnDelete();
+                  ->nullOnDelete();
 
             // حساب التداول المستخدم
             $table->foreignId('trading_account_id')
@@ -38,20 +38,30 @@ return new class extends Migration
             // نوع الأوردر: buy / sell
             $table->enum('type', ['buy', 'sell']);
 
-            // السعر
+            // السعر المطلوب
             $table->decimal('price', 18, 8);
 
-            // الكمية
+            // الكمية المطلوبة
             $table->decimal('quantity', 18, 8);
 
-            // الكمية
-            $table->decimal('profit', 18, 8);
+            // الربح المحقق (افتراضي صفر)
+            $table->decimal('profit', 18, 8)->default(0);
 
-            // الحالة: pending / completed / canceled / failed
-            $table->enum('status', ['pending', 'completed', 'canceled', 'failed'])->default('pending');
+            // حالة الأوردر
+            $table->enum('status', ['pending','filled','cancelled','failed'])
+                  ->default('pending');
+
+            // بيانات التنفيذ (وقت التنفيذ + السعر والكميات بعد التنفيذ)
+            $table->decimal('filled_price', 18, 8)->nullable();
+            $table->decimal('filled_quantity', 18, 8)->nullable();
+            $table->timestamp('filled_at')->nullable();
 
             // وقت التنفيذ (ممكن يكون null لحد ما الأوردر يتنفذ)
             $table->timestamp('executed_at')->nullable();
+
+            // فهارس عشان البحث السريع
+            $table->index(['symbol_id','status','price'], 'orders_symbol_status_price_idx');
+            $table->index(['bot_id','status'], 'orders_bot_status_idx');
 
             $table->timestamps();
         });

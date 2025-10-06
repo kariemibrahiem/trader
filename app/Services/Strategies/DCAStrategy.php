@@ -38,7 +38,6 @@ class DCAStrategy implements \App\StrategyInterface
 
             $avgBuyPrice = $totalQuantity > 0 ? $totalCost / $totalQuantity : 0;
 
-            // سعر السوق الحالي (لو عندك API تقدر تجيب منه)
             $currentPrice = $bot->current_price ?? $bot->start_price;
 
             $profit = ($currentPrice - $avgBuyPrice) * $totalQuantity;
@@ -52,6 +51,38 @@ class DCAStrategy implements \App\StrategyInterface
             return false;
         }
     }
+
+    public function onOrderFilled($order, $fillPrice, $fillQty)
+    {
+        if ($order->type === 'buy') {
+            $bot = $order->bot;
+
+            $position = $bot->positions()->where('symbol_id', $order->symbol_id)->first();
+
+            if ($position) {
+                $totalQty = $position->quantity + $fillQty;
+                $avgPrice = (($position->price * $position->quantity) + ($fillPrice * $fillQty)) / $totalQty;
+
+                $position->update([
+                    'quantity' => $totalQty,
+                    'price' => $avgPrice,
+                    'remaining' => $totalQty,
+                ]);
+            } else {
+                $bot->positions()->create([
+                    'symbol_id' => $order->symbol_id,
+                    'side' => 'buy',
+                    'price' => $fillPrice,
+                    'quantity' => $fillQty,
+                    'remaining' => $fillQty,
+                ]);
+            }
+
+            // ممكن هنا تحط منطق لو عايز تبيع عند target price
+            // Order::create([...]);
+        }
+    }
+
 }
 
 
