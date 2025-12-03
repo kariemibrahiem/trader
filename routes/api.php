@@ -47,6 +47,10 @@ Route::group(["middleware" => "auth:sanctum"] , function(){
     Route::put("trading-accounts-update" , [TradingAccountController::class , "update"]);
     Route::delete("trading-accounts-delete/{id}" , [TradingAccountController::class , "destroy"]);
 
+
+    // trading account login...
+    Route::post("trading-accounts-login" , [TradingAccountTransactionController::class , "login"]);
+
     // bots routes 
     Route::get("bots" , [\App\Http\Controllers\v1\BotController::class , "bots"]);
     Route::post("bots-store" , [\App\Http\Controllers\v1\BotController::class , "store"]);
